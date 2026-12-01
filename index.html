@@ -34,6 +34,10 @@
   .tabs button,.chips button{flex:1;min-height:44px;border-radius:10px;padding:10px 8px;font-size:.95rem;font-weight:800;font-family:inherit;cursor:pointer;background:var(--input);color:var(--text);border:1px solid #4b5563}
   .tabs{gap:10px}
   .tabs button{flex:1 1 28%;padding:12px 6px;font-size:1rem;letter-spacing:.01em}
+  .pais summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-size:1.1rem}
+  .pais summary::-webkit-details-marker{display:none}
+  .pais summary .nm{margin:0}
+  .xc{border-top:1px solid #4b5563;padding:12px 0 4px;margin-top:10px}
   .chips button{flex:0 0 auto;padding:10px 14px}
   .tabs button.on,.chips button.on{background:var(--orange);border-color:var(--orange)}
   .chips{margin-top:12px}
@@ -101,8 +105,6 @@
     <div class="card">
       <label for="xq">Centros CLIMS en el extranjero (2026)</label>
       <input id="xq" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
-      <label for="xc" style="margin-top:12px">País</label>
-      <select id="xc"><option value="">Todos</option></select>
     </div>
     <div class="cnt" id="xcnt"></div>
     <div id="xlist"></div>
@@ -221,7 +223,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.8.3';$('#ver').textContent=VERSION;
+const VERSION='1.9';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -592,17 +594,21 @@ const X=[
 ];
 const XF={'Portugal':'portugal','República Checa':'republica-checa','Rumanía':'rumania','Polonia':'polonia','Francia':'francia','Italia':'italia','Grecia':'grecia','Hungría':'hungria','Alemania':'alemania','Bélgica':'belgica'};
 let xp='';
-$('#xc').innerHTML+=[...new Set(X.map(x=>x[0]))].map(c=>`<option>${esc(c)}</option>`).join('');
 function xdraw(){
-  const q=norm($('#xq').value.trim()),c=$('#xc').value;
-  const it=X.filter(x=>(!c||x[0]===c)&&(!q||norm(x.slice(0,4).join(' ')).includes(q)));
-  $('#xcnt').textContent=it.length+' centro'+(it.length===1?'':'s')+' en el extranjero';
-  $('#xlist').innerHTML=it.map(x=>`<div class="card"><div class="row"><p class="nm">${esc(x[1])}</p><span class="pts">${esc(x[0])}</span></div>
-  <p class="loc">${esc(x[2])}${x[3]?' · '+esc(x[3]):''}</p>
-  ${x[6]?`<p class="obs">${esc(x[6])}</p>`:''}
-  <div class="acts">${fbtn('fichas/ext-'+XF[x[0]]+'.pdf')}${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" target="_blank" rel="noopener" href="${esc(x[5])}">Web</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x[3]||x[1])+' '+x[2]+' '+x[0])}">Mapa</a></div></div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
+  const q=norm($('#xq').value.trim());
+  const ps=[...new Set(X.map(x=>x[0]))];let tot=0;
+  const h=ps.map(c=>{
+    const it=X.filter(x=>x[0]===c&&(!q||norm(x.slice(0,4).join(' ')).includes(q)));
+    if(!it.length)return'';tot+=it.length;
+    return `<details class="card pais"${q?' open':''}><summary><span class="nm">${esc(c)}</span><span class="pts">${it.length}</span></summary>
+    <div class="acts" style="margin:10px 0">${fbtn('fichas/ext-'+XF[c]+'.pdf').replace('>Ficha<','>Ficha PDF de '+esc(c)+'<')}</div>
+    ${it.map(x=>`<div class="xc"><p class="nm">${esc(x[1])}</p><p class="loc">${esc(x[2])}${x[3]?' · '+esc(x[3]):''}</p>
+    ${x[6]?`<p class="obs">${esc(x[6])}</p>`:''}
+    <div class="acts">${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" target="_blank" rel="noopener" href="${esc(x[5])}">Web</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x[3]||x[1])+' '+x[2]+' '+x[0])}">Mapa</a></div></div>`).join('')}</details>`}).join('');
+  $('#xcnt').textContent=tot+' centro'+(tot===1?'':'s')+' en el extranjero · toca un país';
+  $('#xlist').innerHTML=h||'<div class="card"><p>Sin resultados.</p></div>';
 }
-$('#xq').addEventListener('input',xdraw);$('#xc').addEventListener('change',xdraw);xdraw();
+$('#xq').addEventListener('input',xdraw);xdraw();
 
 $('#nor').innerHTML=N.map(n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p></div>`).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['res','log','ext','nor','pre','sol'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);scrollTo(0,0)});
