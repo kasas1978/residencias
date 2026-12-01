@@ -32,6 +32,8 @@
   .tabs{margin-bottom:14px;flex-wrap:wrap;gap:6px}
   .tabs button{padding:10px 0;font-size:.85rem;min-width:0;flex:1 1 30%}
   .tabs button,.chips button{flex:1;min-height:44px;border-radius:10px;padding:10px 8px;font-size:.95rem;font-weight:800;font-family:inherit;cursor:pointer;background:var(--input);color:var(--text);border:1px solid #4b5563}
+  .tabs{gap:10px}
+  .tabs button{flex:1 1 28%;padding:12px 6px;font-size:1rem;letter-spacing:.01em}
   .chips button{flex:0 0 auto;padding:10px 14px}
   .tabs button.on,.chips button.on{background:var(--orange);border-color:var(--orange)}
   .chips{margin-top:12px}
@@ -219,7 +221,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.8.1';$('#ver').textContent=VERSION;
+const VERSION='1.8.2';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -511,15 +513,15 @@ const X=[
 ['Portugal','Lagos','Algarve','Rua dos Bombeiros Voluntários de Lagos, 8600-577','+351282780430','https://www.iasfa.pt/rtl/','Solo personal militar. Habitación doble con desayuno; comida unos 8 € por persona. Correo: mmlagos@netvisao.pt'],
 ['Portugal','CAS Porto','Oporto','Rua Nove de Abril 912, 4250-345 Porto','+351228346640','https://www.iasfa.pt/rtl/','Estancia mínima de 3 días, todo el año. Pago solo en efectivo.'],
 ['Portugal','CR Porto Santo','Porto Santo (Madeira)','Calle Dr. Nuno Silvestre Vieira Teixeira, 9400-162','','https://www.iasfa.pt/rtl/',''],
-['República Checa','Karlovy Vary (Bellevue)','Karlovy Vary','U Imperiálu 13, 360 01','+420353222712','https://www.volareza.cz','Balneario militar, 107 camas.'],
-['República Checa','Ovčárna pod Pradědem','Jeseníky','Malá Morávka 263, 793 24 Karlova Studánka','+420973483411','https://www.volareza.cz','A 1.300 m de altitud, cerca de pistas de esquí.'],
-['República Checa','Dyje-Vranov','Vranov nad Dyjí','671 03 Vranov nad Dyjí','+420515291293','https://www.volareza.cz','Hotel y bungalows junto al embalse.'],
-['República Checa','Dyje-Bítov','Bítov','Bítov 351, 671 10','+420515294617','https://www.volareza.cz','Bungalows de 4 camas, abril a octubre. Desde 48 € por persona y día.'],
-['República Checa','Bedřichov','Špindlerův Mlýn','354 51 Špindlerův Mlýn','+420973259111','https://www.volareza.cz','Hotel de 4 estrellas, más de 300 camas. Desde 52 € por persona y día.'],
-['República Checa','Jeseník (balneario)','Jeseník','Myslbekova 271, 790 03 Jeseník Lázně','+420584496111','https://www.volareza.cz','Hotel Albatros, 88 camas. Desde 52 € por persona y día.'],
-['República Checa','Malý Šišák','Špindlerův Mlýn','543 51 Špindlerův Mlýn','+420499523141','https://www.volareza.cz','Chalet de montaña en Krkonoše. Desde 52 € por persona y día.'],
-['República Checa','Měřín','Netvořice','257 44 Netvořice','+420973222111','https://www.volareza.cz','Junto a la presa de Slapy; bungalows y camping. Desde 52 € por persona y día.'],
-['República Checa','Hotel DAP','Praga','Vítězné náměstí 684/4, 160 00 Praha 6','+420973211444','https://www.volareza.cz','60 habitaciones dobles.'],
+['República Checa','Karlovy Vary (Bellevue)','Karlovy Vary','U Imperiálu 13, 360 01','+420353222712','https://www.volareza.cz/hotel-bellevue/cz/o-hotelu','Balneario militar, 107 camas.'],
+['República Checa','Ovčárna pod Pradědem','Jeseníky','Malá Morávka 263, 793 24 Karlova Studánka','+420973483411','https://www.volareza.cz/vz-ovcarna-pod-pradedem/','A 1.300 m de altitud, cerca de pistas de esquí.'],
+['República Checa','Dyje-Vranov','Vranov nad Dyjí','671 03 Vranov nad Dyjí','+420515291293','https://www.volareza.cz/vz-dyje-vranov/','Hotel y bungalows junto al embalse.'],
+['República Checa','Dyje-Bítov','Bítov','Bítov 351, 671 10','+420515294617','https://www.volareza.cz/vz-dyje-bitov/','Bungalows de 4 camas, abril a octubre. Desde 48 € por persona y día.'],
+['República Checa','Bedřichov','Špindlerův Mlýn','354 51 Špindlerův Mlýn','+420973259111','https://www.volareza.cz/vz-bedrichov/','Hotel de 4 estrellas, más de 300 camas. Desde 52 € por persona y día.'],
+['República Checa','Jeseník (balneario)','Jeseník','Myslbekova 271, 790 03 Jeseník Lázně','+420584496111','https://www.volareza.cz/vll-jesenik/','Hotel Albatros, 88 camas. Desde 52 € por persona y día.'],
+['República Checa','Malý Šišák','Špindlerův Mlýn','543 51 Špindlerův Mlýn','+420499523141','https://www.volareza.cz/vz-bedrichov-maly-sisak/','Chalet de montaña en Krkonoše. Desde 52 € por persona y día.'],
+['República Checa','Měřín','Netvořice','257 44 Netvořice','+420973222111','https://www.volareza.cz/vz-merin/','Junto a la presa de Slapy; bungalows y camping. Desde 52 € por persona y día.'],
+['República Checa','Hotel DAP','Praga','Vítězné náměstí 684/4, 160 00 Praha 6','+420973211444','https://www.volareza.cz/hotel-dap/','60 habitaciones dobles.'],
 ['Rumanía','Hotel Haiducului','Bucarest','Aleea Haiducului 5-7, sector 6','+40214023400','https://clims.mpn.ro','Reservas: drp@mapn.ro'],
 ['Rumanía','Brașov','Brașov','Club de las Fuerzas Armadas, Str. Mureșenilor 29','+40214023400','https://clims.mpn.ro','Reservas: drp@mapn.ro'],
 ['Rumanía','Sibiu','Sibiu','Club de las Fuerzas Armadas, Bd. Victoriei 3-5','+40214023400','https://clims.mpn.ro','15 habitaciones dobles. Desde 59 € por persona y día.'],
@@ -527,14 +529,14 @@ const X=[
 ['Rumanía','Sinaia','Sinaia (Prahova)','Centro militar de salud, Str. Cazărmii 10','+40214023400','https://clims.mpn.ro','Desde 52 € por persona y día.'],
 ['Rumanía','Eforie Sud','Eforie Sud (Constanța)','Str. Gării 1','','https://clims.mpn.ro','Centro «Carmen Sylva». Desde 55 € por persona y día.'],
 ['Rumanía','Cap Aurora','Mangalia (Mar Negro)','Hoteles Agat, Rubin y Coral','+40214023400','https://clims.mpn.ro','Playa privada. Desde 48 € por persona y día. Se reserva por Brașov.'],
-['Polonia','Jurata «Delfin»','Península de Hel','','','https://rewitajurata.pl','Habitación con balcón.'],
-['Polonia','Jurata «Bursztyn»','Bahía de Puck','','','','Apartamento de planta baja para dos personas.'],
+['Polonia','Jurata «Delfin»','Península de Hel','','','https://rewitajuratadelfin.wa.profitroom.com/','Habitación con balcón.'],
+['Polonia','Jurata «Bursztyn»','Bahía de Puck','','','https://rewitajuratabursztyn.wa.profitroom.com/','Apartamento de planta baja para dos personas.'],
 ['Polonia','Jurata «Kormoran»','Península de Hel','','','https://rewitajuratakormoran.wa.profitroom.com/','Casas de verano junto a playa privada.'],
-['Polonia','Jurata «Jantar»','Bahía de Puck','','','https://rewitajuratajantar.wa.profitroom.com/','Complejo de cinco plantas.'],
+['Polonia','Jurata «Jantar»','Bahía de Puck','','','https://rewitajuratajantar.wa.profitroom.com/pokoje/goplana-apartament-2-os-superior-duzy','Complejo de cinco plantas.'],
 ['Polonia','Jurata «Czajka»','Bahía de Puck','','','https://rewitajurataczajka.wa.profitroom.com/','Casas para 2, 3 y 4 personas; media pensión; admite mascotas (25 PLN al día).'],
 ['Polonia','Sopot «Korab»','Sopot','','','','Habitaciones dobles con vistas a la bahía de Gdańsk.'],
-['Polonia','Sopot «Imperial»','Sopot','','','','Junto a la playa; opción familiar de cuatro personas.'],
-['Polonia','Sopot «Rusałka»','Sopot','','','','Palacio modernista; habitación económica individual.'],
+['Polonia','Sopot «Imperial»','Sopot','','','https://rewitasopotimperial.wa.profitroom.com/pokoje/imperial-superior-4os','Junto a la playa; opción familiar de cuatro personas.'],
+['Polonia','Sopot «Rusałka»','Sopot','','','https://rewitasopotrusaka.wa.profitroom.com/pokoje/rusalka-eco-single-101-102','Palacio modernista; habitación económica individual.'],
 ['Francia','Hôtel Voltaire','París (Le Kremlin-Bicêtre)','6 Rue Voltaire, 94270 Le Kremlin-Bicêtre','+33149602323','https://www.igesa.fr/vos-vacances/nos-prestations/hotels-et-residences/fiche-hotel/etablissement/paris-hotel-voltaire','148 habitaciones. Correo: voltaire@igesa.fr'],
 ['Francia','Hôtel Descartes','París (Montrouge)','160-162 avenue Henri-Ginoux, 92120 Montrouge','+33140926262','https://www.igesa.fr/vos-vacances/nos-prestations/hotels-et-residences/fiche-hotel/etablissement/paris-hotel-premium-descartes','A 100 m del metro. Correo: descartes@igesa.fr'],
 ['Francia','Hôtel Diderot','París (Le Kremlin-Bicêtre)','1 rue Élisée-Reclus, 94270 Le Kremlin-Bicêtre','+33147262626','https://www.igesa.fr/vos-vacances/nos-prestations/hotels-et-residences/fiche-hotel/etablissement/paris-hotel-diderot','Cerca del metro Porte d’Italie. Correo: diderot@igesa.fr'],
@@ -567,17 +569,17 @@ const X=[
 ['Italia','Bressanone (Residencia Europa)','Bressanone (Bolzano)','Centro histórico, junto al río Isarco','','','44 habitaciones, 110 camas.'],
 ['Grecia','Agia Marina','Atenas (Ática)','Naval Officer’s Resort','+302294060000','https://geetha.mil.gr/en/clims-vacations-abroad/','Residencia de oficiales de la Armada griega.'],
 ['Grecia','Aktion','Etolia-Acarnania','','','https://geetha.mil.gr/wp-content/uploads/2020/06/aktio.pdf','A 380 km de Atenas, en el golfo de Ambracia.'],
-['Grecia','Corfú','Isla de Corfú','Estación Naval de Corfú','','https://geetha.mil.gr/en/clims-vacations-abroad/','14 habitaciones. 50 € al día para 2 personas.'],
+['Grecia','Corfú','Isla de Corfú','Estación Naval de Corfú','','https://geetha.mil.gr/wp-content/uploads/2019/11/corfu_naske_info.pdf','14 habitaciones. 50 € al día para 2 personas.'],
 ['Grecia','Poros','Isla de Poros','Marina Helénica','','https://geetha.mil.gr/wp-content/uploads/2019/11/poros_info.pdf','MTC Poros Resort. Se cruza en ferry desde Galata.'],
 ['Grecia','Skotina','Pieria (monte Olimpo)','','','https://geetha.mil.gr/wp-content/uploads/2020/06/BROCHURE-SKOTINA.pdf','16 apartamentos y 126 suites. Pago en efectivo o con tarjeta, solo en recepción.'],
 ['Grecia','KEDA Zoumberi','Ática (cerca de Atenas)','','','https://www.haf.gr/staff/keda/keda-zoumberi/','Bungalows y habitaciones tipo motel; accesible. 50 € por noche para 2 personas.'],
-['Hungría','Hotel Hadik','Budapest','Ajtósi Dürer sor 29, H-1146 Budapest','','','12 dobles, 2 apartamentos familiares y 18 suites.'],
-['Hungría','Hotel Aranyhíd','Balatonkenese (lago Balaton)','Tompa Mihály utca 1, 8172 Balatonakarattya','','','Habitaciones con balcón y vistas al lago.'],
+['Hungría','Hotel Hadik','Budapest','Ajtósi Dürer sor 29, H-1146 Budapest','','https://bphkk.hu/kategoria/udultetes/','12 dobles, 2 apartamentos familiares y 18 suites.'],
+['Hungría','Hotel Aranyhíd','Balatonkenese (lago Balaton)','Tompa Mihály utca 1, 8172 Balatonakarattya','','https://bphkk.hu/kategoria/udultetes/','Habitaciones con balcón y vistas al lago.'],
 ['Alemania','Norderney','Isla de Norderney','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-norderoog/','Hotel de 56 habitaciones.'],
 ['Alemania','Göhren','Isla de Rügen','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-am-suedstrand-und-ferienwohnung-goehren/','Hotel de 33 habitaciones.'],
 ['Alemania','Grömitz','Mar Báltico','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-seeburg-und-ferienwohnung-groemitz/','Hotel de 65 habitaciones.'],
 ['Alemania','Brauneberg (Hotel Lindenhof)','Valle del Mosela','Lindenstrasse 5, 54472 Brauneberg','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/hotel-lindenhof/',''],
-['Alemania','Grünheide (Haus am Werlsee)','Berlín','Walter-Rathenau-Strasse 20, 15537 Grünheide','','','44 habitaciones, 2 adaptadas.'],
+['Alemania','Grünheide (Haus am Werlsee)','Berlín','Walter-Rathenau-Strasse 20, 15537 Grünheide','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-am-werlsee/','44 habitaciones, 2 adaptadas.'],
 ['Alemania','Oberwiesenthal','Erzgebirge','Hüttenbachstrasse 1, 09484 Oberwiesenthal','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-wiesenthal-und-ferienwohnung/','Centro de esquí; 83 habitaciones.'],
 ['Alemania','Garmisch (Hotel Edelweiss)','Garmisch-Partenkirchen','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/hotel-edelweiss/','21 habitaciones. Aparcamiento subterráneo 5 € por noche.'],
 ['Alemania','Bruck (Austria)','Bruck an der Großglocknerstraße','Kroessenbachstrasse 12, 5671 Bruck','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/kroessenbacherhof/','Media pensión. En Austria.'],
