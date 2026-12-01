@@ -158,13 +158,14 @@
         <a class="btn" href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/eae/sap/" target="_blank" rel="noopener">Aire (SAP)</a>
       </div></div>
     <div class="card"><span class="title">Régimen de alimentación</span>
-      <p><b>AD</b> alojamiento y desayuno · <b>MP</b> media pensión · <b>S/A</b> sin alimentación. Interpretación habitual de las siglas; confírmala en la convocatoria.</p></div>
+      <p>El régimen indica qué comidas incluye la estancia:</p><p><b>AD</b> alojamiento y desayuno · <b>MP</b> media pensión (desayuno y una comida) · <b>S/A</b> sin alimentación. Las residencias sin etiqueta no tienen el dato; consúltalo en la convocatoria o llamando a la residencia.</p></div>
   </section>
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const VERSION='1.4';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
+const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
 {n:'Fuerte Santiago',l:'Algeciras (Cádiz)',e:'ET',c:'A',g:'AD',d:'Avda. Capitán Ontañón 1-3, 11202',t:'956589600',m:'fuertesantiago@et.mde.es',i:'Piscina, solárium, terraza, gimnasio, barbacoa, sala polivalente, comedores, cafetería, lavadoras, aparcamiento, wifi',h:'43 dobles (1 PMR), 2 cuádruples, 3 triples, 2 dobles superior · 107 plazas'},
 {n:'Archena',l:'Archena (Murcia)',e:'ET',c:'A',g:'AD',d:'Av. de la Residencia Militar 2, 30600',t:'968688230',m:'archena@et.mde.es',i:'Jardines, cafetería, terraza, aparcamiento, salón recreativo, sala de lectura, consulta médica',h:'10 matrimonio, 55 dobles (2 accesibles)',o:'A unos 200 m del balneario de Archena'},
@@ -222,7 +223,7 @@ function draw(){
   const it=R.filter(r=>(!fe||r.e===fe)&&(!q||norm(r.n+' '+r.l).includes(q)));
   $('#cnt').textContent=it.length+' residencia'+(it.length===1?'':'s')+' de descanso';
   $('#list').innerHTML=it.map(r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
-  <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.g?`<span class="tag">${esc(r.g)}</span>`:''}</div>
+  <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
   ${r.o?`<p class="obs">${esc(r.o)}</p>`:''}
   ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
   ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">Llamar</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">Correo</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}</div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
