@@ -232,7 +232,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.38';$('#ver').textContent=VERSION;
+const VERSION='1.39';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -326,7 +326,14 @@ const f2=n=>n.toFixed(2).replace('.',',');
 const TSG={F:['julio y agosto','junio, septiembre, Semana Santa y Navidad','resto del año'],M:['julio y agosto','ninguna','resto del año'],R:['julio y agosto','mayo, junio y septiembre','resto del año'],V:['julio y agosto','del 1 al 15 de septiembre y Semana Santa','resto del año'],C:['julio y agosto','del 16 al 30 de junio y del 1 al 15 de septiembre','resto del año'],L:['julio, agosto, Semana Santa y Navidad','resto del año','ninguna'],I:['julio y agosto','Semana Santa y Navidad','resto del año'],K:['julio, agosto, septiembre y Semana Santa','abril (fuera de Semana Santa), mayo, junio y octubre','enero a marzo (salvo Semana Santa), noviembre y diciembre'],B:['julio y agosto','junio y septiembre','resto del año'],T:['todo el año','ninguna','ninguna']};
 const TSN={'La Cortina':'F','Galatea':'F','El Montón':'F','Balandra':'F','Javier Quiroga':'M','C. García Romeral':'M','Evaristo Díaz':'R','Dorna':'R','Tramontana':'R','Vapor':'V','San Carlos':'V','El Castillito':'C','La Muralla':'L','Ícue':'I','Cristóbal Colón':'K','Corbeta':'B','Almirante Miranda':'B','Llaúd':'B','Navío':'T','Bajel':'T'};
 const tsea=r=>{const g=TSG[TSN[r.n]];return g?`<p class="obs"><b>Temporadas de descanso (cuadro de la Armada):</b> alta: ${g[0]}; media: ${g[1]}; baja: ${g[2]}. Semana Santa: del viernes anterior al lunes siguiente. Navidad: del 20 de diciembre al 10 de enero. Pueden cambiar cada año.</p>`:''};
+const ETB=[['Habitación doble',21.335],['Doble uso individual',17.068],['Individual',14.933],['Cama supletoria o cuna',3.732],['Doble superior',25.602],['Triple',28.799],['Cuádruple',32.531],['Familiar (5 plazas)',36.263],['Apartamento (2 plazas)',26.933],['Apartamento (4 plazas)',34.136],['Apartamento (7 plazas)',37.868]];
+const ETC={A:1.4,B:1.2};
+const e2=v=>(Math.round(v*100+1e-9)/100).toFixed(2).replace('.',',');
+function preciosET(r){const k=ETC[r.c];if(!k)return '';const rs=ETB.slice(0,k===1.4?11:8);
+  const t=(tit,fn)=>`<p class="obs"><b>${tit}</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr>${rs.map(x=>`<tr><td>${x[0]}</td>${fn(x[1]*k).map(v=>`<td>${e2(v)}</td>`).join('')}</tr>`).join('')}</table>`;
+  return `<details class="det"><summary>Precios 2025 (Ejército de Tierra)</summary>${t('Transeúnte, temporada alta (€/día, sin IVA)',o=>[o,o*.8,o*.6])}${t('Transeúnte, temporada baja (−25 %)',o=>[o*.75,o*.6,o*.45])}${t('Permanente (utilización como RLM, −50 %)',o=>[o*.5,o*.4,o*.3])}<p class="obs">Anexo V de la NT 09/11, en vigor desde el 01/01/2025. Precios por habitación y día; más 10 % de IVA. Suboficiales −20 % y tropa y marinería −40 % sobre el precio de oficiales. Con otras reducciones acumuladas (familia numerosa 15 % o 25 %) el máximo es −25 % en temporada alta, −35 % en baja y −70 % como RLM. Las habitaciones de mayor capacidad y los apartamentos solo están en las residencias que los tengan.</p></details>`}
 function precios(r){
+  if(r.e==='ET')return preciosET(r);
   if(r.e!=='AR'||!r.c)return '';
   const cs=r.c.split('/').filter(x=>PD[x]);let h='';
   if(/RMDA|^RLA/.test(r.k||'')||/^ALA\/RLA/.test(r.k||'')){
@@ -526,6 +533,7 @@ const X=[
 ['Bélgica','Middelkerke','Ostende','J. Casselaan 3, Middelkerke','+3259310647','https://www.cdsca-ocasc-website.be/fr/services/vacances/clims/middelkerke-clims/','Frente a la playa, habitaciones dobles.'],
 ['Bélgica','Cascatelles','Spa (Ardenas)','Rue Chelui, 4900 Spa','','https://www.cdsca-ocasc-website.be/fr/services/vacances/clims/spa-clims/','Apartamentos de 5 plazas y parque acuático.'],
 ['Bélgica','Koksijde («’t Liefoord»)','Koksijde (costa)','Koksijde','','','Sábanas y mantas no incluidas (se alquilan).']
+['Bulgaria','Hotel Shipka (3 estrellas)','Sofía','Bul. Gen. Totleben 34A, 1606 Sofía','','','Abierto todo el año, en el centro de Sofía. 8 apartamentos, 14 individuales y 82 dobles. Spa y gimnasio de pago. Tarifa CLIMS en recepción, doble de lunes a jueves desde 46 € (estándar) y 52 € (lujo); viernes a domingo desde 42 € y 49 €. Con desayuno, aparcamiento, tasa turística, IVA y seguro. Menores de 3 años gratis; de 3 a 13 años, 50 % de descuento.'],
 ];
 const XF={'Portugal':'portugal','República Checa':'republica-checa','Rumanía':'rumania','Polonia':'polonia','Francia':'francia','Italia':'italia','Grecia':'grecia','Hungría':'hungria','Alemania':'alemania','Bélgica':'belgica'};
 let xp='';
