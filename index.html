@@ -72,7 +72,7 @@
   .ej{margin:0 0 14px}.ej>summary{display:block;cursor:pointer;list-style:none;background:var(--card);border-left:5px solid var(--ac);border-radius:14px;padding:16px;font-weight:800;font-size:1.1rem}.ej>summary::after{content:"▾";float:right}.ej[open]>summary{margin-bottom:12px}.ej>.note{margin:4px 2px 6px}.ej>.chips{margin:0 0 10px}.ej>select{margin-bottom:12px}
   .det summary::after{content:"▾";margin-left:8px}
   .det summary{background:none;padding:0;margin:8px 0 0;min-height:36px;font-size:.8rem}
-  body[data-p=ET]{--ac:#15803d}body[data-p=AR]{--ac:#2563eb}body[data-p=EA]{--ac:#0284c7}
+  body[data-p=ET]{--ac:#15803d}body[data-p=AR]{--ac:#2563eb}body[data-p=EA]{--ac:#0284c7}body[data-p=EXT]{--ac:#9333ea}
   .bnav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;background:#0b1220;border-top:1px solid #374151;padding-bottom:env(safe-area-inset-bottom)}
   .bnav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font:800 .8rem Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
   .bnav button.on{color:#fff;border-top-color:var(--ac)}
@@ -93,6 +93,7 @@
   <button type="button" data-t="ET" class="on"><i>🪖</i>Tierra</button>
   <button type="button" data-t="AR"><i>⚓</i>Armada</button>
   <button type="button" data-t="EA"><i>✈️</i>Aire</button>
+  <button type="button" data-t="EXT"><i>🌍</i>Extranjero</button>
   <button type="button" data-t="MAS"><i>☰</i>Más</button>
 </nav>
 <main>
@@ -179,9 +180,17 @@
       <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
     </div>
   </section>
-  <section id="p-MAS" hidden>
-    <div id="offw"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;margin-bottom:14px">Guardar fichas sin conexión (~95 MB)</button></div>
-    <details class="ej"><summary>Extranjero (CLIMS)</summary>
+  <section id="p-EXT" hidden>
+    <div class="card">
+      <label for="xq">Centros CLIMS en el extranjero (2026)</label>
+      <input id="xq" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
+    </div>
+    <div class="cnt" id="xcnt"></div>
+    <div id="xlist"></div>
+    <div class="card aviso"><span class="title">Aviso</span>
+      <div class="note" style="margin-top:0">Fichas del Negociado CLIMS (DIAPER) de 2026. Los centros son de socios extranjeros y están sujetos a cambios: confirma plazas, precios y requisitos con el centro y en DIAPER.</div>
+    </div>
+    <details class="ej"><summary>Cómo funciona y cómo solicitar</summary>
     <div class="card"><span class="title">Cómo funciona</span>
       <div class="note" style="margin-top:0">Los centros los ofrecen los países del comité CLIMS (España, Alemania, Bélgica, Bulgaria, Francia, Grecia, Hungría, Italia, Polonia, Portugal, República Checa y Rumanía) para solicitarlos de forma individual. En verano (normalmente del 16 de junio al 15 de septiembre) se ofertan por convocatoria pública en el BOD, con sus normas particulares.</div>
       <details class="det"><summary>Quién puede solicitarlas</summary><div class="note">Personal militar profesional del Ejército de Tierra y de los Cuerpos Comunes adscritos a su Acción Social, en servicio activo, reserva (con o sin destino), suspensión de funciones o excedencia por violencia de género; militares retirados; cónyuges viudos y huérfanos de esos titulares. SARFAS y capellanes castrenses, según los apartados que fija la web.</div></details>
@@ -192,16 +201,10 @@
       <details class="det"><summary>Seguro médico y Tarjeta Sanitaria Europea</summary><div class="note">Se aconseja llevar seguro sanitario en vigor para viajes al extranjero y la Tarjeta Sanitaria Europea con caducidad posterior a la fecha de regreso. Infórmate con tu aseguradora de las prestaciones en el país.</div></details>
       <div class="note">Fuente: web de DIAPER (Ejército de Tierra), consultada el 01/12/2026. DIAPER, Negociado de Extranjero: Pº Moret 3, 28008 Madrid · 91 780 88 95 / 96.</div>
     </div>
-    <div class="card">
-      <label for="xq">Centros CLIMS en el extranjero (2026)</label>
-      <input id="xq" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
-    </div>
-    <div class="cnt" id="xcnt"></div>
-    <div id="xlist"></div>
-    <div class="card aviso"><span class="title">Aviso</span>
-      <div class="note" style="margin-top:0">Fichas del Negociado CLIMS (DIAPER) de 2026. Los centros son de socios extranjeros y están sujetos a cambios: confirma plazas, precios y requisitos con el centro y en DIAPER.</div>
-    </div>
     </details>
+  </section>
+  <section id="p-MAS" hidden>
+    <div id="offw"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;margin-bottom:14px">Guardar fichas sin conexión (~95 MB)</button></div>
     <details class="ej"><summary>Normativa general</summary><div id="nor"></div></details>
     <details class="ej"><summary>Quién puede usarlas</summary>
     <div class="card"><span class="title">Quién puede usarlas (descanso)</span>
@@ -224,7 +227,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.27';$('#ver').textContent=VERSION;
+const VERSION='1.29';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -525,7 +528,7 @@ const nc=n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="
 const NA={ET:[0,1,3,4,6,7],AR:[0,1,7],EA:[0,1,5,7]};
 EO.forEach(k=>$('#nor-'+k).innerHTML=NA[k].map(i=>nc(N[i])).join(''));
 $('#nor').innerHTML=N.map(n=>nc(n)).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
-const PG={ET:'EJÉRCITO DE TIERRA',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',MAS:'EXTRANJERO Y NORMATIVA'};
+const PG={ET:'EJÉRCITO DE TIERRA',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',EXT:'EXTRANJERO (CLIMS)',MAS:'NORMATIVA Y ENLACES'};
 function go(p){document.body.dataset.p=p;$$('.bnav button').forEach(x=>x.classList.toggle('on',x.dataset.t===p));Object.keys(PG).forEach(t=>$('#p-'+t).hidden=t!==p);$('#sub').textContent=PG[p];try{localStorage.setItem('respg',p)}catch(e){}scrollTo(0,0)}
 $$('.bnav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let p0='ET';try{p0=localStorage.getItem('respg')||'ET'}catch(e){}go(PG[p0]?p0:'ET');
@@ -540,7 +543,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
   const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf'];
-  const c=await caches.open('residencias-v27');let n=0,e=0;b.disabled=true;
+  const c=await caches.open('residencias-v29');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
