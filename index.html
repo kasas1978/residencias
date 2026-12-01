@@ -224,7 +224,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.26';$('#ver').textContent=VERSION;
+const VERSION='1.27';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -277,16 +277,9 @@ const R=[
 {n:'La Muralla',l:'Cartagena (Murcia)',e:'AR',k:'RLA/RMDA',c:'C/D',d:'C/ Muralla del Mar 10',t:'968509342',m:'residencialamuralla@fn.mde.es',i:'Cafetería, comedor, wifi, TV y frigorífico, gimnasio, lavandería y office autoservicio',h:'91: 27 dobles, 57 individuales, 4 triples, 3 cuádruples',o:'Admite: Oficiales y Suboficiales.'},
 {n:'Corbeta',l:'Palma de Mallorca',e:'AR',k:'RLA/RMDA',c:'D',d:'Estación Naval de Porto Pi, Ctra. Dique del Oeste 1, 07015',t:'971709912',m:'respalm@mde.es',i:'Parking reservado en la base',h:'12: 6 individuales, 4 dobles, 2 adaptadas. Cama supletoria',o:'Admite: Oficiales y Suboficiales.'},
 {n:'Bajel',l:'Las Palmas de Gran Canaria',e:'AR',k:'RLA/RMDA',c:'C/D',d:'C/ León y Castillo 310, 35007',t:'928443664',m:'rlabajel@mde.es',i:'Cafetería, comedor, wifi, lavandería, piscina, terraza, instalaciones deportivas de la base',h:'65: 30 dobles, 28 individuales, 1 doble adaptada, 6 suites',o:'Admite: Oficiales, Suboficiales y MPTM.'},
-{n:'Bergantín',l:'Palma de Mallorca',e:'AR',k:'ALA',c:'D',d:'Estación Naval de Porto Pi, Ctra. Dique del Oeste 1, 07015',t:'971709912',m:'respalm@mde.es',i:'Internet, lavandería autoservicio, piscina, instalaciones deportivas de la base',h:'4 dobles',o:'Admite: Oficiales y Suboficiales.'},
-{n:'Carabela',l:'Rota (Cádiz)',e:'AR',k:'ALA',c:'D',d:'Base Naval de Rota, 11530',t:'956827483',m:'alojamiento_mptm_rota@mde.es',i:'Wifi, sala de TV, lavandería, parking',h:'264 individuales, en módulos de 8',o:'Admite: MPTM.'},
-{n:'Balandra',l:'Ferrol (A Coruña)',e:'AR',k:'ALA/RLA',c:'D/C',d:'C/ Irmandiños s/n, 15490',t:'981338900',m:'alojamiento_mptm_ferrol@fn.mde.es',i:'Wifi',h:'172: 106 dobles, 66 individuales',o:'Admite: MPTM.'},
-{n:'Goleta',l:'Madrid',e:'AR',k:'ALA',c:'D',d:'C/ Trinquete 4, 28033',t:'917674700',m:'alalagoleta@mde.es',i:'Lavandería, wifi, salones de TV y lectura, gimnasio',h:'84: 60 individuales, 24 dobles con baño',o:'Admite: Suboficiales.'},
-{n:'San Lorenzo del Puntal',l:'Cádiz',e:'AR',k:'ALA',c:'E',d:'Estación Naval de Puntales, C/ Salvador Viniegra y Valdés s/n, 11011',t:'956545082',m:'alapuntales@fn.mde.es',i:'Internet, aparcamiento, habitaciones climatizadas, lavandería, sala de TV, gimnasio',h:'24 cuádruples',o:'Admite: MPTM.'},
-{n:'Vapor',l:'Cádiz',e:'AR',k:'ALA/RLA',c:'D/C',d:'Estación Naval de Puntales, C/ Salvador Viniegra y Valdés s/n, 11011',t:'956545082',m:'alapuntales@fn.mde.es',i:'Internet, aparcamiento, habitaciones climatizadas, TV, lavandería, sala de estar, gimnasio',h:'15 individuales con baño',o:'Admite: Oficiales y Suboficiales.'},
-{n:'Chereguini',l:'Cartagena (Murcia)',e:'AR',k:'ALA/RLA',c:'D/C',d:'C/ Real s/n, Arsenal Militar, 30290',t:'968127102',m:'alachereguini@mde.es',i:'Wifi, sala de TV, gimnasio, biblioteca, office',h:'67: 2 dobles, 65 individuales',o:'Admite: Oficiales y Suboficiales.'},
-{n:'Galeaza',l:'San Fernando (Cádiz)',e:'AR',k:'ALA',c:'D',d:'Avda. de la Armada s/n, 11110',t:'956599022',m:'alagaleaza@mde.es',i:'Wifi, salas de TV, lavandería autoservicio, parking',h:'176 individuales, en módulos de 8',o:'Admite: MPTM.'},
-{n:'Pinaza',l:'Las Palmas de Gran Canaria',e:'AR',k:'ALA',c:'E',d:'C/ León y Castillo 310, 35007',t:'928443107',m:'alapinaza-reservas@mde.es',i:'Internet, lavandería autoservicio, piscina, instalaciones deportivas de la base',h:'77: 63 dobles, 10 individuales, 4 triples',o:'Admite: MPTM.'},
-{n:'Galera',l:'Cartagena (Murcia)',e:'AR',k:'ALA',c:'D',d:'C/ Real s/n, Arsenal Militar, 30290',t:'968127125',m:'alagalera@mde.es',i:'Wifi, sala de TV, parking exterior, lavandería, gimnasio, TV en habitaciones',h:'88 individuales',o:'Admite: MPTM.'}
+{n:'Balandra',l:'Ferrol (A Coruña)',e:'AR',k:'RLA',c:'D/C',d:'C/ Irmandiños s/n, 15490',t:'981338900',m:'alojamiento_mptm_ferrol@fn.mde.es',i:'Wifi',h:'172: 106 dobles, 66 individuales',o:'Admite: MPTM.'},
+{n:'Vapor',l:'Cádiz',e:'AR',k:'RLA',c:'D/C',d:'Estación Naval de Puntales, C/ Salvador Viniegra y Valdés s/n, 11011',t:'956545082',m:'alapuntales@fn.mde.es',i:'Internet, aparcamiento, habitaciones climatizadas, TV, lavandería, sala de estar, gimnasio',h:'15 individuales con baño',o:'Admite: Oficiales y Suboficiales.'},
+{n:'Chereguini',l:'Cartagena (Murcia)',e:'AR',k:'RLA',c:'D/C',d:'C/ Real s/n, Arsenal Militar, 30290',t:'968127102',m:'alachereguini@mde.es',i:'Wifi, sala de TV, gimnasio, biblioteca, office',h:'67: 2 dobles, 65 individuales',o:'Admite: Oficiales y Suboficiales.'},
 ];
 const FI={'Armilla':'ea-armilla','El Prat':'ea-el-prat','Navío':'ar-navio','Galeón':'ar-galeon','La Cortina':'ar-la-cortina','Galatea':'ar-galatea','El Montón':'ar-el-monton','Javier Quiroga':'ar-javier-quiroga','C. García Romeral':'ar-c-garcia-romeral','Evaristo Díaz':'ar-evaristo-diaz','Dorna':'ar-dorna','San Carlos':'ar-san-carlos','La Muralla':'ar-la-muralla','Corbeta':'ar-corbeta','Bajel':'ar-bajel','Bergantín':'ar-bergantin','Carabela':'ar-carabela','Balandra':'ar-balandra','Goleta':'ar-goleta','San Lorenzo del Puntal':'ar-san-lorenzo-del-puntal','Vapor':'ar-vapor','Chereguini':'ar-chereguini','Galeaza':'ar-galeaza','Pinaza':'ar-pinaza','Galera':'ar-galera','Tramontana':'ar-tramontana','Almirante Miranda':'ar-almirante-miranda','Llaúd':'ar-llaud','Cristóbal Colón':'ar-cristobal-colon','Ícue':'ar-icue','El Castillito':'ar-el-castillito','Los Cogorros':'ea-los-cogorros','Navacerrada (Aire)':'ea-navacerrada','Málaga':'ea-malaga','Los Alcázares':'ea-los-alcazares','Riu Clar':'ea-riu-clar','Pollensa':'ea-pollensa','Fuerte Santiago':'fuerte-santiago','Archena':'archena','La Cortadura':'la-cortadura','La Plana (núcleo La Plana)':'la-plana','La Plana (núcleo Castalia)':'la-plana-castalia','El Baluarte':'el-baluarte','Coronel Gallegos':'coronel-gallegos','Fernando Primo de Rivera':'primo-de-rivera','Héroes de Filipinas (núcleo El Soto)':'heroes-filipinas-el-soto','Héroes de Filipinas (núcleo San Antonio)':'heroes-filipinas-san-antonio','Santa Bárbara':'santa-barbara','Mahón':'mahon','Mahón (núcleo San Felipe)':'mahon-san-felipe','Castañón de Mena (núcleo A)':'castanon-de-mena-a','Castañón de Mena (núcleo B, Reyes Católicos)':'castanon-de-mena-reyes-catolicos','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'castanon-de-mena-lujan','Es Fortí':'es-forti','Navacerrada':'navacerrada','Rey Juan Carlos I':'rey-juan-carlos-i','Virgen del Puerto':'virgen-del-puerto','Paso Alto':'paso-alto','San Hermenegildo':'san-hermenegildo'};
 R.forEach(r=>{if(FI[r.n])r.f='fichas/'+FI[r.n]+'.pdf'});
@@ -345,7 +338,7 @@ function draw(k){
   const dd=base.filter(inD),rl=base.filter(r=>!inD(r));
   if(cn[k]){cn[k].d=dd.length;cn[k].r=rl.length}
   const it=s==='L'?rl.filter(r=>!fa||tipo(r)===fa):dd,none=s==='L'&&k==='ET';
-  $('#list-'+k).innerHTML=none?'':(k==='AR'&&s==='L'?`<p class="note">Tipo de alojamiento</p>${chip(k,'t',TIPO,fa)}`:'')+(k==='ET'?'':`<p class="note">Quién puede alojarse</p>${chip(k,'d',DEST,fb[k])}`)+(it.map(card).join('')||'<div class="card"><p>Sin resultados.</p></div>');
+  $('#list-'+k).innerHTML=none?'':(k==='ET'?'':`<p class="note">Quién puede alojarse</p>${chip(k,'d',DEST,fb[k])}`)+(it.map(card).join('')||'<div class="card"><p>Sin resultados.</p></div>');
   $('#cnt-'+k).textContent=none?'':it.length+(s==='L'?' alojamiento':' residencia')+(it.length===1?'':'s');
 }
 /* [comunidad, A=ALA Armada/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
@@ -402,17 +395,6 @@ const L=[
 ['Canarias','R','Las Palmas','Bajel (RLA)','928443197','rlabajel@mde.es','11000','Armada · Cat. C/D'],
 ['Murcia','R','Cartagena','La Muralla (RLA)','968509342','residencialamuralla@fn.mde.es','11000','Armada · Cat. C/D'],
 ['Islas Baleares','R','Palma de Mallorca','La Corbeta (RLA)','971709900','residencialacorbeta@fn.mde.es','11000','Armada · Cat. C/D'],
-['Madrid','A','Madrid','Fragata (ALA)','917674500','alafragata@mde.es','10000','Armada · Cat. D'],
-['Madrid','A','Madrid','Goleta (ALA)','917674700','alagoleta@mde.es','01000','Armada · Cat. D'],
-['Galicia','A','Ferrol','Balandra (ALA)','981338900','alojamiento_mptm_ferrol@fn.mde.es','00100','Armada · Cat. D/C'],
-['Andalucía','A','Rota','Carabela (ALA)','956827483','alojamientos_mptm_rota@mde.es','00100','Armada · Cat. D'],
-['Andalucía','A','San Fernando','Galeaza (ALA)','956599022','alagaleaza@mde.es','00100','Armada · Cat. D'],
-['Andalucía','A','Cádiz','San Lorenzo del Puntal (ALA)','956545082','alapuntales@fn.mde.es','00100','Armada · Cat. E'],
-['Andalucía','A','Cádiz','Vapor (ALA)','956545082','alapuntales@fn.mde.es','11000','Armada · Cat. D/C'],
-['Murcia','A','Cartagena','Galera (ALA)','968127125','alagalera@mde.es','00100','Armada · Cat. D'],
-['Murcia','A','Cartagena','Chereguini (ALA)','968127103','alachereguini@mde.es','11000','Armada · Cat. D/C'],
-['Canarias','A','Las Palmas','Pinaza (ALA)','928443107','alapinaza-reservas@mde.es','00100','Armada · Cat. E'],
-['Islas Baleares','A','Palma de Mallorca','Bergantín (ALA)','971709912','respalm@mde.es','11000','Armada · Cat. D']
 ];
 const larm=x=>/^Armada/.test(x[7]||'');
 const FL=['Of','Subof','TP','CLD','CI'];
@@ -558,7 +540,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
   const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf'];
-  const c=await caches.open('residencias-v26');let n=0,e=0;b.disabled=true;
+  const c=await caches.open('residencias-v27');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
