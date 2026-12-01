@@ -221,7 +221,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.8.2';$('#ver').textContent=VERSION;
+const VERSION='1.8.3';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -590,6 +590,7 @@ const X=[
 ['Bélgica','Cascatelles','Spa (Ardenas)','Rue Chelui, 4900 Spa','','https://www.cdsca-ocasc-website.be/fr/services/vacances/clims/spa-clims/','Apartamentos de 5 plazas y parque acuático.'],
 ['Bélgica','Koksijde («’t Liefoord»)','Koksijde (costa)','Koksijde','','','Sábanas y mantas no incluidas (se alquilan).']
 ];
+const XF={'Portugal':'portugal','República Checa':'republica-checa','Rumanía':'rumania','Polonia':'polonia','Francia':'francia','Italia':'italia','Grecia':'grecia','Hungría':'hungria','Alemania':'alemania','Bélgica':'belgica'};
 let xp='';
 $('#xc').innerHTML+=[...new Set(X.map(x=>x[0]))].map(c=>`<option>${esc(c)}</option>`).join('');
 function xdraw(){
@@ -599,7 +600,7 @@ function xdraw(){
   $('#xlist').innerHTML=it.map(x=>`<div class="card"><div class="row"><p class="nm">${esc(x[1])}</p><span class="pts">${esc(x[0])}</span></div>
   <p class="loc">${esc(x[2])}${x[3]?' · '+esc(x[3]):''}</p>
   ${x[6]?`<p class="obs">${esc(x[6])}</p>`:''}
-  <div class="acts">${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" target="_blank" rel="noopener" href="${esc(x[5])}">Web</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x[3]||x[1])+' '+x[2]+' '+x[0])}">Mapa</a></div></div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
+  <div class="acts">${fbtn('fichas/ext-'+XF[x[0]]+'.pdf')}${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" target="_blank" rel="noopener" href="${esc(x[5])}">Web</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x[3]||x[1])+' '+x[2]+' '+x[0])}">Mapa</a></div></div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
 }
 $('#xq').addEventListener('input',xdraw);$('#xc').addEventListener('change',xdraw);xdraw();
 
