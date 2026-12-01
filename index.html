@@ -118,8 +118,8 @@
       <li>Puede ir con beneficiarios.</li></ul></div>
     <div class="card"><span class="title">Cómo se solicita</span>
       <ul><li>Hasta dos meses de antelación, preferentemente por la aplicación de reservas CERES.</li>
-      <li>Sin CERES: impreso del Anexo III.</li>
-      <li>Respuesta en un máximo de 48 horas en uso principal.</li></ul></div>
+      <li>Sin CERES: impreso del Anexo III de la IT 17/11.</li>
+      <li>Respuesta en un máximo de 48 horas en uso principal.</li></ul><div class="acts"><a class="btn" href="fichas/tierra-anexo-iii-rlm.pdf" target="_blank" rel="noopener">Anexo III RLM: solicitud (PDF)</a></div></div>
     <div class="card aviso"><div class="note" style="margin-top:0">Fuente de los datos del ET: IT 17/11 (act. 2013). Puede estar modificada por normativa posterior (OM 45/2022). Verifica antes de decidir.</div></div>
     </details>
     </div>
@@ -159,6 +159,7 @@
       <li>La puntuación se reduce según las plazas adjudicadas en los tres años anteriores.</li>
       <li>Renuncias: 7 días naturales desde la publicación, solo con el impreso del apéndice F, a accionsocialestival@mde.es. Después, solo justificadas; si no, «renuncia injustificada» (2 años de penalización).</li>
       <li>El pago se hace en la residencia adjudicada. Conviene llamar antes: en algunas la conserjería tiene horario restringido.</li>
+      <li>Tras la adjudicación de verano, las vacantes se piden directamente a cada residencia.</li>
       <li>Fuera de la convocatoria (impreso de la Armada): se aceptan solicitudes entre un mes y 48 horas antes; en Canarias y Baleares, hasta 3 meses antes. Se envía al director de la residencia.</li></ul>
       <div class="acts"><a class="btn" href="fichas/armada-solicitud-rl-rmda.pdf" target="_blank" rel="noopener">Solicitud RL / RMDA (PDF)</a></div></div>
     </details>
@@ -231,7 +232,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.30';$('#ver').textContent=VERSION;
+const VERSION='1.31';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -290,6 +291,8 @@ const R=[
 ];
 const FI={'Armilla':'ea-armilla','El Prat':'ea-el-prat','Navío':'ar-navio','Galeón':'ar-galeon','La Cortina':'ar-la-cortina','Galatea':'ar-galatea','El Montón':'ar-el-monton','Javier Quiroga':'ar-javier-quiroga','C. García Romeral':'ar-c-garcia-romeral','Evaristo Díaz':'ar-evaristo-diaz','Dorna':'ar-dorna','San Carlos':'ar-san-carlos','La Muralla':'ar-la-muralla','Corbeta':'ar-corbeta','Bajel':'ar-bajel','Bergantín':'ar-bergantin','Carabela':'ar-carabela','Balandra':'ar-balandra','Goleta':'ar-goleta','San Lorenzo del Puntal':'ar-san-lorenzo-del-puntal','Vapor':'ar-vapor','Chereguini':'ar-chereguini','Galeaza':'ar-galeaza','Pinaza':'ar-pinaza','Galera':'ar-galera','Tramontana':'ar-tramontana','Almirante Miranda':'ar-almirante-miranda','Llaúd':'ar-llaud','Cristóbal Colón':'ar-cristobal-colon','Ícue':'ar-icue','El Castillito':'ar-el-castillito','Los Cogorros':'ea-los-cogorros','Navacerrada (Aire)':'ea-navacerrada','Málaga':'ea-malaga','Los Alcázares':'ea-los-alcazares','Riu Clar':'ea-riu-clar','Pollensa':'ea-pollensa','Fuerte Santiago':'fuerte-santiago','Archena':'archena','La Cortadura':'la-cortadura','La Plana (núcleo La Plana)':'la-plana','La Plana (núcleo Castalia)':'la-plana-castalia','El Baluarte':'el-baluarte','Coronel Gallegos':'coronel-gallegos','Fernando Primo de Rivera':'primo-de-rivera','Héroes de Filipinas (núcleo El Soto)':'heroes-filipinas-el-soto','Héroes de Filipinas (núcleo San Antonio)':'heroes-filipinas-san-antonio','Santa Bárbara':'santa-barbara','Mahón':'mahon','Mahón (núcleo San Felipe)':'mahon-san-felipe','Castañón de Mena (núcleo A)':'castanon-de-mena-a','Castañón de Mena (núcleo B, Reyes Católicos)':'castanon-de-mena-reyes-catolicos','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'castanon-de-mena-lujan','Es Fortí':'es-forti','Navacerrada':'navacerrada','Rey Juan Carlos I':'rey-juan-carlos-i','Virgen del Puerto':'virgen-del-puerto','Paso Alto':'paso-alto','San Hermenegildo':'san-hermenegildo'};
 R.forEach(r=>{if(FI[r.n])r.f='fichas/'+FI[r.n]+'.pdf'});
+const TV={'La Cortina':['Oficiales','981 369 620'],'El Montón':['Suboficiales','981 373 032'],'Galatea':['Oficiales y suboficiales','981 369 189'],'Cristóbal Colón':['Oficiales y suboficiales','933 040 971'],'San Carlos':['Oficiales y suboficiales','956 880 400'],'El Castillito':['Marinería y tropa','956 593 074'],'Almirante Miranda':['Oficiales y suboficiales','971 157 541'],'Llaúd':['Marinería y tropa','971 157 541'],'Tramontana':['Oficiales, suboficiales y marinería permanente','971 631 500'],'La Muralla':['Oficiales y suboficiales','968 509 342'],'Ícue':['Marinería y tropa','968 532 346'],'C. García Romeral':['Suboficiales','986 884 300'],'Javier Quiroga':['Oficiales','986 884 111']};
+R.forEach(r=>{if(r.e==='AR'&&TV[r.n])r.tv=TV[r.n]});
 const GV={'Archena':'D','Castañón de Mena (núcleo A)':'D','Castañón de Mena (núcleo B, Reyes Católicos)':'N','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'N','El Baluarte':'D','Fernando Primo de Rivera':'D','Fuerte Santiago':'D','Coronel Gallegos':'D','Héroes de Filipinas (núcleo El Soto)':'D','Héroes de Filipinas (núcleo San Antonio)':'N','La Cortadura':'D|El desayuno no es obligatorio del 1 al 15 de junio ni del 16 al 30 de septiembre.','La Plana (núcleo La Plana)':'D','La Plana (núcleo Castalia)':'N|No dispone de restauración; se puede usar la del núcleo La Plana.','Mahón':'D','Es Fortí':'N','Navacerrada':'N','Paso Alto':'N','Santa Bárbara':'D','Rey Juan Carlos I':'N|Solo fines de semana y festivos hay restauración; el resto, sin restauración.','Virgen del Puerto':'N'};
 R.forEach(r=>{if(r.e==='ET'&&GV[r.n]){const[a,b]=GV[r.n].split('|');r.gv=(a==='D'?'desayuno obligatorio.':'sin alimentación obligatoria.')+(b?' '+b:'')}});
 R.forEach(r=>{if(r.e==='ET')r.o='Admite: todos los usuarios (oficiales, suboficiales, tropa permanente, tropa con C.L.D. y con C.I.). '+(r.o||'')});
@@ -341,6 +344,7 @@ const TIPO=[['','Todos'],['R','Residencia logística'],['A','Alojamiento logíst
 const card=r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
   <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.k?`<span class="tag">${r.k}</span>`:''}${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
   ${r.o?`<p class="obs">${esc(r.o)}</p>`:''}
+  ${r.tv?`<p class="obs"><b>Convocatoria de verano 2026:</b> ${esc(r.tv[0])} · tel. ${esc(r.tv[1])}</p>`:''}
   ${r.gv?`<p class="obs"><b>Fuera del 15 jun–15 sep:</b> ${esc(r.gv)}</p>`:''}
   ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
   ${precios(r)}
@@ -420,7 +424,8 @@ const lcard=x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p
   <p class="loc">${esc(x[2])} · ${esc(x[0])}</p>
   <div class="meta">${FL.map((f,i)=>x[6][i]==='1'?`<span class="tag u">${f}</span>`:'').join('')}</div>
   ${x[7]?`<p class="obs">${esc(x[7])}</p>`:''}
-  <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">Correo</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div></div>`;
+  ${x[3]==='Alcázar'?'<p class="obs">Reserva: no más de 2 meses antes; motivos particulares, con 7 días de antelación. Impreso en Adobe Acrobat, se envía a reservasrmalcazar@mde.es (más de 6 beneficiarios: otra solicitud). Garaje: altura máxima 1,85 m.</p>':''}
+  <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[3]==='Alcázar'?fbtn('fichas/alcazar-solicitud-reserva.pdf').replace('>Ficha<','>Impreso de reserva<'):''}${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">Correo</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div></div>`;
 function ldraw(k){
   if(!lst[k])return;
   const q=norm($('#q-'+k).value.trim()),st=lst[k],base=L.filter(x=>(larm(x)?'AR':'ET')===k),coms=[...new Set(base.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es'));
@@ -555,8 +560,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
-  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/armada-solicitud-rl-rmda.pdf'];
-  const c=await caches.open('residencias-v30');let n=0,e=0;b.disabled=true;
+  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/armada-solicitud-rl-rmda.pdf','fichas/alcazar-solicitud-reserva.pdf','fichas/tierra-anexo-iii-rlm.pdf'];
+  const c=await caches.open('residencias-v31');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
