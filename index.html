@@ -94,6 +94,8 @@
       <label for="q">Residencias de descanso y logísticas</label>
       <input id="q" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
       <div class="chips" id="ch"></div>
+      <div class="chips" id="ct"></div>
+      <div class="chips" id="cd"></div>
     </div>
     <div class="cnt" id="cnt"></div>
     <div id="list"></div>
@@ -234,7 +236,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.15';$('#ver').textContent=VERSION;
+const VERSION='1.16';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -315,11 +317,13 @@ const N=[
 ['Orden INT/126/2021 (BOE 15/02/2021)','Guardia Civil: clasificación, usuarios y precios de sus residencias (de unidad, descanso y estudiantes).']
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let fe='';
+let fe='',ft='',fd='';
+const tipo=r=>/^ALA/.test(r.k||'')?'A':/^RLA/.test(r.k||'')?'R':'D';
+const dest=r=>{const o=(r.o||'').split('Admite:')[1];if(!o)return null;const x=norm(o.split('. ')[0]);return{O:/(^|\W)oficiales/.test(x),S:/suboficiales/.test(x),T:/tropa|mptm|mtmp|marineria/.test(x)}};
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 function draw(){
   const q=norm($('#q').value.trim());
-  const it=R.filter(r=>(!fe||r.e===fe)&&(!q||norm(r.n+' '+r.l).includes(q)));
+  const it=R.filter(r=>(!fe||r.e===fe)&&(!ft||tipo(r)===ft||(ft==='D'&&/RMDA/.test(r.k||'')))&&(!fd||!dest(r)||dest(r)[fd])&&(!q||norm(r.n+' '+r.l).includes(q)));
   $('#cnt').textContent=it.length+' residencia'+(it.length===1?'':'s')+'';
   $('#list').innerHTML=it.map(r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
   <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.k?`<span class="tag">${r.k}</span>`:''}${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
@@ -329,6 +333,9 @@ function draw(){
 }
 $('#ch').innerHTML=['<button type="button" class="on" data-e="">Todas</button>'].concat(Object.keys(EJ).map(k=>`<button type="button" data-e="${k}">${EJ[k]}</button>`)).join('');
 $('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;fe=b.dataset.e;$$('#ch button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+function grp(id,items,set){$(id).innerHTML=items.map((x,i)=>`<button type="button"${i?'':' class="on"'} data-v="${x[0]}">${x[1]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(y=>y.classList.toggle('on',y===b));draw()}}
+grp('#ct',[['','Todo tipo'],['D','Descanso'],['R','Logística (RLA)'],['A','Alojamiento (ALA)']],v=>ft=v);
+grp('#cd',[['','Todos'],['O','Oficiales'],['S','Suboficiales'],['T','Tropa y marinería']],v=>fd=v);
 $('#q').addEventListener('input',draw);
 /* [comunidad, A=ALM/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
 const L=[
@@ -675,7 +682,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
   const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf'];
-  const c=await caches.open('residencias-v15');let n=0,e=0;b.disabled=true;
+  const c=await caches.open('residencias-v16');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
