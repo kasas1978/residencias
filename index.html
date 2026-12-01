@@ -13,16 +13,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root{--bg:#111827;--card:#1f2937;--input:#2d3748;--orange:#f97316;--purple:#a78bfa;
-    --text:#f9fafb;--muted:#9ca3af;--red:#ef4444;--green:#22c55e}
+    --ac:#f97316;--text:#f9fafb;--muted:#9ca3af;--red:#ef4444;--green:#22c55e}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);
     font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  header{background:linear-gradient(90deg,#7e22ce,#f97316);text-align:center;
+  header{background:linear-gradient(90deg,#7e22ce,var(--ac));text-align:center;
     padding:calc(env(safe-area-inset-top) + 24px) 16px 20px}
   header h1{margin:0;font-size:1.8rem;font-weight:900;letter-spacing:.08em}
   header p{margin:6px 0 0;font-weight:700;letter-spacing:.06em;opacity:.9;font-size:.85rem}
-  main{max-width:520px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
-  .card{background:var(--card);border-left:5px solid var(--orange);border-radius:14px;padding:16px 16px 18px;margin-bottom:14px}
+  main{max-width:520px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+  .card{background:var(--card);border-left:5px solid var(--ac);border-radius:14px;padding:16px 16px 18px;margin-bottom:14px}
   .title{display:block;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin:0 0 8px}
   label{display:block;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;margin:0 0 8px}
   input{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.05rem;padding:13px 14px;font-family:inherit;outline:none}
@@ -39,9 +39,9 @@
   .pais summary .nm{margin:0}
   .xc{border-top:1px solid #4b5563;padding:12px 0 4px;margin-top:10px}
   .chips button{flex:0 0 auto;padding:10px 14px}
-  .tabs button.on,.chips button.on{background:var(--orange);border-color:var(--orange)}
+  .chips button.on{background:var(--ac);border-color:var(--ac)}
   .chips{margin-top:12px}
-  .pts{background:var(--orange);color:#fff;font-weight:900;border-radius:8px;padding:3px 10px;white-space:nowrap;font-size:.85rem}
+  .pts{background:var(--ac);color:#fff;font-weight:900;border-radius:8px;padding:3px 10px;white-space:nowrap;font-size:.85rem}
   .tag{background:#4c1d95;color:#ddd6fe;font-weight:800;border-radius:8px;padding:3px 9px;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em}
   .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   .nm{font-weight:800;font-size:1.05rem;margin:0}
@@ -60,7 +60,7 @@
   #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--orange);color:#fff;font-weight:800;
     padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
   #upd[hidden]{display:none}
-  #okv{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:6;background:var(--green);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;max-width:90%;text-align:center}
+  #okv{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;background:var(--green);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;max-width:90%;text-align:center}
   #okv[hidden]{display:none}
   #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
   select{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.05rem;padding:13px 14px;font-family:inherit;min-height:48px}
@@ -69,9 +69,14 @@
   .tag.u{background:#14532d;color:#bbf7d0}
   .tag.r{background:#7c2d12;color:#fed7aa}
   .pt{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0}.pt th,.pt td{padding:4px 6px;text-align:right;border-bottom:1px solid #0003}.pt th:first-child,.pt td:first-child{text-align:left}
-  .ej{margin:0 0 14px}.ej>summary{display:block;cursor:pointer;list-style:none;background:var(--card);border-left:5px solid var(--orange);border-radius:14px;padding:16px;font-weight:800;font-size:1.1rem}.ej>summary::after{content:"▾";float:right}.ej[open]>summary{margin-bottom:12px}.ej>.note{margin:4px 2px 6px}.ej>.chips{margin:0 0 10px}.ej>select{margin-bottom:12px}
+  .ej{margin:0 0 14px}.ej>summary{display:block;cursor:pointer;list-style:none;background:var(--card);border-left:5px solid var(--ac);border-radius:14px;padding:16px;font-weight:800;font-size:1.1rem}.ej>summary::after{content:"▾";float:right}.ej[open]>summary{margin-bottom:12px}.ej>.note{margin:4px 2px 6px}.ej>.chips{margin:0 0 10px}.ej>select{margin-bottom:12px}
   .det summary::after{content:"▾";margin-left:8px}
   .det summary{background:none;padding:0;margin:8px 0 0;min-height:36px;font-size:.8rem}
+  body[data-p=ET]{--ac:#15803d}body[data-p=AR]{--ac:#2563eb}body[data-p=EA]{--ac:#0284c7}
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;background:#0b1220;border-top:1px solid #374151;padding-bottom:env(safe-area-inset-bottom)}
+  .bnav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font:800 .8rem Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+  .bnav button.on{color:#fff;border-top-color:var(--ac)}
+  .bnav i{font-style:normal;font-size:1.25rem}
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -79,30 +84,94 @@
 <body>
 <div id="okv" hidden role="status"></div>
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
-<header><h1>RESIDENCIAS FAS</h1><p>GUÍA DE RESIDENCIAS MILITARES · v<span id="ver"></span></p></header>
-<div id="offw" style="padding:8px 14px"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800">Guardar fichas sin conexión (~95 MB)</button></div>
+<header><h1>RESIDENCIAS FAS</h1><p><span id="sub">EJÉRCITO DE TIERRA</span> · v<span id="ver"></span></p></header>
+<nav class="bnav" aria-label="Secciones">
+  <button type="button" data-t="ET" class="on"><i>🪖</i>Tierra</button>
+  <button type="button" data-t="AR"><i>⚓</i>Armada</button>
+  <button type="button" data-t="EA"><i>✈️</i>Aire</button>
+  <button type="button" data-t="MAS"><i>☰</i>Más</button>
+</nav>
 <main>
-  <nav class="tabs" aria-label="Secciones">
-    <button type="button" data-t="res" class="on">Descanso</button>
-    <button type="button" data-t="log">Logísticas</button>
-    <button type="button" data-t="ext">Extranjero</button>
-    <button type="button" data-t="nor">Normativa</button>
-    <button type="button" data-t="sol">Solicitar</button>
-  </nav>
-
-  <section id="t-res">
-    <div class="card">
-      <label for="q">Residencias de descanso y logísticas</label>
-      <input id="q" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
-    </div>
-    <div class="cnt" id="cnt"></div>
-    <div id="list"></div>
+  <section id="p-ET" hidden>
+    <div class="card"><label for="q-ET">Buscar en Ejército de Tierra</label>
+      <input id="q-ET" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off"></div>
+    <div class="cnt" id="cnt-ET"></div>
+    <div id="list-ET"></div>
+    <div id="llist-ET"></div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: listas oficiales «Residencias militares de apoyo a la movilidad» por comunidad (fechas entre 2020 y 2026). Incluye las 18 comunidades que publica DIAPER. Of = oficiales, Subof = suboficiales, TP = tropa permanente, CLD = compromiso de larga duración, CI = compromiso inicial (interpretación de las siglas). Confirma plaza y teléfono con la residencia.</div></div>
+    <details>
+    <summary>Cómo funcionan las residencias logísticas (RLM)</summary>
+    <div class="card"><span class="title">Qué son</span>
+      <p>Son las residencias de <b>apoyo a la movilidad geográfica</b>: alojan a militares que por servicio deben desplazarse o que, en un nuevo destino, no tienen vivienda. Las de Tierra de esta lista son residencias logísticas (RLM, OM 13/2009).</p></div>
+    <div class="card"><div class="row"><span class="title">Residencia logística (RLM)</span><span class="tag">ET</span></div>
+      <ul><li>Normalmente fuera de las instalaciones militares; alojamiento y servicios complementarios.</li>
+      <li>Precios por categoría (A–E, las de uso principal no superan la C), sin IVA; la manutención nunca es obligatoria.</li>
+      <li>Prioridad: 1.º personal de carrera o complemento destinado o en comisión no indemnizable; 2.º comisión indemnizable y cursos; 3.º reservistas activados; después otros colectivos de las FAS y Guardia Civil.</li>
+      <li>Uso mientras dure el destino, comisión o curso. Con lista de espera, máximo de tres años seguidos.</li>
+      <li>Puede ir con beneficiarios.</li></ul></div>
+    <div class="card"><span class="title">Cómo se solicita</span>
+      <ul><li>Hasta dos meses de antelación, preferentemente por la aplicación de reservas CERES.</li>
+      <li>Sin CERES: impreso del Anexo III.</li>
+      <li>Respuesta en un máximo de 48 horas en uso principal.</li></ul></div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente de los datos del ET: IT 17/11 (act. 2013). Puede estar modificada por normativa posterior (OM 45/2022). Verifica antes de decidir.</div></div>
+    </details>
+    <details class="ej"><summary>Cómo solicitar plaza</summary>
+    <div class="card"><span class="title">Ejército de Tierra</span>
+      <ul><li><b>Sorteo</b> (Apéndice A): plazas de la temporada estival.</li>
+      <li><b>Petición directa</b> (Apéndice B): plazas sobrantes, se piden a la propia residencia; estancias del 16 jun al 15 sep.</li>
+      <li>Fuera del verano: con intranet, por OLIMPO; sin intranet (reserva sin destino, retirados), por la app de DIAPER o por correo a la residencia con el Anexo III.</li>
+      <li>Quien participa en operaciones en el extranjero tiene prioridad un turno al volver: una vez, máximo 15 días, 5 de ellos de alojamiento gratis para la unidad familiar, con validez de un año y certificado original.</li>
+      <li>El Ejército de Tierra tiene prioridad en sus residencias; la Tropa no permanente accede todo el año salvo temporada estival.</li></ul></div>
+    </details>
+    <details class="ej"><summary>Normativa de Ejército de Tierra</summary><div id="nor-ET"></div></details>
     <div class="card aviso"><span class="title">Aviso</span>
       <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
     </div>
   </section>
-
-  <section id="t-ext" hidden>
+  <section id="p-AR" hidden>
+    <div class="card"><label for="q-AR">Buscar en Armada</label>
+      <input id="q-AR" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off"></div>
+    <div class="cnt" id="cnt-AR"></div>
+    <div id="list-AR"></div>
+    <div id="llist-AR"></div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: listas oficiales «Residencias militares de apoyo a la movilidad» por comunidad (fechas entre 2020 y 2026). Incluye las 18 comunidades que publica DIAPER. Of = oficiales, Subof = suboficiales, TP = tropa permanente, CLD = compromiso de larga duración, CI = compromiso inicial (interpretación de las siglas). Confirma plaza y teléfono con la residencia.</div></div>
+    <div class="card"><span class="title">Apoyo a la movilidad</span><p style="margin:0">La Armada regula sus logísticas por instrucción propia del Almirante Jefe de Personal; en sus residencias pueden usarse plazas libres de descanso como logísticas.</p></div>
+    <details class="ej"><summary>Cómo solicitar plaza</summary>
+    <div class="card"><span class="title">Armada</span>
+      <ul><li>Convocatoria estival anual: residencias, apartamentos gestionados por DIASPER y habitaciones de hotel.</li>
+      <li>También pueden solicitar militares de Tierra, Aire y Cuerpos Comunes no adscritos, solo en residencias de la Armada.</li>
+      <li>Convocatoria 2026: solicitudes en 14 días naturales desde su publicación; 7 días para subsanar defectos.</li>
+      <li>Hijos beneficiarios: menores de 25 años a 31/12/2026, o con discapacidad ≥33 % que convivan y dependan del titular.</li>
+      <li>Si los dos cónyuges son titulares y ambos obtienen plaza, eligen una en 3 días naturales (apéndice F).</li>
+      <li>La puntuación se reduce según las plazas adjudicadas en los tres años anteriores.</li>
+      <li>Renuncias: 7 días naturales desde la publicación, solo con el impreso del apéndice F, a accionsocialestival@mde.es. Después, solo justificadas; si no, «renuncia injustificada» (2 años de penalización).</li>
+      <li>El pago se hace en la residencia adjudicada. Conviene llamar antes: en algunas la conserjería tiene horario restringido.</li></ul></div>
+    </details>
+    <details class="ej"><summary>Normativa de Armada</summary><div id="nor-AR"></div></details>
+    <div class="card aviso"><span class="title">Aviso</span>
+      <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
+    </div>
+  </section>
+  <section id="p-EA" hidden>
+    <div class="card"><label for="q-EA">Buscar en Ejército del Aire y del Espacio</label>
+      <input id="q-EA" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off"></div>
+    <div class="cnt" id="cnt-EA"></div>
+    <div id="list-EA"></div>
+    <div class="card"><span class="title">Apoyo a la movilidad</span><p style="margin:0">El Ejército del Aire tiene su propia instrucción y, según prensa (abr. 2025), endureció el límite a 3 años de estancia.</p></div>
+    <details class="ej"><summary>Cómo solicitar plaza</summary>
+    <div class="card"><span class="title">Ejército del Aire y del Espacio</span>
+      <ul><li>Fuera de convocatoria centralizada, cada residencia adjudica por orden de llegada.</li>
+      <li>Hasta 1 mes de antelación (categorías a las que va destinada) o 10 días (resto). Mínimo 48 h.</li>
+      <li>Estancia general de 15 días, ampliable por la dirección.</li></ul></div>
+    </details>
+    <details class="ej"><summary>Normativa de Ejército del Aire y del Espacio</summary><div id="nor-EA"></div></details>
+    <div class="card aviso"><span class="title">Aviso</span>
+      <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
+    </div>
+  </section>
+  <section id="p-MAS" hidden>
+    <div id="offw"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;margin-bottom:14px">Guardar fichas sin conexión (~95 MB)</button></div>
+    <details class="ej"><summary>Extranjero (CLIMS)</summary>
     <div class="card"><span class="title">Cómo funciona</span>
       <div class="note" style="margin-top:0">Los centros los ofrecen los países del comité CLIMS (España, Alemania, Bélgica, Bulgaria, Francia, Grecia, Hungría, Italia, Polonia, Portugal, República Checa y Rumanía) para solicitarlos de forma individual. En verano (normalmente del 16 de junio al 15 de septiembre) se ofertan por convocatoria pública en el BOD, con sus normas particulares.</div>
       <details class="det"><summary>Quién puede solicitarlas</summary><div class="note">Personal militar profesional del Ejército de Tierra y de los Cuerpos Comunes adscritos a su Acción Social, en servicio activo, reserva (con o sin destino), suspensión de funciones o excedencia por violencia de género; militares retirados; cónyuges viudos y huérfanos de esos titulares. SARFAS y capellanes castrenses, según los apartados que fija la web.</div></details>
@@ -122,67 +191,16 @@
     <div class="card aviso"><span class="title">Aviso</span>
       <div class="note" style="margin-top:0">Fichas del Negociado CLIMS (DIAPER) de 2026. Los centros son de socios extranjeros y están sujetos a cambios: confirma plazas, precios y requisitos con el centro y en DIAPER.</div>
     </div>
-  </section>
-
-  <section id="t-log" hidden>
-    <div class="card">
-      <label for="lq">Residencias logísticas (apoyo a la movilidad)</label>
-      <input id="lq" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
-    </div>
-    <div class="cnt" id="lcnt"></div>
-    <div id="llist"></div>
-    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: listas oficiales «Residencias militares de apoyo a la movilidad» por comunidad (fechas entre 2020 y 2026). Incluye las 18 comunidades que publica DIAPER. Of = oficiales, Subof = suboficiales, TP = tropa permanente, CLD = compromiso de larga duración, CI = compromiso inicial (interpretación de las siglas). Confirma plaza y teléfono con la residencia.</div></div>
-    <details>
-    <summary>Cómo funcionan las residencias logísticas (RLM)</summary>
-    <div class="card"><span class="title">Qué son</span>
-      <p>Son las residencias de <b>apoyo a la movilidad geográfica</b>: alojan a militares que por servicio deben desplazarse o que, en un nuevo destino, no tienen vivienda. Las de Tierra de esta lista son residencias logísticas (RLM, OM 13/2009).</p></div>
-    <div class="card"><div class="row"><span class="title">Residencia logística (RLM)</span><span class="tag">ET</span></div>
-      <ul><li>Normalmente fuera de las instalaciones militares; alojamiento y servicios complementarios.</li>
-      <li>Precios por categoría (A–E, las de uso principal no superan la C), sin IVA; la manutención nunca es obligatoria.</li>
-      <li>Prioridad: 1.º personal de carrera o complemento destinado o en comisión no indemnizable; 2.º comisión indemnizable y cursos; 3.º reservistas activados; después otros colectivos de las FAS y Guardia Civil.</li>
-      <li>Uso mientras dure el destino, comisión o curso. Con lista de espera, máximo de tres años seguidos.</li>
-      <li>Puede ir con beneficiarios.</li></ul></div>
-    <div class="card"><span class="title">Cómo se solicita</span>
-      <ul><li>Hasta dos meses de antelación, preferentemente por la aplicación de reservas CERES.</li>
-      <li>Sin CERES: impreso del Anexo III.</li>
-      <li>Respuesta en un máximo de 48 horas en uso principal.</li></ul></div>
-    <div class="card"><span class="title">Otros ejércitos</span>
-      <p>El Ejército del Aire tiene su propia instrucción y, según prensa (abr. 2025), endureció el límite a 3 años de estancia. La Armada regula sus logísticas por instrucción propia del Almirante Jefe de Personal; en sus residencias pueden usarse plazas libres de descanso como logísticas.</p>
-      <p>Además, la <b>OM 25/2026</b> regula las soluciones «coliving» como apoyo a la movilidad.</p></div>
-    <div class="card aviso"><div class="note" style="margin-top:0">Fuente de los datos del ET: IT 17/11 (act. 2013). Puede estar modificada por normativa posterior (OM 45/2022). Verifica antes de decidir.</div></div>
     </details>
-  </section>
-
-  <section id="t-nor" hidden>
-    <div id="nor"></div>
-  </section>
-
-
-  <section id="t-sol" hidden>
+    <details class="ej"><summary>Normativa general</summary><div id="nor"></div></details>
+    <details class="ej"><summary>Quién puede usarlas</summary>
     <div class="card"><span class="title">Quién puede usarlas (descanso)</span>
       <ul><li><b>Titulares:</b> militar profesional en activo, retirado, cónyuges viudos y huérfanos con pensión de clases pasivas, y otros casos según la norma de cada Ejército.</li>
       <li><b>Beneficiarios:</b> cónyuge no separado e hijos menores de 25 años (o con discapacidad ≥33 %) que convivan y dependan del titular.</li>
       <li>Hay que valerse por sí mismo (o ir acompañado) y no padecer enfermedades infectocontagiosas.</li></ul>
       <div class="note">Fuente: normas RMD del Ejército del Aire (mar. 2024). Tierra y Armada tienen sus propias convocatorias.</div></div>
-    <div class="card"><span class="title">Ejército de Tierra</span>
-      <ul><li><b>Sorteo</b> (Apéndice A): plazas de la temporada estival.</li>
-      <li><b>Petición directa</b> (Apéndice B): plazas sobrantes, se piden a la propia residencia; estancias del 16 jun al 15 sep.</li>
-      <li>Fuera del verano: con intranet, por OLIMPO; sin intranet (reserva sin destino, retirados), por la app de DIAPER o por correo a la residencia con el Anexo III.</li>
-      <li>Quien participa en operaciones en el extranjero tiene prioridad un turno al volver: una vez, máximo 15 días, 5 de ellos de alojamiento gratis para la unidad familiar, con validez de un año y certificado original.</li>
-      <li>El Ejército de Tierra tiene prioridad en sus residencias; la Tropa no permanente accede todo el año salvo temporada estival.</li></ul></div>
-    <div class="card"><span class="title">Ejército del Aire y del Espacio</span>
-      <ul><li>Fuera de convocatoria centralizada, cada residencia adjudica por orden de llegada.</li>
-      <li>Hasta 1 mes de antelación (categorías a las que va destinada) o 10 días (resto). Mínimo 48 h.</li>
-      <li>Estancia general de 15 días, ampliable por la dirección.</li></ul></div>
-    <div class="card"><span class="title">Armada</span>
-      <ul><li>Convocatoria estival anual: residencias, apartamentos gestionados por DIASPER y habitaciones de hotel.</li>
-      <li>También pueden solicitar militares de Tierra, Aire y Cuerpos Comunes no adscritos, solo en residencias de la Armada.</li>
-      <li>Convocatoria 2026: solicitudes en 14 días naturales desde su publicación; 7 días para subsanar defectos.</li>
-      <li>Hijos beneficiarios: menores de 25 años a 31/12/2026, o con discapacidad ≥33 % que convivan y dependan del titular.</li>
-      <li>Si los dos cónyuges son titulares y ambos obtienen plaza, eligen una en 3 días naturales (apéndice F).</li>
-      <li>La puntuación se reduce según las plazas adjudicadas en los tres años anteriores.</li>
-      <li>Renuncias: 7 días naturales desde la publicación, solo con el impreso del apéndice F, a accionsocialestival@mde.es. Después, solo justificadas; si no, «renuncia injustificada» (2 años de penalización).</li>
-      <li>El pago se hace en la residencia adjudicada. Conviene llamar antes: en algunas la conserjería tiene horario restringido.</li></ul></div>
+    </details>
+    <details class="ej"><summary>Enlaces y régimen de alimentación</summary>
     <div class="card"><span class="title">Enlaces oficiales</span>
       <div class="acts">
         <a class="btn" href="https://ejercito.defensa.gob.es/diaper/" target="_blank" rel="noopener">DIAPER (Tierra)</a>
@@ -191,11 +209,12 @@
       </div></div>
     <div class="card"><span class="title">Régimen de alimentación</span>
       <p>El régimen indica qué comidas incluye la estancia:</p><p><b>AD</b> alojamiento y desayuno · <b>MP</b> media pensión (desayuno y una comida) · <b>S/A</b> sin alimentación. Las residencias sin etiqueta no tienen el dato; consúltalo en la convocatoria o llamando a la residencia.</p></div>
+    </details>
   </section>
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.23';$('#ver').textContent=VERSION;
+const VERSION='1.24';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -307,17 +326,12 @@ const card=r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>$
   ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
   ${precios(r)}
   ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">Llamar</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">Correo</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}</div>`;
-function draw(){
-  const q=norm($('#q').value.trim());let tot=0;
-  $('#list').innerHTML=EO.map(k=>{
-    const it=R.filter(r=>r.e===k&&(k!=='AR'||!fa||tipo(r)===fa||(fa==='D'&&/RMDA/.test(r.k||'')))&&(k==='ET'||!fb[k]||!dest(r)||dest(r)[fb[k]])&&(!q||norm(r.n+' '+r.l).includes(q)));
-    tot+=it.length;if(q&&!it.length)return '';
-    return `<details class="ej" data-e="${k}"${q||opn[k]?' open':''}><summary>${EJ[k]} · ${it.length}</summary>${k==='AR'?`<p class="note">Tipo de alojamiento</p>${chip(k,'t',TIPO,fa)}`:''}${k==='ET'?'':`<p class="note">Quién puede alojarse</p>${chip(k,'d',DEST,fb[k])}`}${it.map(card).join('')||'<div class="card"><p>Sin resultados.</p></div>'}</details>`}).join('');
-  $('#cnt').textContent=tot+' residencia'+(tot===1?'':'s');
+function draw(k){
+  const q=norm($('#q-'+k).value.trim());
+  const it=R.filter(r=>r.e===k&&(k!=='AR'||!fa||tipo(r)===fa||(fa==='D'&&/RMDA/.test(r.k||'')))&&(k==='ET'||!fb[k]||!dest(r)||dest(r)[fb[k]])&&(!q||norm(r.n+' '+r.l).includes(q)));
+  $('#list-'+k).innerHTML=(k==='AR'?`<p class="note">Tipo de alojamiento</p>${chip(k,'t',TIPO,fa)}`:'')+(k==='ET'?'':`<p class="note">Quién puede alojarse</p>${chip(k,'d',DEST,fb[k])}`)+(it.map(card).join('')||'<div class="card"><p>Sin resultados.</p></div>');
+  $('#cnt-'+k).textContent=it.length+' residencia'+(it.length===1?'':'s');
 }
-$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;if(b.dataset.f==='t')fa=b.dataset.v;else fb[b.dataset.k]=b.dataset.v;draw()});
-$('#list').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('ej')&&!$('#q').value.trim())opn[d.dataset.e]=d.open},true);
-$('#q').addEventListener('input',draw);
 /* [comunidad, A=ALA Armada/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
 const L=[
 ['Andalucía','R','Almería','Almería','950184330','rml.almeria@et.mde.es','11100'],
@@ -393,19 +407,19 @@ const lcard=x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p
   <div class="meta">${FL.map((f,i)=>x[6][i]==='1'?`<span class="tag u">${f}</span>`:'').join('')}</div>
   ${x[7]?`<p class="obs">${esc(x[7])}</p>`:''}
   <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">Correo</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div></div>`;
-function ldraw(){
-  const q=norm($('#lq').value.trim());let tot=0;
-  $('#llist').innerHTML=['ET','AR'].map(k=>{
-    const st=lst[k],base=L.filter(x=>(larm(x)?'AR':'ET')===k),coms=[...new Set(base.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es'));
-    const it=base.filter(x=>(!st.c||x[0]===st.c)&&(!st.u||(st.u==='T'?/1/.test(x[6].slice(2)):x[6][+st.u]==='1'))&&(!q||norm(x[2]+' '+x[3]+' '+x[0]).includes(q)));
-    tot+=it.length;if(q&&!it.length)return '';
-    return `<details class="ej" data-e="${k}"${q||lopn[k]?' open':''}><summary>${EJ[k]} · ${it.length}</summary><p class="note">Comunidad</p><select class="lsel" data-k="${k}"><option value="">Todas</option>${coms.map(c=>`<option${c===st.c?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="note">Quién puede alojarse</p>${chip(k,'u',LU,st.u)}${it.map(lcard).join('')||'<div class="card"><p>Sin resultados.</p></div>'}</details>`}).join('');
-  $('#lcnt').textContent=tot+' alojamiento'+(tot===1?'':'s')+'/residencia'+(tot===1?'':'s')+' logística'+(tot===1?'':'s');
+function ldraw(k){
+  if(!lst[k])return;
+  const q=norm($('#q-'+k).value.trim()),st=lst[k],base=L.filter(x=>(larm(x)?'AR':'ET')===k),coms=[...new Set(base.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es'));
+  const it=base.filter(x=>(!st.c||x[0]===st.c)&&(!st.u||(st.u==='T'?/1/.test(x[6].slice(2)):x[6][+st.u]==='1'))&&(!q||norm(x[2]+' '+x[3]+' '+x[0]).includes(q)));
+  $('#llist-'+k).innerHTML=q&&!it.length?'':`<details class="ej" data-e="${k}"${q||lopn[k]?' open':''}><summary>Residencias logísticas · ${it.length}</summary><p class="note">Comunidad</p><select class="lsel" aria-label="Comunidad"><option value="">Todas</option>${coms.map(c=>`<option${c===st.c?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="note">Quién puede alojarse</p>${chip(k,'u',LU,st.u)}${it.map(lcard).join('')||'<div class="card"><p>Sin resultados.</p></div>'}</details>`;
 }
-$('#llist').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;lst[b.dataset.k].u=b.dataset.v;ldraw()});
-$('#llist').addEventListener('change',e=>{const t=e.target;if(t.classList.contains('lsel')){lst[t.dataset.k].c=t.value;ldraw()}});
-$('#llist').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('ej')&&!$('#lq').value.trim())lopn[d.dataset.e]=d.open},true);
-$('#lq').addEventListener('input',ldraw);ldraw();
+EO.forEach(k=>{
+  $('#q-'+k).addEventListener('input',()=>{draw(k);ldraw(k)});
+  $('#p-'+k).addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;const f=b.dataset.f;if(f==='t')fa=b.dataset.v;else if(f==='d')fb[k]=b.dataset.v;else lst[k].u=b.dataset.v;draw(k);ldraw(k)});
+  $('#p-'+k).addEventListener('change',e=>{if(e.target.classList.contains('lsel')){lst[k].c=e.target.value;ldraw(k)}});
+  $('#p-'+k).addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.e&&!$('#q-'+k).value.trim())lopn[k]=d.open},true);
+  draw(k);ldraw(k);
+});
 /* [país, nombre, localidad, dirección, tel, web, obs] */
 const X=[
 ['Portugal','Oeiras','Lisboa','Rua do Liceu 20, 2780-084 Oeiras','','https://www.iasfa.pt/rtl/',''],
@@ -508,9 +522,14 @@ function xdraw(){
 }
 $('#xq').addEventListener('input',xdraw);xdraw();
 
-$('#nor').innerHTML=N.map(n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p></div>`).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
-$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['res','log','ext','nor','sol'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);scrollTo(0,0)});
-draw();
+const nc=n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p></div>`;
+const NA={ET:[0,1,3,4,6,7],AR:[0,1,7],EA:[0,1,5,7]};
+EO.forEach(k=>$('#nor-'+k).innerHTML=NA[k].map(i=>nc(N[i])).join(''));
+$('#nor').innerHTML=N.map(n=>nc(n)).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
+const PG={ET:'EJÉRCITO DE TIERRA',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',MAS:'EXTRANJERO Y NORMATIVA'};
+function go(p){document.body.dataset.p=p;$$('.bnav button').forEach(x=>x.classList.toggle('on',x.dataset.t===p));Object.keys(PG).forEach(t=>$('#p-'+t).hidden=t!==p);$('#sub').textContent=PG[p];try{localStorage.setItem('respg',p)}catch(e){}scrollTo(0,0)}
+$$('.bnav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+let p0='ET';try{p0=localStorage.getItem('respg')||'ET'}catch(e){}go(PG[p0]?p0:'ET');
 try{const pv=localStorage.getItem('resv');if(pv&&pv!==VERSION){const t=$('#okv');t.textContent='✔ App actualizada a la versión '+VERSION;t.hidden=false;setTimeout(()=>t.hidden=true,6000)}localStorage.setItem('resv',VERSION)}catch(e){}
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
