@@ -153,7 +153,13 @@
       <li>Estancia general de 15 días, ampliable por la dirección.</li></ul></div>
     <div class="card"><span class="title">Armada</span>
       <ul><li>Convocatoria estival anual: residencias, apartamentos gestionados por DIASPER y habitaciones de hotel.</li>
-      <li>También pueden solicitar militares de Tierra, Aire y Cuerpos Comunes no adscritos.</li></ul></div>
+      <li>También pueden solicitar militares de Tierra, Aire y Cuerpos Comunes no adscritos, solo en residencias de la Armada.</li>
+      <li>Convocatoria 2026: solicitudes en 14 días naturales desde su publicación; 7 días para subsanar defectos.</li>
+      <li>Hijos beneficiarios: menores de 25 años a 31/12/2026, o con discapacidad ≥33 % que convivan y dependan del titular.</li>
+      <li>Si los dos cónyuges son titulares y ambos obtienen plaza, eligen una en 3 días naturales (apéndice F).</li>
+      <li>La puntuación se reduce según las plazas adjudicadas en los tres años anteriores.</li>
+      <li>Renuncias: 7 días naturales desde la publicación, solo con el impreso del apéndice F, a accionsocialestival@mde.es. Después, solo justificadas; si no, «renuncia injustificada» (2 años de penalización).</li>
+      <li>El pago se hace en la residencia adjudicada. Conviene llamar antes: en algunas la conserjería tiene horario restringido.</li></ul></div>
     <div class="card"><span class="title">Enlaces oficiales</span>
       <div class="acts">
         <a class="btn" href="https://ejercito.defensa.gob.es/diaper/" target="_blank" rel="noopener">DIAPER (Tierra)</a>
@@ -166,7 +172,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.5';$('#ver').textContent=VERSION;
+const VERSION='1.6';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -192,15 +198,20 @@ const R=[
 {n:'Virgen del Puerto',l:'Santoña (Cantabria)',e:'ET',c:'A',g:'AD',d:'Avda. Carrero Blanco 53, 39740',t:'942660150',m:'virgenpuerto@et.mde.es',i:'Comedor, cafetería, lavandería, aparcamiento, jardines, terraza, salas de reuniones y juegos, sala de TV, capilla, wifi',h:'25 dobles, 4 triples, 2 sencillas',o:'Residencia de acción social (RMASE)'},
 {n:'Paso Alto',l:'Santa Cruz de Tenerife',e:'ET',c:'A',g:'AD',d:'Avda. Anaga (Fco. La Roche) 4, 38001',t:'922596400',m:'rmasd_pasoalto@mde.es',i:'Salones y terrazas, piscinas (olímpica, recreativa y climatizada), actividades deportivas, gimnasio, lavadora y secadora, wifi',h:'14 triples, 12 dobles (1 accesible), 4 matrimonio, 4 dobles superior, 3 individuales',o:'Temporada alta todo el año'},
 {n:'San Hermenegildo',l:'Sevilla',e:'ET',d:'Avda. de la Borbolla 2, 41004',t:'954420211',m:'maperreservashermenegildo@mde.es',i:'Comedor, terraza, office-cafetería, piscina, sala de juegos, sala de TV, capilla, biblioteca, wifi',h:'15 individuales con baño (autorizadas como residencia logística)',o:'Uso principal: estudiantes. Uso como residencia de descanso previsto desde el primer trimestre de 2026. En Sevilla, pedir primero a la RLM Virgen de los Reyes (SIGERES); si no hay plaza, Anexo III'},
-{n:'Almirante Miranda y Llaúd',l:'Mahón (Menorca), Estación Naval',e:'AR',o:'Residencias de Descanso de la Armada (RMDA)'},
-{n:'Armilla',l:'—',e:'EA',o:'Usuarios previstos: Tropa'},
-{n:'El Prat',l:'—',e:'EA',o:'Usuarios previstos: Oficiales y Suboficiales'},
-{n:'Los Alcázares',l:'—',e:'EA',o:'Usuarios previstos: Tropa'},
-{n:'Los Cogorros',l:'—',e:'EA',o:'Usuarios previstos: Oficiales'},
-{n:'Málaga',l:'—',e:'EA',o:'Usuarios previstos: Oficiales y Suboficiales'},
-{n:'Navacerrada (Aire)',l:'—',e:'EA',o:'Usuarios previstos: Suboficiales'},
-{n:'Pollensa',l:'—',e:'EA',o:'Usuarios previstos: Oficiales y Suboficiales'},
-{n:'Riu Clar',l:'—',e:'EA',o:'Usuarios previstos: Suboficiales'}
+{n:'Tramontana',l:'Sóller (Mallorca)',e:'AR',c:'C/D',d:'C/ Marina 64',t:'971631500',m:'residenciatramontana@fn.mde.es',o:'Admite: Oficiales, Suboficiales y Tropa y Marinería. Residencia de Descanso (RMDA).'},
+{n:'Almirante Miranda',l:'Mahón (Menorca)',e:'AR',c:'C/D',d:'C/ Cos Nou s/n',t:'971157541',m:'rmdaalmirantemiranda@mde.es',o:'Admite: Oficiales y Suboficiales. Residencia de Descanso (RMDA).'},
+{n:'Llaúd',l:'Mahón (Menorca)',e:'AR',c:'D',d:'C/ Cos Nou s/n',t:'971157541',m:'rmdaalmirantemiranda@mde.es',o:'Admite: Tropa y Marinería. Residencia de Descanso (RMDA).'},
+{n:'Cristóbal Colón',l:'Barcelona',e:'AR',c:'C/D',d:'C/ Portal de Santa Madrona 1',t:'933040971',m:'rmdacristobalcolon@mde.es',o:'Admite: Oficiales, Suboficiales y MPTM. Residencia de Descanso (RMDA).'},
+{n:'Ícue',l:'Cartagena (Murcia)',e:'AR',c:'C/D',d:'C/ Juan Fernández s/n',t:'968312681',m:'resmtpmicue@fn.mde.es',o:'Admite: Tropa y Marinería. RMDA. La lista de verano 2026 da también el 968 532 346.'},
+{n:'El Castillito',l:'San Fernando (Cádiz)',e:'AR',c:'C/D',d:'C/ Batalla del Ebro 13',t:'956593074',m:'r.m.d.a.elcastillito@fn.mde.es',o:'Admite: Tropa y Marinería. Residencia de Descanso (RMDA).'},
+{n:'Armilla',l:'Armilla (Granada)',e:'EA',d:'Carretera de Motril s/n',t:'958218723',m:'rmd-armilla@mde.es',o:'Admite: Tropa y Marinería. Oficiales y Suboficiales, si hay plazas libres y no hay solicitudes de Tropa.'},
+{n:'El Prat',l:'El Prat de Llobregat (Barcelona)',e:'EA',d:'Carretera del Golf s/n',t:'933740604',m:'rmd-elprat@mde.es',o:'Admite: Oficiales y Suboficiales. Tropa de carrera, si hay plazas libres y no hay solicitudes de Oficiales y Suboficiales.'},
+{n:'Los Alcázares',l:'Los Alcázares (Murcia)',e:'EA',d:'La Base s/n',t:'968583016',m:'rmd-losalcazares@mde.es',o:'Admite: Tropa y Marinería. Oficiales y Suboficiales, si hay plazas libres y no hay solicitudes de Tropa.'},
+{n:'Los Cogorros',l:'Cercedilla (Madrid)',e:'EA',d:'Puerto de Navacerrada s/n',t:'918494460',m:'rmd_cogorros@mde.es',o:'Admite: Oficiales.'},
+{n:'Málaga',l:'Málaga',e:'EA',d:'Carretera de Cádiz s/n',t:'952176900',m:'rmd-malaga@mde.es',o:'Admite: Oficiales, Suboficiales y Tropa permanente. Tropa de carrera, si hay plazas libres y no hay solicitudes de Oficiales y Suboficiales.'},
+{n:'Navacerrada (Aire)',l:'Cercedilla (Madrid)',e:'EA',d:'Puerto de Navacerrada s/n',t:'918494300',m:'acarnavacerrada@mde.es',o:'Admite: Suboficiales.'},
+{n:'Pollensa',l:'Pollensa (Mallorca)',e:'EA',d:'Calle Base Aérea s/n',t:'971868155',m:'rmd-pollensa@mde.es',o:'Admite: Oficiales y Suboficiales.'},
+{n:'Riu Clar',l:'Torreforta (Tarragona)',e:'EA',d:'Parque de Riu Clar, Bloque de Aviación',t:'977543217',m:'rmd-riuclar@mde.es',o:'Admite: Suboficiales. Oficiales y Tropa de carrera, si hay plazas libres y no hay solicitudes de Suboficiales.'}
 ];
 const FI={'Fuerte Santiago':'fuerte-santiago','Archena':'archena','La Cortadura':'la-cortadura','La Plana (núcleo La Plana)':'la-plana','La Plana (núcleo Castalia)':'la-plana-castalia','El Baluarte':'el-baluarte','Coronel Gallegos':'coronel-gallegos','Fernando Primo de Rivera':'primo-de-rivera','Héroes de Filipinas (núcleo El Soto)':'heroes-filipinas-el-soto','Héroes de Filipinas (núcleo San Antonio)':'heroes-filipinas-san-antonio','Santa Bárbara':'santa-barbara','Mahón':'mahon','Mahón (núcleo San Felipe)':'mahon-san-felipe','Castañón de Mena (núcleo A)':'castanon-de-mena-a','Castañón de Mena (núcleo B, Reyes Católicos)':'castanon-de-mena-reyes-catolicos','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'castanon-de-mena-lujan','Es Fortí':'es-forti','Navacerrada':'navacerrada','Rey Juan Carlos I':'rey-juan-carlos-i','Virgen del Puerto':'virgen-del-puerto','Paso Alto':'paso-alto','San Hermenegildo':'san-hermenegildo'};
 R.forEach(r=>{if(FI[r.n])r.f='fichas/'+FI[r.n]+'.pdf'});
@@ -402,7 +413,31 @@ const L=[
 ['Castilla-La Mancha','A','Guadalajara','Acuartelamiento Capitán Arenas','949234955','alm_arenas@et.mde.es','11111'],
 ['Castilla-La Mancha','R','Toledo','Los Alijares','925274700','rmlalijares@et.mde.es','11100'],
 ['Castilla-La Mancha','A','Toledo','Academia de Infantería','925247800','alm_academiadeinfanteria@et.mde.es','00111'],
-['Castilla-La Mancha','A','Talavera de la Reina','Polvorín Cerro Negro','925817965','','11111']
+['Castilla-La Mancha','A','Talavera de la Reina','Polvorín Cerro Negro','925817965','','11111'],
+['Galicia','R','Marín','Javier Quiroga (RLA)','986884111','roficiales_enm@fn.mde.es','10000','Armada · Cat. C/D'],
+['Galicia','R','Marín','Contramaestre García Romeral (RLA)','986884300','rsubofienm@mde.es','01000','Armada · Cat. C/D'],
+['Galicia','R','Ferrol','La Cortina (RLA)','981369620','rlalacortina@mde.es','10000','Armada · Cat. C/D'],
+['Galicia','R','Ferrol','Galatea (RLA)','981369021','rlagalatea@mde.es','11100','Armada · Cat. C/D'],
+['Galicia','R','Ferrol','El Montón (RLA)','981373032','rlaelmonton@mde.es','01000','Armada · Cat. C/D'],
+['Andalucía','R','Rota','Evaristo Díaz (RLA)','956827456','residenciaoficialesrota@fn.mde.es','10000','Armada · Cat. C/D'],
+['Andalucía','R','Rota','Dorna (RLA)','956827280','residenciasuboficialesrota@fn.mde.es','01000','Armada · Cat. C/D'],
+['Andalucía','R','San Fernando','San Carlos (RLA)','956880400','rlasancarlos@mde.es','11000','Armada · Cat. C/D'],
+['Madrid','R','Madrid','Navío (RLA)','917679600','rlanavio@fn.mde.es','11100','Armada · Cat. C/D'],
+['Madrid','R','Madrid','Galeón (RLA)','913795528','residenciagaleon@mde.es','10000','Armada · Cat. D'],
+['Canarias','R','Las Palmas','Bajel (RLA)','928443197','rlabajel@mde.es','11000','Armada · Cat. C/D'],
+['Murcia','R','Cartagena','La Muralla (RLA)','968509342','residencialamuralla@fn.mde.es','11000','Armada · Cat. C/D'],
+['Islas Baleares','R','Palma de Mallorca','La Corbeta (RLA)','971709900','residencialacorbeta@fn.mde.es','11000','Armada · Cat. C/D'],
+['Madrid','A','Madrid','Fragata (ALA)','917674500','alafragata@mde.es','10000','Armada · Cat. D'],
+['Madrid','A','Madrid','Goleta (ALA)','917674700','alagoleta@mde.es','01000','Armada · Cat. D'],
+['Galicia','A','Ferrol','Balandra (ALA)','981338900','alojamiento_mptm_ferrol@fn.mde.es','00100','Armada · Cat. D/C'],
+['Andalucía','A','Rota','Carabela (ALA)','956827483','alojamientos_mptm_rota@mde.es','00100','Armada · Cat. D'],
+['Andalucía','A','San Fernando','Galeaza (ALA)','956599022','alagaleaza@mde.es','00100','Armada · Cat. D'],
+['Andalucía','A','Cádiz','San Lorenzo del Puntal (ALA)','956545082','alapuntales@fn.mde.es','00100','Armada · Cat. E'],
+['Andalucía','A','Cádiz','Vapor (ALA)','956545082','alapuntales@fn.mde.es','11000','Armada · Cat. D/C'],
+['Murcia','A','Cartagena','Galera (ALA)','968127125','alagalera@mde.es','00100','Armada · Cat. D'],
+['Murcia','A','Cartagena','Chereguini (ALA)','968127103','alachereguini@mde.es','11000','Armada · Cat. D/C'],
+['Canarias','A','Las Palmas','Pinaza (ALA)','928443107','alapinaza-reservas@mde.es','00100','Armada · Cat. E'],
+['Islas Baleares','A','Palma de Mallorca','Bergantín (ALA)','971709912','respalm@mde.es','11000','Armada · Cat. D']
 ];
 let lt='',lu='';
 const FL=['Of','Subof','TP','CLD','CI'];
@@ -415,7 +450,7 @@ function ldraw(){
   const q=norm($('#lq').value.trim()),c=$('#lc').value;
   const it=L.filter(x=>(!c||x[0]===c)&&(!lt||x[1]===lt)&&(!lu||(lu==='T'?/1/.test(x[6].slice(2)):x[6][+lu]==='1'))&&(!q||norm(x[2]+' '+x[3]+' '+x[0]).includes(q)));
   $('#lcnt').textContent=it.length+' alojamiento'+(it.length===1?'':'s')+'/residencia'+(it.length===1?'':'s')+' logística'+(it.length===1?'':'s');
-  $('#llist').innerHTML=it.map(x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p><span class="pts">${x[1]==='A'?'ALM':'RLM'}</span></div>
+  $('#llist').innerHTML=it.map(x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p><span class="pts">${/^Armada/.test(x[7]||'')?(x[1]==='A'?'ALA':'RLA'):x[1]==='A'?'ALM':'RLM'}</span></div>
   <p class="loc">${esc(x[2])} · ${esc(x[0])}</p>
   <div class="meta">${FL.map((f,i)=>x[6][i]==='1'?`<span class="tag u">${f}</span>`:'').join('')}</div>
   ${x[7]?`<p class="obs">${esc(x[7])}</p>`:''}
