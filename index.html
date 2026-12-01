@@ -232,7 +232,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.34';$('#ver').textContent=VERSION;
+const VERSION='1.35';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -309,7 +309,7 @@ const N=[
 ['Convocatorias anuales','Cada Ejército publica la oferta estival con apéndices de plazas, categorías y régimen. Son la referencia para pedir plaza.'],
 ['OM 25/2026, de 15 de junio','Regula las soluciones habitacionales «coliving» como apoyo a la movilidad (BOD 116, 17/06/2026). No son residencias: las gestiona el INVIED y empiezan como piloto en la Comunidad de Madrid. Se piden por ACCEDA; el plazo de resolución es de 3 meses y el silencio es positivo. Precio sin IVA: 415 € al mes en individual y 345 € en doble compartida, con reducción del 10 % a suboficiales y del 15 % a tropa. Si se cobra la compensación por cambio de destino, +50 %. Estancia de 24 meses, prorrogable hasta 4 años. Incompatible con vivienda militar, pabellón de cargo o ser propietario en la zona.'],
 ['Real Decreto 1751/1990','Creación del INVIED: viviendas militares de apoyo logístico (viviendas, no residencias).'],
-['Orden INT/126/2021 (BOE 15/02/2021)','Guardia Civil: clasificación, usuarios y precios de sus residencias (de unidad, descanso y estudiantes).']
+['Orden INT/126/2021 (BOE 15/02/2021)','Guardia Civil: clasificación, usuarios y precios de sus residencias (deroga la Orden INT/3144/2005; en vigor desde el 7/03/2021). Tres tipos: de Unidad (clases A y B; si el uso no es de servicio, el precio sube), de Descanso (clases A, B y C; costa o interior; temporada alta, media y baja, y fechas señaladas de Semana Santa y Navidad) y de Estudiantes (clases A, B y C; hijos con estudios superiores fuera de su localidad). Precios base de 2021, sin IVA, que la Dirección General puede actualizar cada año: descanso de 18 a 31 € al día por alojamiento para 4 o 5 personas (+5 € por persona en estancias de menos de 5 noches); estudiantes de 52 a 78 € al mes; unidad de 8 a 20 € al día por habitación. Reducción por familia numerosa: 10 % (general) y 20 % (especial). Solo el titular puede reservar.']
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let fe='ET',ft='',fd='';
