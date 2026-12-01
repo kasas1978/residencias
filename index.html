@@ -135,6 +135,7 @@
       <label for="lc" style="margin-top:12px">Comunidad</label>
       <select id="lc"><option value="">Todas</option></select>
       <div class="chips" id="lt"></div>
+      <p class="note">Quién puede alojarse</p>
       <div class="chips" id="lu"></div>
     </div>
     <div class="cnt" id="lcnt"></div>
@@ -233,7 +234,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.20';$('#ver').textContent=VERSION;
+const VERSION='1.21';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -422,16 +423,18 @@ const L=[
 ['Canarias','A','Las Palmas','Pinaza (ALA)','928443107','alapinaza-reservas@mde.es','00100','Armada · Cat. E'],
 ['Islas Baleares','A','Palma de Mallorca','Bergantín (ALA)','971709912','respalm@mde.es','11000','Armada · Cat. D']
 ];
-let lt='',lu='';
+let lt='ET',lu='';
+const larm=x=>/^Armada/.test(x[7]||'');
 const FL=['Of','Subof','TP','CLD','CI'];
-$('#lc').innerHTML+=[...new Set(L.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es')).map(c=>`<option>${esc(c)}</option>`).join('');
-$('#lt').innerHTML='<button type="button" class="on" data-v="">Todos</button><button type="button" data-v="A">Alojamientos (ALA, Armada)</button><button type="button" data-v="R">Residencias (RLM)</button>';
-$('#lu').innerHTML='<button type="button" class="on" data-v="">Cualquier empleo</button><button type="button" data-v="0">Oficial</button><button type="button" data-v="1">Suboficial</button><button type="button" data-v="T">Tropa</button>';
+function fillc(){$('#lc').innerHTML='<option value="">Todas</option>'+[...new Set(L.filter(x=>(larm(x)?'AR':'ET')===lt).map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es')).map(c=>`<option>${esc(c)}</option>`).join('')}
+fillc();
+$('#lt').innerHTML='<button type="button" class="on" data-v="ET">Tierra</button><button type="button" data-v="AR">Armada</button>';
+$('#lu').innerHTML='<button type="button" class="on" data-v="">Todos</button><button type="button" data-v="0">Oficial</button><button type="button" data-v="1">Suboficial</button><button type="button" data-v="T">Tropa</button>';
 function lgrp(id,set){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));ldraw()}}
-lgrp('#lt',v=>lt=v);lgrp('#lu',v=>lu=v);
+lgrp('#lt',v=>{lt=v;fillc()});lgrp('#lu',v=>lu=v);
 function ldraw(){
   const q=norm($('#lq').value.trim()),c=$('#lc').value;
-  const it=L.filter(x=>(!c||x[0]===c)&&(!lt||x[1]===lt)&&(!lu||(lu==='T'?/1/.test(x[6].slice(2)):x[6][+lu]==='1'))&&(!q||norm(x[2]+' '+x[3]+' '+x[0]).includes(q)));
+  const it=L.filter(x=>(!c||x[0]===c)&&(larm(x)?'AR':'ET')===lt&&(!lu||(lu==='T'?/1/.test(x[6].slice(2)):x[6][+lu]==='1'))&&(!q||norm(x[2]+' '+x[3]+' '+x[0]).includes(q)));
   $('#lcnt').textContent=it.length+' alojamiento'+(it.length===1?'':'s')+'/residencia'+(it.length===1?'':'s')+' logística'+(it.length===1?'':'s');
   $('#llist').innerHTML=it.map(x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p><span class="pts">${/^Armada/.test(x[7]||'')?(x[1]==='A'?'ALA':'RLA'):x[1]==='A'?'ALM':'RLM'}</span></div>
   <p class="loc">${esc(x[2])} · ${esc(x[0])}</p>
@@ -573,7 +576,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
   const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf'];
-  const c=await caches.open('residencias-v20');let n=0,e=0;b.disabled=true;
+  const c=await caches.open('residencias-v21');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
