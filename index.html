@@ -141,14 +141,9 @@
     <div id="llist"></div>
     <div class="card aviso"><div class="note" style="margin-top:0">Fuente: listas oficiales «Residencias militares de apoyo a la movilidad» por comunidad (fechas entre 2020 y 2026). Incluye las 18 comunidades que publica DIAPER. Of = oficiales, Subof = suboficiales, TP = tropa permanente, CLD = compromiso de larga duración, CI = compromiso inicial (interpretación de las siglas). Confirma plaza y teléfono con la residencia.</div></div>
     <details>
-    <summary>Cómo funcionan (ALM y RLM)</summary>
+    <summary>Cómo funcionan las residencias logísticas (RLM)</summary>
     <div class="card"><span class="title">Qué son</span>
-      <p>Son las residencias de <b>apoyo a la movilidad geográfica</b>: alojan a militares que por servicio deben desplazarse o que, en un nuevo destino, no tienen vivienda. Se clasifican en dos tipos (OM 13/2009).</p></div>
-    <div class="card"><div class="row"><span class="title">Alojamiento logístico (ALM)</span><span class="tag">ET</span></div>
-      <ul><li>Dentro de una Base, Acuartelamiento o Establecimiento (BAE).</li>
-      <li>Sin categoría: canon de 2 € por día (IVA incl.) a oficiales y suboficiales.</li>
-      <li>Uso mientras dure el derecho, salvo que haya solicitantes con más prioridad.</li>
-      <li>Prioridad: 1.º militares profesionales destinados o en comisión no indemnizable en la BAE; 2.º reservistas voluntarios activados; 3.º personal extranjero si lo prevé un convenio.</li></ul></div>
+      <p>Son las residencias de <b>apoyo a la movilidad geográfica</b>: alojan a militares que por servicio deben desplazarse o que, en un nuevo destino, no tienen vivienda. Las de Tierra de esta lista son residencias logísticas (RLM, OM 13/2009).</p></div>
     <div class="card"><div class="row"><span class="title">Residencia logística (RLM)</span><span class="tag">ET</span></div>
       <ul><li>Normalmente fuera de las instalaciones militares; alojamiento y servicios complementarios.</li>
       <li>Precios por categoría (A–E, las de uso principal no superan la C), sin IVA; la manutención nunca es obligatoria.</li>
@@ -238,7 +233,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.18';$('#ver').textContent=VERSION;
+const VERSION='1.19';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -359,175 +354,47 @@ grp('#ct',[['','Todo tipo'],['D','Descanso'],['R','Logística (RLA)'],['A','Aloj
 grp('#cd',[['','Todos'],['O','Oficiales'],['S','Suboficiales'],['T','Tropa y marinería']],v=>fd=v);
 $('#so').onchange=e=>{fo=e.target.value;draw()};
 $('#q').addEventListener('input',draw);
-/* [comunidad, A=ALM/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
+/* [comunidad, A=ALA Armada/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
 const L=[
 ['Andalucía','R','Almería','Almería','950184330','rml.almeria@et.mde.es','11100'],
-['Andalucía','A','Viator','Acuartelamiento Los Arcos','950183100','alm_losarcos@et.mde.es','11111'],
-['Andalucía','A','Viator','Base Álvarez de Sotomayor','950180274','alm_sotomayor@mde.es','11111'],
-['Andalucía','A','Los Barrios','Acuartelamiento Charco Redondo','956628156','alm_charcoredondo@mde.es','00111'],
-['Andalucía','A','San Fernando','Acuartelamiento Campo Soto','956598292','','11111'],
-['Andalucía','A','San Roque','Cortijo de Buenavista','656694385','aml_cortijodebuenavista@mde.es','11000'],
-['Andalucía','A','San Roque','Acuartelamiento San Roque (Cortijo de Buenavista)','956646651','','00111'],
-['Andalucía','A','Tarifa','Acuartelamiento Camarinal (Bolonia)','656672374','ofapet274@et.mde.es','00111'],
 ['Andalucía','R','Tarifa','Guzmán El Bueno','956684057','RLM.TARIFA@mde.es','11100'],
-['Andalucía','A','Tarifa','Acuartelamiento Bujeo','956672005','alm_bujeo@mde.es','00111'],
 ['Andalucía','R','Córdoba','Gran Capitán de Córdoba','957232463','rml-cordoba@et.mde.es','11100'],
-['Andalucía','A','Córdoba','Acuartelamiento San Fernando','957329390','alm_san_fernando_cordoba@mde.es','11111'],
-['Andalucía','A','Cerro Muriano','Base de Cerro Muriano','957358370','almcordoba@et.mde.es','11111'],
-['Andalucía','A','Villaviciosa de Córdoba','Polvorín del Vacar','957368200','','00111'],
 ['Andalucía','R','Granada','Gran Capitán','958172940','rgrancap@et.mde.es','11100'],
-['Andalucía','A','Granada','Acuartelamiento Cervantes','958156182','alm_cervantes@et.mde.es','11111'],
-['Andalucía','A','Granada','Acuartelamiento Las Descalzas','958218000','','00111'],
-['Andalucía','A','Granada','Acuartelamiento Convento de la Merced','958809000','','00111'],
-['Andalucía','A','Granada','Acuartelamiento San Miguel','958807269','alm_sanmiguel@et.mde.es','00111'],
-['Andalucía','A','Ronda','Acuartelamiento Montejaque (C.L.D. Javier del Castillo Peinado)','952189849','','00111'],
-['Andalucía','A','Ronda','Fernando El Católico','952873436','','11000'],
 ['Andalucía','R','Sevilla','Virgen de los Reyes','954231809','residenciavirgendelosreyessevilla@et.mde.es','11100'],
-['Andalucía','A','Sevilla','Acuartelamiento Pineda','954245200','aml_pineda@et.mde.es','00111'],
-['Andalucía','A','Sevilla','Acuartelamiento Torreblanca','954268100','','00111'],
-['Andalucía','A','Sevilla','Acuartelamiento Borbolla','954248133','alm_actoborbolla@et.mde.es','00111'],
-['Andalucía','A','Dos Hermanas','Base El Copero','954939066','alm_elcopero@et.mde.es','11111'],
-['Principado de Asturias','A','Siero','Base Cabo Noval','985988147','USACNOVAL@mde.es','00111','Tropa destinada en la unidad y comisiones de servicio no indemnizables'],
 ['Aragón','R','Huesca','Félix de Azara','974266714','rlmhuescareservas@mde.es','11100'],
-['Aragón','A','Huesca','Acuartelamiento Sancho Ramírez','974059898','alm_sanchoramirez@et.mde.es','11111'],
-['Aragón','A','Aísa','Refugio Militar de Candanchú','974373100','alm_jacaoroel@et.mde.es','11111'],
 ['Aragón','R','Jaca','Mallo Blanco','974363361','malloblanco_reservas@mde.es','11100'],
-['Aragón','A','Jaca','BAD Oroel · Acuartelamiento La Victoria','974358072','alm_jacaoroel@et.mde.es','11111'],
-['Aragón','A','Jaca','BAD Oroel · Acuartelamiento San Bernardo','974298400','alm_jacaoroel@et.mde.es','00111'],
 ['Aragón','R','Zaragoza','Castillejos','976389211','residenciacastillejos@et.mde.es','10000'],
 ['Aragón','R','Zaragoza','Palafox','976400220','rmpalafox@et.mde.es','01100'],
-['Aragón','A','Zaragoza','Academia General Militar','976739653','aml_agm@mde.es','00111'],
-['Aragón','A','Zaragoza','Agustina de Aragón','976265061','alorgue@et.mde.es','00111'],
-['Aragón','A','Zaragoza','Acuartelamiento Capitán Mayoral','976739283','almsanjorge@mde.es','00111'],
-['Aragón','A','Zaragoza','Acuartelamiento General Ricardos','','almsanjorge@mde.es','00111'],
-['Aragón','A','Zaragoza','Acuartelamiento General Palafox','976739283','almsanjorge@mde.es','00111'],
-['Aragón','A','Zaragoza','Acuartelamiento General Quintana','976739283','almsanjorge@mde.es','00111'],
-['Aragón','A','Zaragoza','Acuartelamiento Sangenis','976729331','','00111'],
-['Aragón','A','Zaragoza','San Fernando','976722402','bpencar@et.mde.es','00111'],
-['Aragón','A','Calatayud','Barón de Warsage','976889854','','11111'],
-['Aragón','A','Castejón de Valdejasa','Vértice Esteban','976683939','alm_verticeesteban@et.mde.es','00111'],
 ['Murcia','R','Cartagena','Villamartín','968120013','rml.villamartin@et.mde.es','11100'],
-['Murcia','A','Cartagena','Acuartelamiento Tentegorra','','alm_tentegorra@et.mde.es','00111'],
-['Murcia','A','Santa Bárbara','Acuartelamiento Santa Bárbara','968397642','santabarbara@et.mde.es','00111'],
-['País Vasco','A','Vitoria','Base de Araca','945207620','alojamiento_logistico_araca@et.mde.es','11111'],
 ['País Vasco','R','San Sebastián','General González Vallés','943450711','mresidss@et.mde.es','11100'],
-['País Vasco','A','San Sebastián','Loyola','943452200','alm_loyola@et.mde.es','11111'],
 ['País Vasco','R','Bilbao','Juan de Garay','944436912','rmlbilbao@et.mde.es','11100'],
-['País Vasco','A','Bilbao','Juan de Garay','944706686','alm_juandegaray@et.mde.es','11111'],
-['País Vasco','A','Munguía','Acuartelamiento Soyeche','946749054','residencia_soyeche@et.mde.es','11111'],
-['Comunidad Valenciana','A','Alicante','Acuartelamiento Alférez Rojas Navarrete','965237844','alm_alferezrojasnavarrete@mde.es','11111'],
 ['Comunidad Valenciana','R','Valencia','Valencia','963530901','diremival@et.mde.es','11100'],
-['Comunidad Valenciana','A','Valencia','Acuartelamiento Juan de la Ribera','961966199','ofapet170@et.mde.es','00111'],
-['Comunidad Valenciana','A','Valencia','Convento de Santo Domingo','961963152','alm_santodomingo@et.mde.es','00111'],
-['Comunidad Valenciana','A','Bétera','Base Jaime I','961606061','alm_jaimei@et.mde.es','11111'],
-['Comunidad Valenciana','A','Paterna','Acuartelamiento Daoiz y Velarde','961367490','jgimcol@et.mde.es','11111'],
-['Comunidad Valenciana','A','Marines','Base General Almirante','962745033','','11111'],
 ['La Rioja','R','Logroño','Logroño','941226057','rlmlogrono@et.mde.es','11100'],
-['La Rioja','A','Agoncillo','Acuartelamiento Héroes del Revellín','941279508','alm_heroesdelrevellin@mde.es','11111'],
 ['Melilla','R','Melilla','General García Margallo','952685400','rmlgarmamel@mde.es','11100'],
-['Melilla','A','Melilla','Acuartelamiento Paz Orduña','952976625','almpazorduna@mde.es','11000'],
-['Melilla','A','Melilla','Acuartelamiento Miguel Primo de Rivera','952696586','almprimoderivera@et.mde.es','00111'],
-['Melilla','A','Melilla','Acuartelamiento Millán Astray','952320001','almmillanastray@et.mde.es','00111'],
-['Melilla','A','Melilla','Acuartelamiento Pedro de Estopiñán','952976625','almestopinan@et.mde.es','00111'],
-['Melilla','A','Melilla','Base Alfonso XIII','952976997','almbasealfonsoxiii@et.mde.es','00111'],
 ['Ceuta','R','Ceuta','General Galera','956526278','rlmggalera@et.mde.es','11000'],
 ['Ceuta','R','Ceuta','Virgen de África','956205130','residenciavirgendeafricaceuta@mde.es','11100'],
-['Ceuta','A','Ceuta','Acuartelamiento Coronel Galindo','956522800','','00111'],
-['Ceuta','A','Ceuta','Acuartelamiento El Hacho','956527514','','00111'],
-['Ceuta','A','Ceuta','Casinillo de La Legión','956526344','','11000'],
-['Ceuta','A','Ceuta','Acuartelamiento El Jaral','956205345','','00111'],
-['Ceuta','A','Ceuta','Acuartelamiento González Tablas','956521561','','00111'],
-['Ceuta','A','Ceuta','Acuartelamiento Pardo de Santayana','','','00111'],
-['Ceuta','A','Ceuta','Acuartelamiento Otero','956522700','','00111'],
-['Ceuta','A','Ceuta','Acuartelamiento Serrallo-Recarga','956523205','','00111'],
-['Ceuta','A','Ceuta','Acuartelamiento Teniente Ruiz','956522641','alojamientologistico_ceuta@mde.es','11111'],
-['Ceuta','A','Ceuta','Acuartelamiento Teniente Fuentes Pila','','','00111'],
 ['Galicia','R','La Coruña','Atocha y Maestranza','981205517','rlmaestranza@et.mde.es','11100'],
-['Galicia','A','La Coruña','Acuartelamiento Atocha','981124300','aml_atocha@mde.es','00111'],
 ['Galicia','R','Pontevedra','Virgen Peregrina','986861600','rlmpontevedra@mde.es','11100'],
-['Galicia','A','Figueirido','Base General Morillo','986807782','aml_bgmorillo@mde.es','00111'],
 ['Canarias','R','Las Palmas de Gran Canaria','Las Palmas de Gran Canaria','928291560','rlmlpgc@et.mde.es','11100'],
-['Canarias','A','Las Palmas de Gran Canaria','Base General Alemán Ramírez','928329370','alm_basegar@mde.es','11111'],
 ['Canarias','R','Arrecife','Arrecife','928598061','rlm_lanzarote@et.mde.es','11100'],
-['Canarias','A','Arrecife','Acuartelamiento Marqués de Herrera','928598051','alm_herrera@mde.es','00111'],
 ['Canarias','R','Puerto del Rosario','Puerto del Rosario','928852430','rlm-fuerteventura@et.mde.es','11100'],
-['Canarias','A','Puerto del Rosario','Acuartelamiento Puerto del Rosario','928860106','jmelrob@mde.es','00111'],
 ['Canarias','R','Santa Cruz de Tenerife','Santa Cruz de Tenerife','922215211','rlmtenerife@mde.es','11100'],
-['Canarias','A','Santa Cruz de Tenerife','Base de Hoya Fría','922568819','alm_hoyafria@mde.es','00111'],
 ['Canarias','R','Breña Baja','Breña Baja','922433034','rlm_bbaja@mde.es','11100'],
-['Canarias','A','Breña Baja','Acuartelamiento El Fuerte','922434400','alojamiento_logistico_el_fuerte@mde.es','00111'],
-['Canarias','A','San Cristóbal de La Laguna','Base Discontinua La Cuesta','922676348','alm_cuesta@mde.es','11000'],
-['Canarias','A','San Cristóbal de La Laguna','Acuartelamiento Polvorín Geneto','922614089','','00111'],
-['Canarias','A','San Cristóbal de La Laguna','Acuartelamiento Los Rodeos','922676108','alm_losrodeos@mde.es','00111'],
-['Canarias','A','San Sebastián de La Gomera','Acuartelamiento Cristóbal Colón','922872290','alm_cristobalcolon@mde.es','00011'],
-['Canarias','A','Valverde del Hierro','Acuartelamiento General Anatolio de Fuentes','922554040','uapro_anatolio_fuentes@et.mde.es','00111'],
 ['Navarra','R','Pamplona','San Francisco Javier','948203899','franciscojavier@et.mde.es','11100'],
-['Navarra','A','Pamplona','Gobierno Militar de Pamplona','948206810','comilna@mde.es','00111'],
-['Navarra','A','Berrioplano','Acuartelamiento Aizoáin','948167078','','11111'],
 ['Madrid','R','Madrid','Alcázar','915663600','reservasrmalcazar@mde.es','10000','Dependiente del Ministerio de Defensa'],
 ['Madrid','R','Madrid','Don Quijote','914524477','reservas_rm_donquijote@oc.mde.es','01100','Dependiente del Ministerio de Defensa'],
 ['Madrid','R','Madrid','Infante Don Juan','917801200','diremimadrid@et.mde.es','11000'],
 ['Madrid','R','Madrid','La Inmaculada','913000304','inmaculada@et.mde.es','11000'],
 ['Madrid','R','Madrid','San Fernando','913602340','rlm.sanfernando.reservas@mde.es','11000'],
-['Madrid','A','Madrid','Acuartelamiento Alfonso X','915126939','alm_alfonsox@mde.es','11111'],
-['Madrid','A','Madrid','Acuartelamiento Capitán Gulioche','913878067','','11111'],
-['Madrid','A','Madrid','Acuartelamiento Conde de Humanes','914420012','alm_condedehumanes@mde.es','11111'],
-['Madrid','A','Madrid','Acuartelamiento General Arteaga','913647039','alm_basepozuelo@et.mde.es','11111'],
-['Madrid','A','Madrid','Palacio de Buenavista','917803175','','00111'],
-['Madrid','A','Madrid','Acuartelamiento Teniente Muñoz Castellanos','914817155','','11111'],
-['Madrid','A','Madrid','Acuartelamiento Zarco del Valle','915452766','alm_zarcodelvalle@et.mde.es','11111'],
-['Madrid','A','Madrid','Base El Goloso','916599631','alm_elgoloso@mde.es','11111'],
-['Madrid','A','Madrid','Escuela de Guerra del Ejército','915242158','alm_ege@et.mde.es','11111'],
-['Madrid','A','Madrid','Escuela Politécnica del Ejército','914005671','alm_espol@mde.es','11111'],
-['Madrid','A','Madrid','Acuartelamiento San Cristóbal (Canillejas)','917430400','alm_sancristobalcanillejas@et.mde.es','11111'],
-['Madrid','A','Madrid','Acuartelamiento San Cristóbal (Villaverde)','917794514','alm_sancristobal_vde@et.mde.es','11111'],
-['Madrid','A','Madrid','Gobierno Militar de Madrid','917741915','','00111'],
 ['Madrid','R','Alcalá de Henares','Alcalá','918881568','residenciaalcala@mde.es','11100'],
-['Madrid','A','Alcalá de Henares','Acuartelamiento Primo de Rivera','630345401','csandom@interno.mde.es','11111'],
-['Madrid','A','Colmenar Viejo','Acuartelamiento Coronel Maté','918465251','alojamiento_caplorenzo@et.mde.es','11111'],
-['Madrid','A','Colmenar Viejo','Acuartelamiento San Pedro','916204200','alm_sanpedro@et.mde.es','00111'],
-['Madrid','A','Hoyo de Manzanares','Academia de Ingenieros','918562200','','11111'],
-['Madrid','A','Paracuellos de Jarama','Base Príncipe','913438410','alojamiento_principe@mde.es','11111'],
-['Madrid','A','Pozuelo de Alarcón','Capitán Sevillano','915453472','alm_basepozuelo@et.mde.es','11111'],
-['Madrid','A','Pozuelo de Alarcón','Acuartelamiento General Cavalcanti','917848607','alm_basepozuelo@et.mde.es','11111'],
-['Madrid','A','Pozuelo de Alarcón','Acuartelamiento Parque de Monteleón','917848419','alm_basepozuelo@et.mde.es','11111'],
-['Madrid','A','Torrejón de Ardoz','Acuartelamiento San Cristóbal','916750050','','00111'],
 ['Extremadura','R','Badajoz','Gravelinas','924212804','reservasgravelinas@mde.es','11100','Categoría D (también como residencia de descanso). Recepción: 924 212 800'],
-['Extremadura','A','Bótoa','Base General Menacho','924285346','alm_menacho@mde.es','11111'],
-['Extremadura','A','Cáceres','Acuartelamiento Santa Ana','927629773','cefot1@et.mde.es','11111'],
 ['Cataluña','R','Barcelona','Pedralbes','932064020','rml_pedralbes@et.mde.es','11100'],
-['Cataluña','A','Barcelona','Acuartelamiento El Bruch','932525333','alm_elbruc@mde.es','11111'],
-['Cataluña','A','Sant Boi de Llobregat','Acuartelamiento Santa Eulalia','936526375','alm_santaeulalia@mde.es','00111'],
 ['Cataluña','R','Figueras','San Fernando','972507057','rmlsanfernando@et.mde.es','11100'],
-['Cataluña','A','San Clemente de Sasebas','Acuartelamiento General Álvarez de Castro','972558470','rlm-alm_castro@mde.es','11111'],
-['Cataluña','A','Talarn','Acuartelamiento AGBS','973658707','agbs_alojamiento_lojistico@mde.es','11111'],
 ['Castilla y León','R','Burgos','Dos de Mayo','947280200','reservasresmilburgos@et.mde.es','11100'],
-['Castilla y León','A','Burgos','Acuartelamiento Diego Porcelos','947285309','','00111'],
-['Castilla y León','A','Burgos','Acuartelamiento Capitán Mayoral','947483772','','00111'],
-['Castilla y León','A','Ibeas de Juarros','Base Cid Campeador','947280921','','00111'],
-['Castilla y León','A','Ibeas de Juarros','Polvorín de Ibeas','947421833','ofapet471@et.mde.es','00111'],
-['Castilla y León','A','Astorga','Acuartelamiento Santocildes','987638665','rlmsantocildes@et.mde.es','11111'],
-['Castilla y León','A','San Andrés del Rabanedo','Base Conde de Gazola','987393242','aloj_log-basecondedegazola@et.mde.es','11111'],
 ['Castilla y León','R','Salamanca','Julián Sánchez El Charro','923240424','reservasrlmsalamanca@mde.es','11100'],
-['Castilla y León','A','Salamanca','Acuartelamiento General Arroquia','923302140','','00111'],
 ['Castilla y León','R','Segovia','General García Loygorri','921412750','rmsegovia@et.mde.es','11100'],
-['Castilla y León','A','Segovia','PCMASA 2','921413682','alm_pcmasa2@et.mde.es','11111'],
-['Castilla y León','A','Segovia','ACART Polígono de Baterías','921413559','ofapet465@et.mde.es','00111'],
 ['Castilla y León','R','Valladolid','Valladolid','983231049','rlmvalladolid@et.mde.es','11100'],
-['Castilla y León','A','Valladolid','Acuartelamiento General Shelly','983350200','acab@rt.mde.es','00111'],
-['Castilla y León','A','Valladolid','Acuartelamiento San Isidro','983294000','alm_sanisidro@et.mde.es','11111'],
-['Castilla y León','A','Valladolid','Acuartelamiento Teniente Galiana (ACAB)','983249376','acab@et.mde.es','11111'],
-['Castilla y León','A','Valladolid','Pinar de Antequera','983249257','alm_pinardeantequera@et.mde.es','00111'],
-['Castilla y León','A','Santovenia de Pisuerga','Base El Empecinado','983459954','','11111'],
-['Islas Baleares','A','Palma de Mallorca','Acuartelamiento Jaime II','971449500','','00111'],
-['Islas Baleares','A','Palma de Mallorca','Acuartelamiento Avenidas','971219015','','00111'],
-['Islas Baleares','A','Mahón','Acuartelamiento San Isidro','971356792','','11111'],
-['Castilla-La Mancha','A','Chinchilla de Monte-Aragón','Polvorín de Chinchilla','967198046','alm_polvorinchinchilla@mde.es','11111'],
-['Castilla-La Mancha','A','Almagro','Base Coronel Sánchez Bilbao','926262402','alm_sanchezbilbao@mde.es','11111'],
-['Castilla-La Mancha','A','Guadalajara','Acuartelamiento Capitán Arenas','949234955','alm_arenas@et.mde.es','11111'],
 ['Castilla-La Mancha','R','Toledo','Los Alijares','925274700','rmlalijares@et.mde.es','11100'],
-['Castilla-La Mancha','A','Toledo','Academia de Infantería','925247800','alm_academiadeinfanteria@et.mde.es','00111'],
-['Castilla-La Mancha','A','Talavera de la Reina','Polvorín Cerro Negro','925817965','','11111'],
 ['Galicia','R','Marín','Javier Quiroga (RLA)','986884111','roficiales_enm@fn.mde.es','10000','Armada · Cat. C/D'],
 ['Galicia','R','Marín','Contramaestre García Romeral (RLA)','986884300','rsubofienm@mde.es','01000','Armada · Cat. C/D'],
 ['Galicia','R','Ferrol','La Cortina (RLA)','981369620','rlalacortina@mde.es','10000','Armada · Cat. C/D'],
@@ -556,7 +423,7 @@ const L=[
 let lt='',lu='';
 const FL=['Of','Subof','TP','CLD','CI'];
 $('#lc').innerHTML+=[...new Set(L.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es')).map(c=>`<option>${esc(c)}</option>`).join('');
-$('#lt').innerHTML='<button type="button" class="on" data-v="">Todos</button><button type="button" data-v="A">Alojamientos (ALM)</button><button type="button" data-v="R">Residencias (RLM)</button>';
+$('#lt').innerHTML='<button type="button" class="on" data-v="">Todos</button><button type="button" data-v="A">Alojamientos (ALA, Armada)</button><button type="button" data-v="R">Residencias (RLM)</button>';
 $('#lu').innerHTML='<button type="button" class="on" data-v="">Cualquier empleo</button><button type="button" data-v="0">Oficial</button><button type="button" data-v="1">Suboficial</button><button type="button" data-v="T">Tropa</button>';
 function lgrp(id,set){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));ldraw()}}
 lgrp('#lt',v=>lt=v);lgrp('#lu',v=>lu=v);
@@ -704,7 +571,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
   const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf'];
-  const c=await caches.open('residencias-v18');let n=0,e=0;b.disabled=true;
+  const c=await caches.open('residencias-v19');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
