@@ -68,6 +68,7 @@
   summary{cursor:pointer;min-height:44px;display:flex;align-items:center;background:var(--card);border-radius:14px;padding:0 16px;margin-bottom:14px;color:var(--purple);font-weight:800;text-transform:uppercase;font-size:.9rem;letter-spacing:.04em}
   .tag.u{background:#14532d;color:#bbf7d0}
   .tag.r{background:#7c2d12;color:#fed7aa}
+  .pt{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0}.pt th,.pt td{padding:4px 6px;text-align:right;border-bottom:1px solid #0003}.pt th:first-child,.pt td:first-child{text-align:left}
   .det summary::after{content:"▾";margin-left:8px}
   .det summary{background:none;padding:0;margin:8px 0 0;min-height:36px;font-size:.8rem}
   [hidden]{display:none!important}
@@ -96,6 +97,7 @@
       <div class="chips" id="ch"></div>
       <div class="chips" id="ct"></div>
       <div class="chips" id="cd"></div>
+      <select id="so" aria-label="Ordenar"><option value="">Orden: por ejército</option><option value="n">Nombre (A-Z)</option><option value="l">Localidad (A-Z)</option><option value="p">Precio (más barata primero)</option></select>
     </div>
     <div class="cnt" id="cnt"></div>
     <div id="list"></div>
@@ -236,7 +238,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.17';$('#ver').textContent=VERSION;
+const VERSION='1.18';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -321,15 +323,33 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let fe='',ft='',fd='';
 const tipo=r=>/^ALA/.test(r.k||'')?'A':/^RLA/.test(r.k||'')?'R':'D';
 const dest=r=>{if(r.e==='ET')return{O:true,S:true,T:true};const o=(r.o||'').split('Admite:')[1];if(!o)return null;const x=norm(o.split('. ')[0]);return{O:/(^|\W)oficiales/.test(x),S:/suboficiales/.test(x),T:/tropa|mptm|mtmp|marineria/.test(x)}};
+const PD={C:[['Doble',[21.34,17.07,16],[19.2,16,16],[16,13.87,13.87]],['Doble uso individual',[17.06,13.65,12.8],[15.36,12.8,12.8],[12.8,11.09,11.09]],['Individual',[14.93,11.95,11.2],[13.44,11.2,11.2],[11.2,9.71,9.71]],['Cama supletoria',[3.74,2.99,2.8],[3.36,2.8,2.8],[2.81,2.43,2.43]]],
+D:[['Doble',[17.07,13.66,12.8],[15.36,12.8,12.8],[12.8,11.09,11.09]],['Doble uso individual',[13.65,10.92,10.24],[12.29,10.24,10.24],[10.24,8.87,8.87]],['Individual',[11.95,9.56,8.96],[10.75,8.96,8.96],[8.96,7.76,7.76]],['Cama supletoria',[2.99,2.39,2.24],[2.69,2.24,2.24],[2.24,1.94,1.94]]],
+E:[['Doble',[14.94,11.95,11.2],[13.44,11.2,11.2],[11.2,9.71,9.71]],['Doble uso individual',[11.94,9.56,8.96],[10.75,8.96,8.96],[8.96,7.76,7.76]],['Individual',[10.45,8.36,7.84],[9.41,7.84,7.84],[7.84,6.79,6.79]],['Cama supletoria',[2.61,2.09,1.96],[2.35,1.96,1.96],[1.96,1.7,1.7]]]};
+const PL={C:[2.8,2.3,1.7],D:[2.3,1.8,1.3],E:[2,1.6,1.2]};
+const f2=n=>n.toFixed(2).replace('.',',');
+function precios(r){
+  if(r.e!=='AR'||!r.c)return '';
+  const cs=r.c.split('/').filter(x=>PD[x]);let h='';
+  if(/RMDA|^RLA/.test(r.k||'')||/^ALA\/RLA/.test(r.k||'')){
+    h+=cs.map(c=>`<p class="obs"><b>Descanso, cat. ${c} (€/día por habitación, sin IVA)</b></p><table class="pt"><tr><th>Habitación</th><th>Of. alta</th><th>Sub. alta</th><th>Tropa alta</th></tr>${PD[c].map(x=>`<tr><td>${x[0]}</td>${x[1].map(v=>`<td>${f2(v)}</td>`).join('')}</tr>`).join('')}</table><p class="obs">Media: doble ${PD[c][0][2].map(f2).join(' / ')}. Baja: doble ${PD[c][0][3].map(f2).join(' / ')} (oficiales / suboficiales / tropa).</p>`).join('')}
+  if(/^ALA/.test(r.k||'')){
+    h+=cs.map(c=>`<p class="obs"><b>Alojamiento logístico, cat. ${c} (€/día):</b> oficiales ${f2(PL[c][0])} · suboficiales ${f2(PL[c][1])} · tropa ${f2(PL[c][2])}</p>`).join('')}
+  return h?`<details class="det"><summary>Precios 2026</summary>${h}<p class="obs">Más 10 % de IVA. Detalle de reducciones en la pestaña de precios.</p></details>`:''}
+const pmin=r=>{const c=(r.c||'').split('/').filter(x=>PD[x]);return c.length&&r.e==='AR'?Math.min(...c.map(x=>PD[x][2][3][2])):1e9};
+const SO={n:(a,b)=>a.n.localeCompare(b.n,'es'),l:(a,b)=>a.l.localeCompare(b.l,'es')||a.n.localeCompare(b.n,'es'),p:(a,b)=>pmin(a)-pmin(b)||a.n.localeCompare(b.n,'es')};
+let fo='';
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 function draw(){
   const q=norm($('#q').value.trim());
   const it=R.filter(r=>(!fe||r.e===fe)&&(!ft||tipo(r)===ft||(ft==='D'&&/RMDA/.test(r.k||'')))&&(!fd||!dest(r)||dest(r)[fd])&&(!q||norm(r.n+' '+r.l).includes(q)));
+  if(fo)it.sort(SO[fo]);
   $('#cnt').textContent=it.length+' residencia'+(it.length===1?'':'s')+'';
   $('#list').innerHTML=it.map(r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
   <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.k?`<span class="tag">${r.k}</span>`:''}${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
   ${r.o?`<p class="obs">${esc(r.o)}</p>`:''}
   ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
+  ${precios(r)}
   ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">Llamar</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">Correo</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}</div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
 }
 $('#ch').innerHTML=['<button type="button" class="on" data-e="">Todas</button>'].concat(Object.keys(EJ).map(k=>`<button type="button" data-e="${k}">${EJ[k]}</button>`)).join('');
@@ -337,6 +357,7 @@ $('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;fe=b.datase
 function grp(id,items,set){$(id).innerHTML=items.map((x,i)=>`<button type="button"${i?'':' class="on"'} data-v="${x[0]}">${x[1]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(y=>y.classList.toggle('on',y===b));draw()}}
 grp('#ct',[['','Todo tipo'],['D','Descanso'],['R','Logística (RLA)'],['A','Alojamiento (ALA)']],v=>ft=v);
 grp('#cd',[['','Todos'],['O','Oficiales'],['S','Suboficiales'],['T','Tropa y marinería']],v=>fd=v);
+$('#so').onchange=e=>{fo=e.target.value;draw()};
 $('#q').addEventListener('input',draw);
 /* [comunidad, A=ALM/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
 const L=[
@@ -683,7 +704,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
   const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf'];
-  const c=await caches.open('residencias-v17');let n=0,e=0;b.disabled=true;
+  const c=await caches.open('residencias-v18');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
