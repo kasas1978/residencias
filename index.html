@@ -79,7 +79,7 @@
 <div id="okv" hidden role="status"></div>
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
 <header><h1>RESIDENCIAS FAS</h1><p>GUÍA DE RESIDENCIAS MILITARES · v<span id="ver"></span></p></header>
-<div id="offw" style="padding:8px 14px"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800">Guardar fichas sin conexión (~78 MB)</button></div>
+<div id="offw" style="padding:8px 14px"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800">Guardar fichas sin conexión (~95 MB)</button></div>
 <main>
   <nav class="tabs" aria-label="Secciones">
     <button type="button" data-t="res" class="on">Descanso</button>
@@ -95,9 +95,9 @@
       <label for="q">Residencias de descanso y logísticas</label>
       <input id="q" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
       <div class="chips" id="ch"></div>
-      <div class="chips" id="ct"></div>
-      <div class="chips" id="cd"></div>
-      <select id="so" aria-label="Ordenar"><option value="">Orden: por ejército</option><option value="n">Nombre (A-Z)</option><option value="l">Localidad (A-Z)</option><option value="p">Precio (más barata primero)</option></select>
+      <div id="wt" hidden><p class="note">Tipo de alojamiento</p><div class="chips" id="ct"></div></div>
+      <div id="wd" hidden><p class="note">Quién puede alojarse</p><div class="chips" id="cd"></div></div>
+      <select id="so" aria-label="Ordenar" hidden><option value="">Ordenar: como en la lista oficial</option><option value="n">Nombre (A-Z)</option><option value="l">Localidad (A-Z)</option><option value="p">Precio (más barata primero)</option></select>
     </div>
     <div class="cnt" id="cnt"></div>
     <div id="list"></div>
@@ -233,7 +233,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.19';$('#ver').textContent=VERSION;
+const VERSION='1.20';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -315,7 +315,7 @@ const N=[
 ['Orden INT/126/2021 (BOE 15/02/2021)','Guardia Civil: clasificación, usuarios y precios de sus residencias (de unidad, descanso y estudiantes).']
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let fe='',ft='',fd='';
+let fe='ET',ft='',fd='';
 const tipo=r=>/^ALA/.test(r.k||'')?'A':/^RLA/.test(r.k||'')?'R':'D';
 const dest=r=>{if(r.e==='ET')return{O:true,S:true,T:true};const o=(r.o||'').split('Admite:')[1];if(!o)return null;const x=norm(o.split('. ')[0]);return{O:/(^|\W)oficiales/.test(x),S:/suboficiales/.test(x),T:/tropa|mptm|mtmp|marineria/.test(x)}};
 const PD={C:[['Doble',[21.34,17.07,16],[19.2,16,16],[16,13.87,13.87]],['Doble uso individual',[17.06,13.65,12.8],[15.36,12.8,12.8],[12.8,11.09,11.09]],['Individual',[14.93,11.95,11.2],[13.44,11.2,11.2],[11.2,9.71,9.71]],['Cama supletoria',[3.74,2.99,2.8],[3.36,2.8,2.8],[2.81,2.43,2.43]]],
@@ -347,12 +347,14 @@ function draw(){
   ${precios(r)}
   ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">Llamar</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">Correo</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}</div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
 }
-$('#ch').innerHTML=['<button type="button" class="on" data-e="">Todas</button>'].concat(Object.keys(EJ).map(k=>`<button type="button" data-e="${k}">${EJ[k]}</button>`)).join('');
-$('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;fe=b.dataset.e;$$('#ch button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+$('#ch').innerHTML=Object.keys(EJ).map(k=>`<button type="button"${k==='ET'?' class="on"':''} data-e="${k}">${EJ[k]}</button>`).join('');
+$('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;fe=b.dataset.e;ft='';fd='';fo='';$('#so').value='';$$('#ch button').forEach(x=>x.classList.toggle('on',x===b));['#ct','#cd'].forEach(i=>$$(i+' button').forEach((y,n)=>y.classList.toggle('on',!n)));panel();draw()};
+function panel(){$('#wt').hidden=fe!=='AR';$('#so').hidden=fe!=='AR';$('#wd').hidden=fe==='ET'}
 function grp(id,items,set){$(id).innerHTML=items.map((x,i)=>`<button type="button"${i?'':' class="on"'} data-v="${x[0]}">${x[1]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(y=>y.classList.toggle('on',y===b));draw()}}
-grp('#ct',[['','Todo tipo'],['D','Descanso'],['R','Logística (RLA)'],['A','Alojamiento (ALA)']],v=>ft=v);
+grp('#ct',[['','Todos'],['D','Descanso'],['R','Residencia logística (RLA)'],['A','Alojamiento logístico (ALA)']],v=>ft=v);
 grp('#cd',[['','Todos'],['O','Oficiales'],['S','Suboficiales'],['T','Tropa y marinería']],v=>fd=v);
 $('#so').onchange=e=>{fo=e.target.value;draw()};
+panel();
 $('#q').addEventListener('input',draw);
 /* [comunidad, A=ALA Armada/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
 const L=[
@@ -571,7 +573,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
   const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf'];
-  const c=await caches.open('residencias-v19');let n=0,e=0;b.disabled=true;
+  const c=await caches.open('residencias-v20');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
