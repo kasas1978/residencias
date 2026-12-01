@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Residencias FAS</title>
+<meta name="theme-color" content="#7e22ce">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Residencias FAS">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:#111827;--card:#1f2937;--input:#2d3748;--orange:#f97316;--purple:#a78bfa;
+    --text:#f9fafb;--muted:#9ca3af;--red:#ef4444;--green:#22c55e}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:linear-gradient(90deg,#7e22ce,#f97316);text-align:center;
+    padding:calc(env(safe-area-inset-top) + 24px) 16px 20px}
+  header h1{margin:0;font-size:1.8rem;font-weight:900;letter-spacing:.08em}
+  header p{margin:6px 0 0;font-weight:700;letter-spacing:.06em;opacity:.9;font-size:.85rem}
+  main{max-width:520px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+  .card{background:var(--card);border-left:5px solid var(--orange);border-radius:14px;padding:16px 16px 18px;margin-bottom:14px}
+  .title{display:block;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin:0 0 8px}
+  label{display:block;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;margin:0 0 8px}
+  input{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.05rem;padding:13px 14px;font-family:inherit;outline:none}
+  input::placeholder{color:var(--muted)}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .tabs,.chips{display:flex;gap:8px;flex-wrap:wrap}
+  .tabs{margin-bottom:14px;flex-wrap:nowrap;gap:6px}
+  .tabs button{padding:10px 0;font-size:.74rem;min-width:0;letter-spacing:-.01em}
+  .tabs button,.chips button{flex:1;min-height:44px;border-radius:10px;padding:10px 8px;font-size:.95rem;font-weight:800;font-family:inherit;cursor:pointer;background:var(--input);color:var(--text);border:1px solid #4b5563}
+  .chips button{flex:0 0 auto;padding:10px 14px}
+  .tabs button.on,.chips button.on{background:var(--orange);border-color:var(--orange)}
+  .chips{margin-top:12px}
+  .pts{background:var(--orange);color:#fff;font-weight:900;border-radius:8px;padding:3px 10px;white-space:nowrap;font-size:.85rem}
+  .tag{background:#4c1d95;color:#ddd6fe;font-weight:800;border-radius:8px;padding:3px 9px;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .nm{font-weight:800;font-size:1.05rem;margin:0}
+  .loc{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .obs{color:var(--muted);font-size:.85rem;margin:6px 0}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;text-decoration:none;font-size:.9rem}
+  a.lnk{color:var(--purple);font-weight:700}
+  .note{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.4}
+  p,li{line-height:1.45;font-size:.95rem}
+  ul{padding-left:20px;margin:6px 0}
+  h3{color:var(--orange);font-size:1rem;margin:14px 0 4px}
+  .cnt{color:var(--muted);font-size:.85rem;margin:2px 2px 12px}
+  .aviso{border-left-color:var(--purple)}
+  #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--orange);color:#fff;font-weight:800;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #upd[hidden]{display:none}
+  #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
+  select{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.05rem;padding:13px 14px;font-family:inherit;min-height:48px}
+  select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  summary{cursor:pointer;min-height:44px;display:flex;align-items:center;background:var(--card);border-radius:14px;padding:0 16px;margin-bottom:14px;color:var(--purple);font-weight:800;text-transform:uppercase;font-size:.9rem;letter-spacing:.04em}
+  .tag.u{background:#14532d;color:#bbf7d0}
+  .tag.r{background:#7c2d12;color:#fed7aa}
+  .det summary::after{content:"▾";margin-left:8px}
+  .det summary{background:none;padding:0;margin:8px 0 0;min-height:36px;font-size:.8rem}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
+<header><h1>RESIDENCIAS FAS</h1><p>GUÍA DE RESIDENCIAS MILITARES · v<span id="ver"></span></p></header>
+<main>
+  <nav class="tabs" aria-label="Secciones">
+    <button type="button" data-t="res" class="on">Descanso</button>
+    <button type="button" data-t="log">Logísticas</button>
+    <button type="button" data-t="nor">Normativa</button>
+    <button type="button" data-t="sol">Solicitar</button>
+  </nav>
+
+  <section id="t-res">
+    <div class="card">
+      <label for="q">Residencias de descanso (RMASD)</label>
+      <input id="q" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
+      <div class="chips" id="ch"></div>
+    </div>
+    <div class="cnt" id="cnt"></div>
+    <div id="list"></div>
+    <div class="card aviso"><span class="title">Aviso</span>
+      <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
+    </div>
+  </section>
+
+  <section id="t-log" hidden>
+    <div class="card">
+      <label for="lq">Residencias logísticas (apoyo a la movilidad)</label>
+      <input id="lq" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
+      <label for="lc" style="margin-top:12px">Comunidad</label>
+      <select id="lc"><option value="">Todas</option></select>
+      <div class="chips" id="lt"></div>
+      <div class="chips" id="lu"></div>
+    </div>
+    <div class="cnt" id="lcnt"></div>
+    <div id="llist"></div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: listas oficiales «Residencias militares de apoyo a la movilidad» por comunidad (fechas entre 2020 y 2026). Incluye las 18 comunidades que publica DIAPER. Of = oficiales, Subof = suboficiales, TP = tropa permanente, CLD = compromiso de larga duración, CI = compromiso inicial (interpretación de las siglas). Confirma plaza y teléfono con la residencia.</div></div>
+    <details>
+    <summary>Cómo funcionan (ALM y RLM)</summary>
+    <div class="card"><span class="title">Qué son</span>
+      <p>Son las residencias de <b>apoyo a la movilidad geográfica</b>: alojan a militares que por servicio deben desplazarse o que, en un nuevo destino, no tienen vivienda. Se clasifican en dos tipos (OM 13/2009).</p></div>
+    <div class="card"><div class="row"><span class="title">Alojamiento logístico (ALM)</span><span class="tag">ET</span></div>
+      <ul><li>Dentro de una Base, Acuartelamiento o Establecimiento (BAE).</li>
+      <li>Sin categoría: canon de 2 € por día (IVA incl.) a oficiales y suboficiales.</li>
+      <li>Uso mientras dure el derecho, salvo que haya solicitantes con más prioridad.</li>
+      <li>Prioridad: 1.º militares profesionales destinados o en comisión no indemnizable en la BAE; 2.º reservistas voluntarios activados; 3.º personal extranjero si lo prevé un convenio.</li></ul></div>
+    <div class="card"><div class="row"><span class="title">Residencia logística (RLM)</span><span class="tag">ET</span></div>
+      <ul><li>Normalmente fuera de las instalaciones militares; alojamiento y servicios complementarios.</li>
+      <li>Precios por categoría (A–E, las de uso principal no superan la C), sin IVA; la manutención nunca es obligatoria.</li>
+      <li>Prioridad: 1.º personal de carrera o complemento destinado o en comisión no indemnizable; 2.º comisión indemnizable y cursos; 3.º reservistas activados; después otros colectivos de las FAS y Guardia Civil.</li>
+      <li>Uso mientras dure el destino, comisión o curso. Con lista de espera, máximo de tres años seguidos.</li>
+      <li>Puede ir con beneficiarios.</li></ul></div>
+    <div class="card"><span class="title">Cómo se solicita</span>
+      <ul><li>Hasta dos meses de antelación, preferentemente por la aplicación de reservas CERES.</li>
+      <li>Sin CERES: impreso del Anexo III.</li>
+      <li>Respuesta en un máximo de 48 horas en uso principal.</li></ul></div>
+    <div class="card"><span class="title">Otros ejércitos</span>
+      <p>El Ejército del Aire tiene su propia instrucción y, según prensa (abr. 2025), endureció el límite a 3 años de estancia. La Armada regula sus logísticas por instrucción propia del Almirante Jefe de Personal; en sus residencias pueden usarse plazas libres de descanso como logísticas.</p>
+      <p>Además, la <b>OM 25/2026</b> regula las soluciones «coliving» como apoyo a la movilidad.</p></div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente de los datos del ET: IT 17/11 (act. 2013). Puede estar modificada por normativa posterior (OM 45/2022). Verifica antes de decidir.</div></div>
+    </details>
+  </section>
+
+  <section id="t-nor" hidden>
+    <div id="nor"></div>
+  </section>
+
+  <section id="t-sol" hidden>
+    <div class="card"><span class="title">Quién puede usarlas (descanso)</span>
+      <ul><li><b>Titulares:</b> militar profesional en activo, retirado, cónyuges viudos y huérfanos con pensión de clases pasivas, y otros casos según la norma de cada Ejército.</li>
+      <li><b>Beneficiarios:</b> cónyuge no separado e hijos menores de 25 años (o con discapacidad ≥33 %) que convivan y dependan del titular.</li>
+      <li>Hay que valerse por sí mismo (o ir acompañado) y no padecer enfermedades infectocontagiosas.</li></ul>
+      <div class="note">Fuente: normas RMD del Ejército del Aire (mar. 2024). Tierra y Armada tienen sus propias convocatorias.</div></div>
+    <div class="card"><span class="title">Ejército de Tierra</span>
+      <ul><li><b>Sorteo</b> (Apéndice A): plazas de la temporada estival.</li>
+      <li><b>Petición directa</b> (Apéndice B): plazas sobrantes, se piden a la propia residencia; estancias del 16 jun al 15 sep.</li>
+      <li>Fuera del verano: con intranet, por OLIMPO; sin intranet (reserva sin destino, retirados), por la app de DIAPER o por correo a la residencia con el Anexo III.</li>
+      <li>Quien participa en operaciones en el extranjero tiene prioridad un turno al volver: una vez, máximo 15 días, 5 de ellos de alojamiento gratis para la unidad familiar, con validez de un año y certificado original.</li>
+      <li>El Ejército de Tierra tiene prioridad en sus residencias; la Tropa no permanente accede todo el año salvo temporada estival.</li></ul></div>
+    <div class="card"><span class="title">Ejército del Aire y del Espacio</span>
+      <ul><li>Fuera de convocatoria centralizada, cada residencia adjudica por orden de llegada.</li>
+      <li>Hasta 1 mes de antelación (categorías a las que va destinada) o 10 días (resto). Mínimo 48 h.</li>
+      <li>Estancia general de 15 días, ampliable por la dirección.</li></ul></div>
+    <div class="card"><span class="title">Armada</span>
+      <ul><li>Convocatoria estival anual: residencias, apartamentos gestionados por DIASPER y habitaciones de hotel.</li>
+      <li>También pueden solicitar militares de Tierra, Aire y Cuerpos Comunes no adscritos.</li></ul></div>
+    <div class="card"><span class="title">Enlaces oficiales</span>
+      <div class="acts">
+        <a class="btn" href="https://ejercito.defensa.gob.es/diaper/" target="_blank" rel="noopener">DIAPER (Tierra)</a>
+        <a class="btn" href="https://armada.defensa.gob.es/archivo/personalasistencia/" target="_blank" rel="noopener">Armada</a>
+        <a class="btn" href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/eae/sap/" target="_blank" rel="noopener">Aire (SAP)</a>
+      </div></div>
+    <div class="card"><span class="title">Régimen de alimentación</span>
+      <p><b>AD</b> alojamiento y desayuno · <b>MP</b> media pensión · <b>S/A</b> sin alimentación. Interpretación habitual de las siglas; confírmala en la convocatoria.</p></div>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const VERSION='1.4';$('#ver').textContent=VERSION;
+const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
+const R=[
+{n:'Fuerte Santiago',l:'Algeciras (Cádiz)',e:'ET',c:'A',g:'AD',d:'Avda. Capitán Ontañón 1-3, 11202',t:'956589600',m:'fuertesantiago@et.mde.es',i:'Piscina, solárium, terraza, gimnasio, barbacoa, sala polivalente, comedores, cafetería, lavadoras, aparcamiento, wifi',h:'43 dobles (1 PMR), 2 cuádruples, 3 triples, 2 dobles superior · 107 plazas'},
+{n:'Archena',l:'Archena (Murcia)',e:'ET',c:'A',g:'AD',d:'Av. de la Residencia Militar 2, 30600',t:'968688230',m:'archena@et.mde.es',i:'Jardines, cafetería, terraza, aparcamiento, salón recreativo, sala de lectura, consulta médica',h:'10 matrimonio, 55 dobles (2 accesibles)',o:'A unos 200 m del balneario de Archena'},
+{n:'La Cortadura',l:'Cádiz',e:'ET',c:'A',d:'Glorieta de Cortadura 2, 11011',t:'956242200',m:'lacortadura@et.mde.es',i:'Jardines, terraza, cafetería, comedor, aparcamiento, lavandería, piscina, instalaciones deportivas, acceso directo a la playa',h:'13 individuales, 52 dobles, 47 matrimonio, 2 cuádruples, 2 familiares (5 pers.)',o:'Alimentación no obligatoria'},
+{n:'La Plana (núcleo La Plana)',l:'El Grao, Castellón',e:'ET',c:'A',g:'MP',d:'Avda. Ferrandis Salvador 66, 12100',t:'964738471',m:'laplanareservas@et.mde.es',i:'Aparcamiento, lavandería, jardines, terraza, cafetería, comedor, minigolf, pádel, tenis, piscina, pista de fútbol, gimnasio',h:'Habitaciones dobles'},
+{n:'La Plana (núcleo Castalia)',l:'Castellón',e:'ET',c:'B',g:'S/A',d:'Avda. Benicàssim 2, 12004',t:'964738471',m:'laplanareservas@et.mde.es',i:'Lavandería, jardín, terraza, piscina, jacuzzi, gimnasio',h:'21 dobles, 5 matrimonio'},
+{n:'El Baluarte',l:'Ferrol (A Coruña)',e:'ET',c:'B',g:'AD',d:'C/ Roi Xordo s/n, 15402',t:'981333026',m:'baluarte@et.mde.es',i:'Jardines, terraza, cafetería, comedor, aparcamiento, lavandería',h:'46 dobles, 1 doble accesible, 5 individuales'},
+{n:'Coronel Gallegos',l:'Gijón (Asturias)',e:'ET',c:'B',g:'AD',d:'C/ Tirso de Molina 1-3, 33204',t:'985196470',m:'coronelgallegos@et.mde.es',i:'Jardines, comedor (desayunos), cafetería y sala de TV, sala de conferencias, gimnasio, aparcamiento, wifi',h:'2 dobles superior, 31 dobles (2 accesibles), 15 matrimonio, 2 cuádruples'},
+{n:'Fernando Primo de Rivera',l:'Jerez de la Frontera (Cádiz)',e:'ET',c:'A',g:'AD',d:'C/ Muro 1-3, 11404',t:'956341448',m:'fernandopr@et.mde.es',i:'Gimnasio, salón social y cafetería',h:'10 matrimonio, 40 dobles (1 accesible)'},
+{n:'Héroes de Filipinas (núcleo El Soto)',l:'Ibiza (Baleares)',e:'ET',c:'A',g:'AD',d:'Camí de Sa Berenada s/n, 07800',t:'971306840',m:'heroesfilipinas@et.mde.es',i:'Comedor, cafetería, aparcamiento, piscina, gimnasio, terraza-barbacoa, lavandería, parque infantil, pista de tenis',o:'Solo habitaciones dobles; sin cama supletoria'},
+{n:'Héroes de Filipinas (núcleo San Antonio)',l:'San Antonio de Portmany (Ibiza)',e:'ET',c:'A',d:'C/ Cervantes 23, 07820',t:'971345898',m:'heroesfilipinas@et.mde.es',i:'Aparcamiento cubierto, piscina, terraza, lavandería',h:'13 dobles superior, 8 cuádruples, con pequeña cocina-salón',o:'Capacidad 2+1 y 4+1 (un menor de 10 años en sofá cama, se factura como supletoria)'},
+{n:'Santa Bárbara',l:'León',e:'ET',c:'B',g:'AD',d:'Avda. Asturias 22, 24008',t:'987276370',m:'santabarbara@et.mde.es',i:'Cafetería, comedor, terraza, aparcamiento, parque infantil, piscinas (verano), barbacoa, lavandería, gimnasio, pádel, tenis, baloncesto, sauna, jacuzzi',h:'19 dobles, 5 matrimonio, 1 doble superior, 11 individuales'},
+{n:'Mahón',l:'Mahón (Menorca)',e:'ET',c:'A',g:'AD',d:'Plaza Explanada 22, 07703',t:'971361550',m:'residenciamahon@et.mde.es',o:'En el centro, junto a la estación de autobuses'},
+{n:'Mahón (núcleo San Felipe)',l:'Es Castell (Menorca)',e:'ET',d:'Camino de San Felipe s/n',t:'971363534',m:'residenciamahon@et.mde.es',i:'Jardines, cafetería, comedor, solárium, aparcamiento, tenis, pádel, kayak, ping-pong, vestuarios, barbacoa',o:'Junto a una cala, a unos 4 km de la residencia'},
+{n:'Castañón de Mena (núcleo A)',l:'Málaga',e:'ET',c:'A',g:'AD',d:'Avda. Lope de Vega 2, 29010',t:'952646001',m:'castanonmena@et.mde.es',i:'Jardines, terraza, cafetería, comedor, salas multiusos, aparcamiento, lavandería, taberna flamenca, piscina, tobogán acuático, gimnasio, pistas de pádel, tenis y multideporte',h:'148 dobles (7 accesibles), 152 matrimonio, 20 cuádruples, 16 individuales'},
+{n:'Castañón de Mena (núcleo B, Reyes Católicos)',l:'Málaga',e:'ET',c:'A',g:'AD',d:'Paseo Marítimo de la Ciudad de Melilla 10, 29016',t:'952646001',m:'castanonmena@et.mde.es',i:'Primera línea de playa, comedor, cafetería, terraza, TV, aire acondicionado, wifi',h:'12 dobles, 7 matrimonio, 1 individual, 3 dobles superior, 1 triple',o:'Sin ascensor. En convocatoria, solo habitación doble sin cama supletoria'},
+{n:'Castañón de Mena (núcleo C, N.ª Sra. de Luján)',l:'Churriana (Málaga)',e:'ET',c:'A',g:'AD',d:'Camino Agropecuario de Realenga 2, 29140',t:'952646001',m:'castanonmena@et.mde.es',i:'Jardines, piscinas, piscina infantil, gimnasio, pista de tenis, campo de futbito, comedor, chiringuito, ludoteca, sala de TV, cine de verano, sala de juegos, capilla',h:'6 cuádruples, 6 triples, 17 matrimonio, 30 dobles'},
+{n:'Es Fortí',l:'Palma de Mallorca',e:'ET',c:'A',d:'C/ Miguel de los Santos Oliver 8-10, 07011',t:'971497181',m:'residenciamallorca@mde.es',i:'3 piscinas, pistas de fútbol, tenis y pádel, gimnasio, aparcamiento, lavandería, sala de ordenadores, comedor, cafetería',h:'12 individuales, 67 dobles (1 accesible), 5 dobles matrimonio, 6 dobles superior, 1 apartamento (4 plazas)',o:'Alimentación no obligatoria. Cunas y camas supletorias para menores de 10 años'},
+{n:'Navacerrada',l:'Cercedilla (Madrid)',e:'ET',c:'B',g:'AD',d:'Ctra. N-601 km 19,600, Puerto de Navacerrada, 28470',t:'918494500',m:'navacerrada@et.mde.es',i:'Comedor, cafetería, aparcamiento, gimnasio, lavandería, parque infantil, salas de juegos, TV y conferencias, aula, biblioteca, terraza, guardaesquí, wifi',h:'12 individuales, 58 dobles (2 accesibles), 4 matrimonio, 5 dobles superior, 8 triples, 6 cuádruples',o:'Temporada alta de esquí en 2026: 1 ene–28 feb y 1–31 dic'},
+{n:'Rey Juan Carlos I',l:'Quart de Poblet (Valencia)',e:'ET',c:'A',g:'AD',d:'Avda. Comarques del País Valencià 2, 46930',t:'961534320',m:'rmdjuancarlos@et.mde.es',i:'Comedor, cafetería, sala office, sala de informática, piscinas, área de picnic, barbacoas, pistas de tenis, pádel y frontón, minigolf, aparcamiento, lavandería',h:'4 dobles superior, 2 individuales, 50 dobles (2 accesibles), 3 triples, 3 cuádruples, 8 matrimonio',o:'A 15 minutos de Valencia'},
+{n:'Virgen del Puerto',l:'Santoña (Cantabria)',e:'ET',c:'A',g:'AD',d:'Avda. Carrero Blanco 53, 39740',t:'942660150',m:'virgenpuerto@et.mde.es',i:'Comedor, cafetería, lavandería, aparcamiento, jardines, terraza, salas de reuniones y juegos, sala de TV, capilla, wifi',h:'25 dobles, 4 triples, 2 sencillas',o:'Residencia de acción social (RMASE)'},
+{n:'Paso Alto',l:'Santa Cruz de Tenerife',e:'ET',c:'A',g:'AD',d:'Avda. Anaga (Fco. La Roche) 4, 38001',t:'922596400',m:'rmasd_pasoalto@mde.es',i:'Salones y terrazas, piscinas (olímpica, recreativa y climatizada), actividades deportivas, gimnasio, lavadora y secadora, wifi',h:'14 triples, 12 dobles (1 accesible), 4 matrimonio, 4 dobles superior, 3 individuales',o:'Temporada alta todo el año'},
+{n:'San Hermenegildo',l:'Sevilla',e:'ET',d:'Avda. de la Borbolla 2, 41004',t:'954420211',m:'maperreservashermenegildo@mde.es',i:'Comedor, terraza, office-cafetería, piscina, sala de juegos, sala de TV, capilla, biblioteca, wifi',h:'15 individuales con baño (autorizadas como residencia logística)',o:'Uso principal: estudiantes. Uso como residencia de descanso previsto desde el primer trimestre de 2026. En Sevilla, pedir primero a la RLM Virgen de los Reyes (SIGERES); si no hay plaza, Anexo III'},
+{n:'Almirante Miranda y Llaúd',l:'Mahón (Menorca), Estación Naval',e:'AR',o:'Residencias de Descanso de la Armada (RMDA)'},
+{n:'Armilla',l:'—',e:'EA',o:'Usuarios previstos: Tropa'},
+{n:'El Prat',l:'—',e:'EA',o:'Usuarios previstos: Oficiales y Suboficiales'},
+{n:'Los Alcázares',l:'—',e:'EA',o:'Usuarios previstos: Tropa'},
+{n:'Los Cogorros',l:'—',e:'EA',o:'Usuarios previstos: Oficiales'},
+{n:'Málaga',l:'—',e:'EA',o:'Usuarios previstos: Oficiales y Suboficiales'},
+{n:'Navacerrada (Aire)',l:'—',e:'EA',o:'Usuarios previstos: Suboficiales'},
+{n:'Pollensa',l:'—',e:'EA',o:'Usuarios previstos: Oficiales y Suboficiales'},
+{n:'Riu Clar',l:'—',e:'EA',o:'Usuarios previstos: Suboficiales'}
+];
+const FI={'Fuerte Santiago':'fuerte-santiago','Archena':'archena','La Cortadura':'la-cortadura','La Plana (núcleo La Plana)':'la-plana','La Plana (núcleo Castalia)':'la-plana-castalia','El Baluarte':'el-baluarte','Coronel Gallegos':'coronel-gallegos','Fernando Primo de Rivera':'primo-de-rivera','Héroes de Filipinas (núcleo El Soto)':'heroes-filipinas-el-soto','Héroes de Filipinas (núcleo San Antonio)':'heroes-filipinas-san-antonio','Santa Bárbara':'santa-barbara','Mahón':'mahon','Mahón (núcleo San Felipe)':'mahon-san-felipe','Castañón de Mena (núcleo A)':'castanon-de-mena-a','Castañón de Mena (núcleo B, Reyes Católicos)':'castanon-de-mena-reyes-catolicos','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'castanon-de-mena-lujan','Es Fortí':'es-forti','Navacerrada':'navacerrada','Rey Juan Carlos I':'rey-juan-carlos-i','Virgen del Puerto':'virgen-del-puerto','Paso Alto':'paso-alto','San Hermenegildo':'san-hermenegildo'};
+R.forEach(r=>{if(FI[r.n])r.f='fichas/'+FI[r.n]+'.pdf'});
+const fbtn=f=>`<a class="btn" target="_blank" rel="noopener" href="${f}">Ficha</a>`;
+const N=[
+['OM 13/2009, de 26 de marzo','Clasifica las residencias militares (ET, Armada, Aire), sus usuarios y precios. Distingue residencias de acción social (descanso, estudiantes) y de apoyo a la movilidad (ALM y RLM). Permite usar plazas libres de descanso como logísticas.'],
+['OM 45/2022, de 22 de julio','Modifica la OM 13/2009 para dar más flexibilidad al uso de las residencias militares.'],
+['Orden DEF/1459/2015, de 13 de julio','Plan de Acción Social del Personal Militar. Incluye las residencias de descanso y los centros deportivos socioculturales entre las prestaciones de asistencia.'],
+['IG 02/10 e IT 17/11 (ET)','Instrucciones del Ejército de Tierra sobre clasificación, uso y funcionamiento de las residencias militares y de las de apoyo a la movilidad.'],
+['NT 06/22 (ET)','Uso y funcionamiento de las residencias militares de acción social de estudiantes del ET.'],
+['Normas RMD del Ejército del Aire (mar. 2024)','Desarrollan la OM 13/2009 para las RMD del Aire: usuarios, adjudicación, plazos y estancias.'],
+['IT 10/11 (act. 2013, ET)','Clasificación, uso y funcionamiento de las residencias militares de acción social de descanso del Ejército de Tierra (se consulta por intranet).'],
+['Convocatorias anuales','Cada Ejército publica la oferta estival con apéndices de plazas, categorías y régimen. Son la referencia para pedir plaza.'],
+['OM 25/2026, de 15 de junio','Regula las soluciones habitacionales «coliving» como apoyo a la movilidad.'],
+['Real Decreto 1751/1990','Creación del INVIED: viviendas militares de apoyo logístico (viviendas, no residencias).'],
+['Orden INT/126/2021 (BOE 15/02/2021)','Guardia Civil: clasificación, usuarios y precios de sus residencias (de unidad, descanso y estudiantes).']
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let fe='';
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function draw(){
+  const q=norm($('#q').value.trim());
+  const it=R.filter(r=>(!fe||r.e===fe)&&(!q||norm(r.n+' '+r.l).includes(q)));
+  $('#cnt').textContent=it.length+' residencia'+(it.length===1?'':'s')+' de descanso';
+  $('#list').innerHTML=it.map(r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
+  <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.g?`<span class="tag">${esc(r.g)}</span>`:''}</div>
+  ${r.o?`<p class="obs">${esc(r.o)}</p>`:''}
+  ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
+  ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">Llamar</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">Correo</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}</div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
+}
+$('#ch').innerHTML=['<button type="button" class="on" data-e="">Todas</button>'].concat(Object.keys(EJ).map(k=>`<button type="button" data-e="${k}">${EJ[k]}</button>`)).join('');
+$('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;fe=b.dataset.e;$$('#ch button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+$('#q').addEventListener('input',draw);
+/* [comunidad, A=ALM/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
+const L=[
+['Andalucía','R','Almería','Almería','950184330','rml.almeria@et.mde.es','11100'],
+['Andalucía','A','Viator','Acuartelamiento Los Arcos','950183100','alm_losarcos@et.mde.es','11111'],
+['Andalucía','A','Viator','Base Álvarez de Sotomayor','950180274','alm_sotomayor@mde.es','11111'],
+['Andalucía','A','Los Barrios','Acuartelamiento Charco Redondo','956628156','alm_charcoredondo@mde.es','00111'],
+['Andalucía','A','San Fernando','Acuartelamiento Campo Soto','956598292','','11111'],
+['Andalucía','A','San Roque','Cortijo de Buenavista','656694385','aml_cortijodebuenavista@mde.es','11000'],
+['Andalucía','A','San Roque','Acuartelamiento San Roque (Cortijo de Buenavista)','956646651','','00111'],
+['Andalucía','A','Tarifa','Acuartelamiento Camarinal (Bolonia)','656672374','ofapet274@et.mde.es','00111'],
+['Andalucía','R','Tarifa','Guzmán El Bueno','956684057','RLM.TARIFA@mde.es','11100'],
+['Andalucía','A','Tarifa','Acuartelamiento Bujeo','956672005','alm_bujeo@mde.es','00111'],
+['Andalucía','R','Córdoba','Gran Capitán de Córdoba','957232463','rml-cordoba@et.mde.es','11100'],
+['Andalucía','A','Córdoba','Acuartelamiento San Fernando','957329390','alm_san_fernando_cordoba@mde.es','11111'],
+['Andalucía','A','Cerro Muriano','Base de Cerro Muriano','957358370','almcordoba@et.mde.es','11111'],
+['Andalucía','A','Villaviciosa de Córdoba','Polvorín del Vacar','957368200','','00111'],
+['Andalucía','R','Granada','Gran Capitán','958172940','rgrancap@et.mde.es','11100'],
+['Andalucía','A','Granada','Acuartelamiento Cervantes','958156182','alm_cervantes@et.mde.es','11111'],
+['Andalucía','A','Granada','Acuartelamiento Las Descalzas','958218000','','00111'],
+['Andalucía','A','Granada','Acuartelamiento Convento de la Merced','958809000','','00111'],
+['Andalucía','A','Granada','Acuartelamiento San Miguel','958807269','alm_sanmiguel@et.mde.es','00111'],
+['Andalucía','A','Ronda','Acuartelamiento Montejaque (C.L.D. Javier del Castillo Peinado)','952189849','','00111'],
+['Andalucía','A','Ronda','Fernando El Católico','952873436','','11000'],
+['Andalucía','R','Sevilla','Virgen de los Reyes','954231809','residenciavirgendelosreyessevilla@et.mde.es','11100'],
+['Andalucía','A','Sevilla','Acuartelamiento Pineda','954245200','aml_pineda@et.mde.es','00111'],
+['Andalucía','A','Sevilla','Acuartelamiento Torreblanca','954268100','','00111'],
+['Andalucía','A','Sevilla','Acuartelamiento Borbolla','954248133','alm_actoborbolla@et.mde.es','00111'],
+['Andalucía','A','Dos Hermanas','Base El Copero','954939066','alm_elcopero@et.mde.es','11111'],
+['Principado de Asturias','A','Siero','Base Cabo Noval','985988147','USACNOVAL@mde.es','00111','Tropa destinada en la unidad y comisiones de servicio no indemnizables'],
+['Aragón','R','Huesca','Félix de Azara','974266714','rlmhuescareservas@mde.es','11100'],
+['Aragón','A','Huesca','Acuartelamiento Sancho Ramírez','974059898','alm_sanchoramirez@et.mde.es','11111'],
+['Aragón','A','Aísa','Refugio Militar de Candanchú','974373100','alm_jacaoroel@et.mde.es','11111'],
+['Aragón','R','Jaca','Mallo Blanco','974363361','malloblanco_reservas@mde.es','11100'],
+['Aragón','A','Jaca','BAD Oroel · Acuartelamiento La Victoria','974358072','alm_jacaoroel@et.mde.es','11111'],
+['Aragón','A','Jaca','BAD Oroel · Acuartelamiento San Bernardo','974298400','alm_jacaoroel@et.mde.es','00111'],
+['Aragón','R','Zaragoza','Castillejos','976389211','residenciacastillejos@et.mde.es','10000'],
+['Aragón','R','Zaragoza','Palafox','976400220','rmpalafox@et.mde.es','01100'],
+['Aragón','A','Zaragoza','Academia General Militar','976739653','aml_agm@mde.es','00111'],
+['Aragón','A','Zaragoza','Agustina de Aragón','976265061','alorgue@et.mde.es','00111'],
+['Aragón','A','Zaragoza','Acuartelamiento Capitán Mayoral','976739283','almsanjorge@mde.es','00111'],
+['Aragón','A','Zaragoza','Acuartelamiento General Ricardos','','almsanjorge@mde.es','00111'],
+['Aragón','A','Zaragoza','Acuartelamiento General Palafox','976739283','almsanjorge@mde.es','00111'],
+['Aragón','A','Zaragoza','Acuartelamiento General Quintana','976739283','almsanjorge@mde.es','00111'],
+['Aragón','A','Zaragoza','Acuartelamiento Sangenis','976729331','','00111'],
+['Aragón','A','Zaragoza','San Fernando','976722402','bpencar@et.mde.es','00111'],
+['Aragón','A','Calatayud','Barón de Warsage','976889854','','11111'],
+['Aragón','A','Castejón de Valdejasa','Vértice Esteban','976683939','alm_verticeesteban@et.mde.es','00111'],
+['Murcia','R','Cartagena','Villamartín','968120013','rml.villamartin@et.mde.es','11100'],
+['Murcia','A','Cartagena','Acuartelamiento Tentegorra','','alm_tentegorra@et.mde.es','00111'],
+['Murcia','A','Santa Bárbara','Acuartelamiento Santa Bárbara','968397642','santabarbara@et.mde.es','00111'],
+['País Vasco','A','Vitoria','Base de Araca','945207620','alojamiento_logistico_araca@et.mde.es','11111'],
+['País Vasco','R','San Sebastián','General González Vallés','943450711','mresidss@et.mde.es','11100'],
+['País Vasco','A','San Sebastián','Loyola','943452200','alm_loyola@et.mde.es','11111'],
+['País Vasco','R','Bilbao','Juan de Garay','944436912','rmlbilbao@et.mde.es','11100'],
+['País Vasco','A','Bilbao','Juan de Garay','944706686','alm_juandegaray@et.mde.es','11111'],
+['País Vasco','A','Munguía','Acuartelamiento Soyeche','946749054','residencia_soyeche@et.mde.es','11111'],
+['Comunidad Valenciana','A','Alicante','Acuartelamiento Alférez Rojas Navarrete','965237844','alm_alferezrojasnavarrete@mde.es','11111'],
+['Comunidad Valenciana','R','Valencia','Valencia','963530901','diremival@et.mde.es','11100'],
+['Comunidad Valenciana','A','Valencia','Acuartelamiento Juan de la Ribera','961966199','ofapet170@et.mde.es','00111'],
+['Comunidad Valenciana','A','Valencia','Convento de Santo Domingo','961963152','alm_santodomingo@et.mde.es','00111'],
+['Comunidad Valenciana','A','Bétera','Base Jaime I','961606061','alm_jaimei@et.mde.es','11111'],
+['Comunidad Valenciana','A','Paterna','Acuartelamiento Daoiz y Velarde','961367490','jgimcol@et.mde.es','11111'],
+['Comunidad Valenciana','A','Marines','Base General Almirante','962745033','','11111'],
+['La Rioja','R','Logroño','Logroño','941226057','rlmlogrono@et.mde.es','11100'],
+['La Rioja','A','Agoncillo','Acuartelamiento Héroes del Revellín','941279508','alm_heroesdelrevellin@mde.es','11111'],
+['Melilla','R','Melilla','General García Margallo','952685400','rmlgarmamel@mde.es','11100'],
+['Melilla','A','Melilla','Acuartelamiento Paz Orduña','952976625','almpazorduna@mde.es','11000'],
+['Melilla','A','Melilla','Acuartelamiento Miguel Primo de Rivera','952696586','almprimoderivera@et.mde.es','00111'],
+['Melilla','A','Melilla','Acuartelamiento Millán Astray','952320001','almmillanastray@et.mde.es','00111'],
+['Melilla','A','Melilla','Acuartelamiento Pedro de Estopiñán','952976625','almestopinan@et.mde.es','00111'],
+['Melilla','A','Melilla','Base Alfonso XIII','952976997','almbasealfonsoxiii@et.mde.es','00111'],
+['Ceuta','R','Ceuta','General Galera','956526278','rlmggalera@et.mde.es','11000'],
+['Ceuta','R','Ceuta','Virgen de África','956205130','residenciavirgendeafricaceuta@mde.es','11100'],
+['Ceuta','A','Ceuta','Acuartelamiento Coronel Galindo','956522800','','00111'],
+['Ceuta','A','Ceuta','Acuartelamiento El Hacho','956527514','','00111'],
+['Ceuta','A','Ceuta','Casinillo de La Legión','956526344','','11000'],
+['Ceuta','A','Ceuta','Acuartelamiento El Jaral','956205345','','00111'],
+['Ceuta','A','Ceuta','Acuartelamiento González Tablas','956521561','','00111'],
+['Ceuta','A','Ceuta','Acuartelamiento Pardo de Santayana','','','00111'],
+['Ceuta','A','Ceuta','Acuartelamiento Otero','956522700','','00111'],
+['Ceuta','A','Ceuta','Acuartelamiento Serrallo-Recarga','956523205','','00111'],
+['Ceuta','A','Ceuta','Acuartelamiento Teniente Ruiz','956522641','alojamientologistico_ceuta@mde.es','11111'],
+['Ceuta','A','Ceuta','Acuartelamiento Teniente Fuentes Pila','','','00111'],
+['Galicia','R','La Coruña','Atocha y Maestranza','981205517','rlmaestranza@et.mde.es','11100'],
+['Galicia','A','La Coruña','Acuartelamiento Atocha','981124300','aml_atocha@mde.es','00111'],
+['Galicia','R','Pontevedra','Virgen Peregrina','986861600','rlmpontevedra@mde.es','11100'],
+['Galicia','A','Figueirido','Base General Morillo','986807782','aml_bgmorillo@mde.es','00111'],
+['Canarias','R','Las Palmas de Gran Canaria','Las Palmas de Gran Canaria','928291560','rlmlpgc@et.mde.es','11100'],
+['Canarias','A','Las Palmas de Gran Canaria','Base General Alemán Ramírez','928329370','alm_basegar@mde.es','11111'],
+['Canarias','R','Arrecife','Arrecife','928598061','rlm_lanzarote@et.mde.es','11100'],
+['Canarias','A','Arrecife','Acuartelamiento Marqués de Herrera','928598051','alm_herrera@mde.es','00111'],
+['Canarias','R','Puerto del Rosario','Puerto del Rosario','928852430','rlm-fuerteventura@et.mde.es','11100'],
+['Canarias','A','Puerto del Rosario','Acuartelamiento Puerto del Rosario','928860106','jmelrob@mde.es','00111'],
+['Canarias','R','Santa Cruz de Tenerife','Santa Cruz de Tenerife','922215211','rlmtenerife@mde.es','11100'],
+['Canarias','A','Santa Cruz de Tenerife','Base de Hoya Fría','922568819','alm_hoyafria@mde.es','00111'],
+['Canarias','R','Breña Baja','Breña Baja','922433034','rlm_bbaja@mde.es','11100'],
+['Canarias','A','Breña Baja','Acuartelamiento El Fuerte','922434400','alojamiento_logistico_el_fuerte@mde.es','00111'],
+['Canarias','A','San Cristóbal de La Laguna','Base Discontinua La Cuesta','922676348','alm_cuesta@mde.es','11000'],
+['Canarias','A','San Cristóbal de La Laguna','Acuartelamiento Polvorín Geneto','922614089','','00111'],
+['Canarias','A','San Cristóbal de La Laguna','Acuartelamiento Los Rodeos','922676108','alm_losrodeos@mde.es','00111'],
+['Canarias','A','San Sebastián de La Gomera','Acuartelamiento Cristóbal Colón','922872290','alm_cristobalcolon@mde.es','00011'],
+['Canarias','A','Valverde del Hierro','Acuartelamiento General Anatolio de Fuentes','922554040','uapro_anatolio_fuentes@et.mde.es','00111'],
+['Navarra','R','Pamplona','San Francisco Javier','948203899','franciscojavier@et.mde.es','11100'],
+['Navarra','A','Pamplona','Gobierno Militar de Pamplona','948206810','comilna@mde.es','00111'],
+['Navarra','A','Berrioplano','Acuartelamiento Aizoáin','948167078','','11111'],
+['Madrid','R','Madrid','Alcázar','915663600','reservasrmalcazar@mde.es','10000','Dependiente del Ministerio de Defensa'],
+['Madrid','R','Madrid','Don Quijote','914524477','reservas_rm_donquijote@oc.mde.es','01100','Dependiente del Ministerio de Defensa'],
+['Madrid','R','Madrid','Infante Don Juan','917801200','diremimadrid@et.mde.es','11000'],
+['Madrid','R','Madrid','La Inmaculada','913000304','inmaculada@et.mde.es','11000'],
+['Madrid','R','Madrid','San Fernando','913602340','rlm.sanfernando.reservas@mde.es','11000'],
+['Madrid','A','Madrid','Acuartelamiento Alfonso X','915126939','alm_alfonsox@mde.es','11111'],
+['Madrid','A','Madrid','Acuartelamiento Capitán Gulioche','913878067','','11111'],
+['Madrid','A','Madrid','Acuartelamiento Conde de Humanes','914420012','alm_condedehumanes@mde.es','11111'],
+['Madrid','A','Madrid','Acuartelamiento General Arteaga','913647039','alm_basepozuelo@et.mde.es','11111'],
+['Madrid','A','Madrid','Palacio de Buenavista','917803175','','00111'],
+['Madrid','A','Madrid','Acuartelamiento Teniente Muñoz Castellanos','914817155','','11111'],
+['Madrid','A','Madrid','Acuartelamiento Zarco del Valle','915452766','alm_zarcodelvalle@et.mde.es','11111'],
+['Madrid','A','Madrid','Base El Goloso','916599631','alm_elgoloso@mde.es','11111'],
+['Madrid','A','Madrid','Escuela de Guerra del Ejército','915242158','alm_ege@et.mde.es','11111'],
+['Madrid','A','Madrid','Escuela Politécnica del Ejército','914005671','alm_espol@mde.es','11111'],
+['Madrid','A','Madrid','Acuartelamiento San Cristóbal (Canillejas)','917430400','alm_sancristobalcanillejas@et.mde.es','11111'],
+['Madrid','A','Madrid','Acuartelamiento San Cristóbal (Villaverde)','917794514','alm_sancristobal_vde@et.mde.es','11111'],
+['Madrid','A','Madrid','Gobierno Militar de Madrid','917741915','','00111'],
+['Madrid','R','Alcalá de Henares','Alcalá','918881568','residenciaalcala@mde.es','11100'],
+['Madrid','A','Alcalá de Henares','Acuartelamiento Primo de Rivera','630345401','csandom@interno.mde.es','11111'],
+['Madrid','A','Colmenar Viejo','Acuartelamiento Coronel Maté','918465251','alojamiento_caplorenzo@et.mde.es','11111'],
+['Madrid','A','Colmenar Viejo','Acuartelamiento San Pedro','916204200','alm_sanpedro@et.mde.es','00111'],
+['Madrid','A','Hoyo de Manzanares','Academia de Ingenieros','918562200','','11111'],
+['Madrid','A','Paracuellos de Jarama','Base Príncipe','913438410','alojamiento_principe@mde.es','11111'],
+['Madrid','A','Pozuelo de Alarcón','Capitán Sevillano','915453472','alm_basepozuelo@et.mde.es','11111'],
+['Madrid','A','Pozuelo de Alarcón','Acuartelamiento General Cavalcanti','917848607','alm_basepozuelo@et.mde.es','11111'],
+['Madrid','A','Pozuelo de Alarcón','Acuartelamiento Parque de Monteleón','917848419','alm_basepozuelo@et.mde.es','11111'],
+['Madrid','A','Torrejón de Ardoz','Acuartelamiento San Cristóbal','916750050','','00111'],
+['Extremadura','R','Badajoz','Gravelinas','924212804','reservasgravelinas@mde.es','11100','Categoría D (también como residencia de descanso). Recepción: 924 212 800'],
+['Extremadura','A','Bótoa','Base General Menacho','924285346','alm_menacho@mde.es','11111'],
+['Extremadura','A','Cáceres','Acuartelamiento Santa Ana','927629773','cefot1@et.mde.es','11111'],
+['Cataluña','R','Barcelona','Pedralbes','932064020','rml_pedralbes@et.mde.es','11100'],
+['Cataluña','A','Barcelona','Acuartelamiento El Bruch','932525333','alm_elbruc@mde.es','11111'],
+['Cataluña','A','Sant Boi de Llobregat','Acuartelamiento Santa Eulalia','936526375','alm_santaeulalia@mde.es','00111'],
+['Cataluña','R','Figueras','San Fernando','972507057','rmlsanfernando@et.mde.es','11100'],
+['Cataluña','A','San Clemente de Sasebas','Acuartelamiento General Álvarez de Castro','972558470','rlm-alm_castro@mde.es','11111'],
+['Cataluña','A','Talarn','Acuartelamiento AGBS','973658707','agbs_alojamiento_lojistico@mde.es','11111'],
+['Castilla y León','R','Burgos','Dos de Mayo','947280200','reservasresmilburgos@et.mde.es','11100'],
+['Castilla y León','A','Burgos','Acuartelamiento Diego Porcelos','947285309','','00111'],
+['Castilla y León','A','Burgos','Acuartelamiento Capitán Mayoral','947483772','','00111'],
+['Castilla y León','A','Ibeas de Juarros','Base Cid Campeador','947280921','','00111'],
+['Castilla y León','A','Ibeas de Juarros','Polvorín de Ibeas','947421833','ofapet471@et.mde.es','00111'],
+['Castilla y León','A','Astorga','Acuartelamiento Santocildes','987638665','rlmsantocildes@et.mde.es','11111'],
+['Castilla y León','A','San Andrés del Rabanedo','Base Conde de Gazola','987393242','aloj_log-basecondedegazola@et.mde.es','11111'],
+['Castilla y León','R','Salamanca','Julián Sánchez El Charro','923240424','reservasrlmsalamanca@mde.es','11100'],
+['Castilla y León','A','Salamanca','Acuartelamiento General Arroquia','923302140','','00111'],
+['Castilla y León','R','Segovia','General García Loygorri','921412750','rmsegovia@et.mde.es','11100'],
+['Castilla y León','A','Segovia','PCMASA 2','921413682','alm_pcmasa2@et.mde.es','11111'],
+['Castilla y León','A','Segovia','ACART Polígono de Baterías','921413559','ofapet465@et.mde.es','00111'],
+['Castilla y León','R','Valladolid','Valladolid','983231049','rlmvalladolid@et.mde.es','11100'],
+['Castilla y León','A','Valladolid','Acuartelamiento General Shelly','983350200','acab@rt.mde.es','00111'],
+['Castilla y León','A','Valladolid','Acuartelamiento San Isidro','983294000','alm_sanisidro@et.mde.es','11111'],
+['Castilla y León','A','Valladolid','Acuartelamiento Teniente Galiana (ACAB)','983249376','acab@et.mde.es','11111'],
+['Castilla y León','A','Valladolid','Pinar de Antequera','983249257','alm_pinardeantequera@et.mde.es','00111'],
+['Castilla y León','A','Santovenia de Pisuerga','Base El Empecinado','983459954','','11111'],
+['Islas Baleares','A','Palma de Mallorca','Acuartelamiento Jaime II','971449500','','00111'],
+['Islas Baleares','A','Palma de Mallorca','Acuartelamiento Avenidas','971219015','','00111'],
+['Islas Baleares','A','Mahón','Acuartelamiento San Isidro','971356792','','11111'],
+['Castilla-La Mancha','A','Chinchilla de Monte-Aragón','Polvorín de Chinchilla','967198046','alm_polvorinchinchilla@mde.es','11111'],
+['Castilla-La Mancha','A','Almagro','Base Coronel Sánchez Bilbao','926262402','alm_sanchezbilbao@mde.es','11111'],
+['Castilla-La Mancha','A','Guadalajara','Acuartelamiento Capitán Arenas','949234955','alm_arenas@et.mde.es','11111'],
+['Castilla-La Mancha','R','Toledo','Los Alijares','925274700','rmlalijares@et.mde.es','11100'],
+['Castilla-La Mancha','A','Toledo','Academia de Infantería','925247800','alm_academiadeinfanteria@et.mde.es','00111'],
+['Castilla-La Mancha','A','Talavera de la Reina','Polvorín Cerro Negro','925817965','','11111']
+];
+let lt='',lu='';
+const FL=['Of','Subof','TP','CLD','CI'];
+$('#lc').innerHTML+=[...new Set(L.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es')).map(c=>`<option>${esc(c)}</option>`).join('');
+$('#lt').innerHTML='<button type="button" class="on" data-v="">Todos</button><button type="button" data-v="A">Alojamientos (ALM)</button><button type="button" data-v="R">Residencias (RLM)</button>';
+$('#lu').innerHTML='<button type="button" class="on" data-v="">Cualquier empleo</button><button type="button" data-v="0">Oficial</button><button type="button" data-v="1">Suboficial</button><button type="button" data-v="T">Tropa</button>';
+function lgrp(id,set){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));ldraw()}}
+lgrp('#lt',v=>lt=v);lgrp('#lu',v=>lu=v);
+function ldraw(){
+  const q=norm($('#lq').value.trim()),c=$('#lc').value;
+  const it=L.filter(x=>(!c||x[0]===c)&&(!lt||x[1]===lt)&&(!lu||(lu==='T'?/1/.test(x[6].slice(2)):x[6][+lu]==='1'))&&(!q||norm(x[2]+' '+x[3]+' '+x[0]).includes(q)));
+  $('#lcnt').textContent=it.length+' alojamiento'+(it.length===1?'':'s')+'/residencia'+(it.length===1?'':'s')+' logística'+(it.length===1?'':'s');
+  $('#llist').innerHTML=it.map(x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p><span class="pts">${x[1]==='A'?'ALM':'RLM'}</span></div>
+  <p class="loc">${esc(x[2])} · ${esc(x[0])}</p>
+  <div class="meta">${FL.map((f,i)=>x[6][i]==='1'?`<span class="tag u">${f}</span>`:'').join('')}</div>
+  ${x[7]?`<p class="obs">${esc(x[7])}</p>`:''}
+  <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">Correo</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div></div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
+}
+$('#lq').addEventListener('input',ldraw);$('#lc').addEventListener('change',ldraw);ldraw();
+$('#nor').innerHTML=N.map(n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p></div>`).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['res','log','nor','sol'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);scrollTo(0,0)});
+draw();
+async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
+  if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
+$('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
+  await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);chk();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
