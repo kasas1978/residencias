@@ -29,8 +29,8 @@
   input::placeholder{color:var(--muted)}
   button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
   .tabs,.chips{display:flex;gap:8px;flex-wrap:wrap}
-  .tabs{margin-bottom:14px;flex-wrap:nowrap;gap:6px}
-  .tabs button{padding:10px 0;font-size:.74rem;min-width:0;letter-spacing:-.01em}
+  .tabs{margin-bottom:14px;flex-wrap:wrap;gap:6px}
+  .tabs button{padding:10px 0;font-size:.85rem;min-width:0;flex:1 1 30%}
   .tabs button,.chips button{flex:1;min-height:44px;border-radius:10px;padding:10px 8px;font-size:.95rem;font-weight:800;font-family:inherit;cursor:pointer;background:var(--input);color:var(--text);border:1px solid #4b5563}
   .chips button{flex:0 0 auto;padding:10px 14px}
   .tabs button.on,.chips button.on{background:var(--orange);border-color:var(--orange)}
@@ -77,6 +77,7 @@
     <button type="button" data-t="res" class="on">Descanso</button>
     <button type="button" data-t="log">Logísticas</button>
     <button type="button" data-t="nor">Normativa</button>
+    <button type="button" data-t="pre">Precios</button>
     <button type="button" data-t="sol">Solicitar</button>
   </nav>
 
@@ -135,6 +136,37 @@
     <div id="nor"></div>
   </section>
 
+  <section id="t-pre" hidden>
+    <div class="card"><span class="title">Calculadora de precios (Armada 2026)</span>
+      <p class="obs">Tarifas del listado de precios públicos de RMDA, RLA y ALA 2026. Precio por habitación y día.</p>
+      <label for="pc">Categoría de la residencia</label>
+      <select id="pc"><option>C</option><option selected>D</option><option>E</option></select>
+      <label for="pr" style="margin-top:12px">Régimen</label>
+      <select id="pr"><option value="d">Residencia de descanso</option><option value="l">Residencia logística (RLA)</option><option value="a">Alojamiento logístico (ALA)</option></select>
+      <label for="ph" style="margin-top:12px">Habitación</label>
+      <select id="ph"><option value="0">Doble</option><option value="1">Doble uso individual</option><option value="2">Individual</option></select>
+      <label for="pe" style="margin-top:12px">Escala</label>
+      <select id="pe"><option value="0">Oficial</option><option value="1">Suboficial</option><option value="2">Tropa y Marinería</option></select>
+      <div id="pt"><label for="pts" style="margin-top:12px">Temporada</label>
+      <select id="pts"><option value="1">Alta (sin reducción)</option><option value=".9">Media (−10 %)</option><option value=".75">Baja (−25 %)</option></select></div>
+      <div id="pu" hidden><label for="pus" style="margin-top:12px">Utilización</label>
+      <select id="pus"><option value="1">Transeúnte</option><option value=".5">Permanente (−50 %)</option></select></div>
+      <div id="pf"><label for="pfs" style="margin-top:12px">Familia numerosa</label>
+      <select id="pfs"><option value="1">No</option><option value=".85">General (−15 %)</option><option value=".75">Especial (−25 %)</option></select></div>
+      <div class="row2" style="display:flex;gap:10px;margin-top:12px"><div style="flex:1"><label for="pn">Días</label><input id="pn" type="number" inputmode="numeric" min="1" value="7"></div>
+      <div id="ps" style="flex:1"><label for="psu">Camas supletorias</label><input id="psu" type="number" inputmode="numeric" min="0" max="3" value="0"></div></div>
+    </div>
+    <div class="card"><div class="row"><span class="title">Resultado</span><span class="pts" id="pr1">—</span></div>
+      <p class="obs" id="pr2"></p></div>
+    <div class="card"><span class="title">Cómo se calcula</span>
+      <ul><li>Precios sin IVA; se aplica el 10 %. Por redondeo, pueden diferir un céntimo del listado oficial.</li>
+      <li>Reducciones en este orden: temporada, escala (suboficial −20 %, tropa y marinería −40 %), utilización y familia numerosa.</li>
+      <li>La suma de reducciones tiene un tope sobre el precio base: descanso 25 % en temporada media y alta, 35 % en baja; logística 70 %.</li>
+      <li>La temporada de cada residencia está en su ficha individual (baja ocupación −25 %, media −10 %, alta sin reducción).</li>
+      <li>En descanso, la estancia es de 1 a 15 días. Habitaciones de más de dos plazas: doble más camas supletorias.</li>
+      <li>Aparcamiento: 1,07 € al día. Salones de actos: 1,71 € por persona.</li></ul></div>
+  </section>
+
   <section id="t-sol" hidden>
     <div class="card"><span class="title">Quién puede usarlas (descanso)</span>
       <ul><li><b>Titulares:</b> militar profesional en activo, retirado, cónyuges viudos y huérfanos con pensión de clases pasivas, y otros casos según la norma de cada Ejército.</li>
@@ -172,7 +204,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.6';$('#ver').textContent=VERSION;
+const VERSION='1.7';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -458,13 +490,30 @@ function ldraw(){
 }
 $('#lq').addEventListener('input',ldraw);$('#lc').addEventListener('change',ldraw);ldraw();
 $('#nor').innerHTML=N.map(n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p></div>`).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
-$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['res','log','nor','sol'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);scrollTo(0,0)});
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['res','log','nor','pre','sol'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);scrollTo(0,0)});
 draw();
 try{const pv=localStorage.getItem('resv');if(pv&&pv!==VERSION){const t=$('#okv');t.textContent='✔ App actualizada a la versión '+VERSION;t.hidden=false;setTimeout(()=>t.hidden=true,6000)}localStorage.setItem('resv',VERSION)}catch(e){}
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
   await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
+const PB={C:[21.34,17.06,14.93,3.74],D:[17.07,13.65,11.95,2.99],E:[14.94,11.94,10.45,2.61]},PA={C:[2.80,2.30,1.70],D:[2.30,1.80,1.30],E:[2.00,1.60,1.20]},PEs=[1,.8,.6];
+const e2=n=>n.toFixed(2).replace('.',',')+' €';
+function pcalc(){
+  const c=$('#pc').value,r=$('#pr').value,h=+$('#ph').value,e=+$('#pe').value;
+  $('#pt').hidden=r!=='d';$('#pu').hidden=r!=='l';$('#pf').hidden=r==='a';$('#ps').hidden=r==='a';
+  let n=Math.max(1,+$('#pn').value||1),su=Math.min(3,Math.max(0,+$('#psu').value||0)),note='';
+  if(r==='d'&&n>15){n=15;note=' La estancia máxima en descanso es de 15 días: calculado con 15.'}
+  let d,tot;
+  if(r==='a'){d=PA[c][e];tot=d*n}else{
+    const f=PEs[e]*(r==='d'?+$('#pts').value:+$('#pus').value)*+$('#pfs').value,cap=r==='d'?($('#pts').value==='.75'?.65:.75):.3;
+    const pr=b=>Math.round(Math.max(b*f,b*cap)*100)/100;
+    d=pr(PB[c][h])+su*pr(PB[c][3]);tot=d*n}
+  tot=Math.round(tot*100)/100;
+  $('#pr1').textContent=e2(tot*1.1)+' con IVA';
+  $('#pr2').textContent='Por día: '+e2(d)+' sin IVA ('+e2(d*1.1)+' con IVA). Total de '+n+' día'+(n===1?'':'s')+': '+e2(tot)+' sin IVA.'+note;
+}
+$$('#t-pre select,#t-pre input').forEach(x=>x.addEventListener('input',pcalc));pcalc();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 ['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);chk();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
