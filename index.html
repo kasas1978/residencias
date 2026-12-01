@@ -232,7 +232,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.36';$('#ver').textContent=VERSION;
+const VERSION='1.37';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -323,6 +323,9 @@ D:[['Doble',[17.07,13.66,10.24],[8.53,6.83,5.12]],['Doble uso individual',[13.65
 E:[['Doble',[14.94,11.95,8.96],[7.47,5.97,4.48]],['Doble uso individual',[11.94,9.56,7.17],[5.97,4.78,3.58]],['Individual',[10.45,8.36,6.27],[5.23,4.18,3.14]],['Cama supletoria',[2.61,2.09,1.57],[1.31,1.05,0.78]]]};
 const PL={C:[2.8,2.3,1.7],D:[2.3,1.8,1.3],E:[2,1.6,1.2]};
 const f2=n=>n.toFixed(2).replace('.',',');
+const TSG={F:['julio y agosto','junio, septiembre, Semana Santa y Navidad','resto del año'],M:['julio y agosto','ninguna','resto del año'],R:['julio y agosto','mayo, junio y septiembre','resto del año'],V:['julio y agosto','del 1 al 15 de septiembre y Semana Santa','resto del año'],C:['julio y agosto','del 16 al 30 de junio y del 1 al 15 de septiembre','resto del año'],L:['julio, agosto, Semana Santa y Navidad','resto del año','ninguna'],I:['julio y agosto','Semana Santa y Navidad','resto del año'],K:['julio, agosto, septiembre y Semana Santa','abril (fuera de Semana Santa), mayo, junio y octubre','enero a marzo (salvo Semana Santa), noviembre y diciembre'],B:['julio y agosto','junio y septiembre','resto del año'],T:['todo el año','ninguna','ninguna']};
+const TSN={'La Cortina':'F','Galatea':'F','El Montón':'F','Balandra':'F','Javier Quiroga':'M','C. García Romeral':'M','Evaristo Díaz':'R','Dorna':'R','Tramontana':'R','Vapor':'V','San Carlos':'V','El Castillito':'C','La Muralla':'L','Ícue':'I','Cristóbal Colón':'K','Corbeta':'B','Almirante Miranda':'B','Llaúd':'B','Navío':'T','Bajel':'T'};
+const tsea=r=>{const g=TSG[TSN[r.n]];return g?`<p class="obs"><b>Temporadas de descanso (cuadro de la Armada):</b> alta: ${g[0]}; media: ${g[1]}; baja: ${g[2]}. Semana Santa: del viernes anterior al lunes siguiente. Navidad: del 20 de diciembre al 10 de enero. Pueden cambiar cada año.</p>`:''};
 function precios(r){
   if(r.e!=='AR'||!r.c)return '';
   const cs=r.c.split('/').filter(x=>PD[x]);let h='';
@@ -332,7 +335,7 @@ function precios(r){
     h+=cs.map(c=>`<p class="obs"><b>Residencia logística, cat. ${c} (€/día por habitación, sin IVA)</b></p><table class="pt"><tr><th>Habitación</th><th>Of. transeúnte</th><th>Sub.</th><th>Tropa</th></tr>${PR[c].map(x=>`<tr><td>${x[0]}</td>${x[1].map(v=>`<td>${f2(v)}</td>`).join('')}</tr>`).join('')}</table><table class="pt"><tr><th>Habitación</th><th>Of. permanente</th><th>Sub.</th><th>Tropa</th></tr>${PR[c].map(x=>`<tr><td>${x[0]}</td>${x[2].map(v=>`<td>${f2(v)}</td>`).join('')}</tr>`).join('')}</table>`).join('')+'<p class="obs">Transeúnte: comisión indemnizable o cursos con IRE superior al 40 %. Permanente (−50 %): comisión no indemnizable, cursos con IRE igual o inferior al 40 % o destinado en la localidad sin plaza de alojamiento logístico. Reducciones acumuladas: máximo 70 %.</p>'}
   if(/^ALA/.test(r.k||'')){
     h+=cs.map(c=>`<p class="obs"><b>Alojamiento logístico, cat. ${c} (€/día):</b> oficiales ${f2(PL[c][0])} · suboficiales ${f2(PL[c][1])} · tropa ${f2(PL[c][2])}</p>`).join('')}
-  return h?`<details class="det"><summary>Precios 2026</summary>${h}<p class="obs">Más 10 % de IVA. Las temporadas de descanso se fijan cada año para cada residencia según su ocupación histórica (alta: 75 % o más, sin reducción; media: del 50 % al 75 %, −10 %; baja: menos del 50 %, −25 %). Las fechas están en la ficha individual de cada residencia en intranet o internet. Estancia en descanso: de 1 a 15 días.</p></details>`:''}
+  return h?`<details class="det"><summary>Precios 2026</summary>${h}${tsea(r)}<p class="obs">Más 10 % de IVA. Las temporadas de descanso se fijan cada año para cada residencia según su ocupación histórica (alta: 75 % o más, sin reducción; media: del 50 % al 75 %, −10 %; baja: menos del 50 %, −25 %). Las fechas están en la ficha individual de cada residencia en intranet o internet. Estancia en descanso: de 1 a 15 días.</p></details>`:''}
 const pmin=r=>{const c=(r.c||'').split('/').filter(x=>PD[x]);return c.length&&r.e==='AR'?Math.min(...c.map(x=>PD[x][2][3][2])):1e9};
 const SO={n:(a,b)=>a.n.localeCompare(b.n,'es'),l:(a,b)=>a.l.localeCompare(b.l,'es')||a.n.localeCompare(b.n,'es'),p:(a,b)=>pmin(a)-pmin(b)||a.n.localeCompare(b.n,'es')};
 let fo='';
