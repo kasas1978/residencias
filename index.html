@@ -76,6 +76,7 @@
   <nav class="tabs" aria-label="Secciones">
     <button type="button" data-t="res" class="on">Descanso</button>
     <button type="button" data-t="log">Logísticas</button>
+    <button type="button" data-t="ext">Extranjero</button>
     <button type="button" data-t="nor">Normativa</button>
     <button type="button" data-t="pre">Precios</button>
     <button type="button" data-t="sol">Solicitar</button>
@@ -91,6 +92,20 @@
     <div id="list"></div>
     <div class="card aviso"><span class="title">Aviso</span>
       <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
+    </div>
+  </section>
+
+  <section id="t-ext" hidden>
+    <div class="card">
+      <label for="xq">Centros CLIMS en el extranjero (2026)</label>
+      <input id="xq" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
+      <label for="xc" style="margin-top:12px">País</label>
+      <select id="xc"><option value="">Todos</option></select>
+    </div>
+    <div class="cnt" id="xcnt"></div>
+    <div id="xlist"></div>
+    <div class="card aviso"><span class="title">Aviso</span>
+      <div class="note" style="margin-top:0">Fichas del Negociado CLIMS (DIAPER) de 2026. Los centros son de socios extranjeros y están sujetos a cambios: confirma plazas, precios y requisitos con el centro y en DIAPER.</div>
     </div>
   </section>
 
@@ -204,7 +219,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.7';$('#ver').textContent=VERSION;
+const VERSION='1.8';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -489,8 +504,105 @@ function ldraw(){
   <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">Correo</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div></div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
 }
 $('#lq').addEventListener('input',ldraw);$('#lc').addEventListener('change',ldraw);ldraw();
+/* [país, nombre, localidad, dirección, tel, web, obs] */
+const X=[
+['Portugal','Oeiras','Lisboa','Rua do Liceu 20, 2780-084 Oeiras','','https://www.iasfa.pt/rtl/',''],
+['Portugal','Caxias','Lisboa','Rua 7 de Junho de 1759, 2780-479 Caxias','','https://www.iasfa.pt/rtl/','Solo oficiales. Abierto todo el año. Entrada desde las 14:00, salida antes de las 12:00. No se admiten mascotas. Pago al contado.'],
+['Portugal','Lagos','Algarve','Rua dos Bombeiros Voluntários de Lagos, 8600-577','+351282780430','https://www.iasfa.pt/rtl/','Solo personal militar. Habitación doble con desayuno; comida unos 8 € por persona. Correo: mmlagos@netvisao.pt'],
+['Portugal','CAS Porto','Oporto','Rua Nove de Abril 912, 4250-345 Porto','+351228346640','https://www.iasfa.pt/rtl/','Estancia mínima de 3 días, todo el año. Pago solo en efectivo.'],
+['Portugal','CR Porto Santo','Porto Santo (Madeira)','Calle Dr. Nuno Silvestre Vieira Teixeira, 9400-162','','https://www.iasfa.pt/rtl/',''],
+['República Checa','Karlovy Vary (Bellevue)','Karlovy Vary','U Imperiálu 13, 360 01','+420353222712','https://www.volareza.cz','Balneario militar, 107 camas.'],
+['República Checa','Ovčárna pod Pradědem','Jeseníky','Malá Morávka 263, 793 24 Karlova Studánka','+420973483411','https://www.volareza.cz','A 1.300 m de altitud, cerca de pistas de esquí.'],
+['República Checa','Dyje-Vranov','Vranov nad Dyjí','671 03 Vranov nad Dyjí','+420515291293','https://www.volareza.cz','Hotel y bungalows junto al embalse.'],
+['República Checa','Dyje-Bítov','Bítov','Bítov 351, 671 10','+420515294617','https://www.volareza.cz','Bungalows de 4 camas, abril a octubre. Desde 48 € por persona y día.'],
+['República Checa','Bedřichov','Špindlerův Mlýn','354 51 Špindlerův Mlýn','+420973259111','https://www.volareza.cz','Hotel de 4 estrellas, más de 300 camas. Desde 52 € por persona y día.'],
+['República Checa','Jeseník (balneario)','Jeseník','Myslbekova 271, 790 03 Jeseník Lázně','+420584496111','https://www.volareza.cz','Hotel Albatros, 88 camas. Desde 52 € por persona y día.'],
+['República Checa','Malý Šišák','Špindlerův Mlýn','543 51 Špindlerův Mlýn','+420499523141','https://www.volareza.cz','Chalet de montaña en Krkonoše. Desde 52 € por persona y día.'],
+['República Checa','Měřín','Netvořice','257 44 Netvořice','+420973222111','https://www.volareza.cz','Junto a la presa de Slapy; bungalows y camping. Desde 52 € por persona y día.'],
+['República Checa','Hotel DAP','Praga','Vítězné náměstí 684/4, 160 00 Praha 6','+420973211444','https://www.volareza.cz','60 habitaciones dobles.'],
+['Rumanía','Hotel Haiducului','Bucarest','Aleea Haiducului 5-7, sector 6','+40214023400','https://clims.mpn.ro','Reservas: drp@mapn.ro'],
+['Rumanía','Brașov','Brașov','Club de las Fuerzas Armadas, Str. Mureșenilor 29','+40214023400','https://clims.mpn.ro','Reservas: drp@mapn.ro'],
+['Rumanía','Sibiu','Sibiu','Club de las Fuerzas Armadas, Bd. Victoriei 3-5','+40214023400','https://clims.mpn.ro','15 habitaciones dobles. Desde 59 € por persona y día.'],
+['Rumanía','Predeal','Predeal (Brașov)','Centro militar de salud, Str. Mihai Eminescu 27-35','+40214023400','https://clims.mpn.ro','Desde 48 € por persona y día.'],
+['Rumanía','Sinaia','Sinaia (Prahova)','Centro militar de salud, Str. Cazărmii 10','+40214023400','https://clims.mpn.ro','Desde 52 € por persona y día.'],
+['Rumanía','Eforie Sud','Eforie Sud (Constanța)','Str. Gării 1','','https://clims.mpn.ro','Centro «Carmen Sylva». Desde 55 € por persona y día.'],
+['Rumanía','Cap Aurora','Mangalia (Mar Negro)','Hoteles Agat, Rubin y Coral','+40214023400','https://clims.mpn.ro','Playa privada. Desde 48 € por persona y día. Se reserva por Brașov.'],
+['Polonia','Jurata «Delfin»','Península de Hel','','','https://rewitajurata.pl','Habitación con balcón.'],
+['Polonia','Jurata «Bursztyn»','Bahía de Puck','','','','Apartamento de planta baja para dos personas.'],
+['Polonia','Jurata «Kormoran»','Península de Hel','','','https://rewitajuratakormoran.wa.profitroom.com/','Casas de verano junto a playa privada.'],
+['Polonia','Jurata «Jantar»','Bahía de Puck','','','https://rewitajuratajantar.wa.profitroom.com/','Complejo de cinco plantas.'],
+['Polonia','Jurata «Czajka»','Bahía de Puck','','','https://rewitajurataczajka.wa.profitroom.com/','Casas para 2, 3 y 4 personas; media pensión; admite mascotas (25 PLN al día).'],
+['Polonia','Sopot «Korab»','Sopot','','','','Habitaciones dobles con vistas a la bahía de Gdańsk.'],
+['Polonia','Sopot «Imperial»','Sopot','','','','Junto a la playa; opción familiar de cuatro personas.'],
+['Polonia','Sopot «Rusałka»','Sopot','','','','Palacio modernista; habitación económica individual.'],
+['Francia','Hôtel Voltaire','París (Le Kremlin-Bicêtre)','6 Rue Voltaire, 94270 Le Kremlin-Bicêtre','+33149602323','https://www.igesa.fr/vos-vacances/nos-prestations/hotels-et-residences/fiche-hotel/etablissement/paris-hotel-voltaire','148 habitaciones. Correo: voltaire@igesa.fr'],
+['Francia','Hôtel Descartes','París (Montrouge)','160-162 avenue Henri-Ginoux, 92120 Montrouge','+33140926262','https://www.igesa.fr/vos-vacances/nos-prestations/hotels-et-residences/fiche-hotel/etablissement/paris-hotel-premium-descartes','A 100 m del metro. Correo: descartes@igesa.fr'],
+['Francia','Hôtel Diderot','París (Le Kremlin-Bicêtre)','1 rue Élisée-Reclus, 94270 Le Kremlin-Bicêtre','+33147262626','https://www.igesa.fr/vos-vacances/nos-prestations/hotels-et-residences/fiche-hotel/etablissement/paris-hotel-diderot','Cerca del metro Porte d’Italie. Correo: diderot@igesa.fr'],
+['Francia','Escale Casabianca','Toulon','Boulevard Louvois, 83000 Toulon','+33483168585','https://www.igesa.fr/vos-vacances/nos-prestations/hotels-et-residences/fiche-hotel/etablissement/toulon-hotel-premium-escale-casabianca','Abierto todo el año.'],
+['Francia','Carcans','Carcans (Gironda)','','','https://www.igesa.fr/vos-vacances/recherche-sejour/reserver-mes-vacances/etablissement/carcans-ocean-residence','Carcans Océan Résidence.'],
+['Francia','Hyères','Hyères','','','https://www.igesa.fr/vos-vacances/recherche-sejour/reserver-mes-vacances/etablissement/hyeres-hotel-le-continental-ete','Hotel Le Continental, con piscina climatizada.'],
+['Italia','Furbara','Roma','Via Aurelia km 49,200, 00050 Furbara','+39699075145','https://www.difesa.it/smd/staff/reparti/v-reparto/clims/fa/am/soggiorni/soggiorni/index.html','Bungalows y camping en la playa. Solo se paga en metálico.'],
+['Italia','Alghero','Cerdeña','Aeropuerto militar, Nuraghe Bianco, 07040 Alghero','+39799998240','https://www.difesa.it/smd/staff/reparti/v-reparto/clims/fa/am/soggiorni/soggiorni/index.html','Sin playa privada.'],
+['Italia','Capo Mele','Andora (Liguria)','Via del Lampin 16, 17051 Andora','+39018286340','https://www.difesa.it/smd/staff/reparti/v-reparto/clims/fa/am/soggiorni/soggiorni/index.html','Sin servicio de restauración.'],
+['Italia','Roma-Centocelle','Roma','Via di Centocelle 301, 00175 Roma','+39624002775','',''],
+['Italia','Florencia','Florencia','Viale dell’Aeronautica 14, 50144 Firenze','+3905527041','','Instituto de Ciencias Aeronáuticas, parque de las Cascine.'],
+['Italia','Loreto','Las Marcas','Via San Giovanni Bosco 31, 60025 Loreto','+3907175069','','7 habitaciones triples; desayuno no incluido.'],
+['Italia','Roma-Romagnoli','Roma','Via dei Frentani 5, 00185 Roma','+390649864500','https://www.difesa.it/smd/staff/reparti/v-reparto/clims/fa/ei/soggiorni/elenco/index.html','Solo época estival. Correo: palam.all@aeronautica.difesa.it'],
+['Italia','Cecina','Toscana','Villa Ginori 100, 57023 Cecina','+390586620593','','Complejo de playa.'],
+['Italia','Muggia','Trieste','Strada del Lazzaretto 14, 34015 Muggia','+39040330636','','Camping-resort con cabañas.'],
+['Italia','San Remo','Liguria','Via Lamarmora 317, San Remo','+390184502666','',''],
+['Italia','Vallecrosia','Liguria','Via Roma 163, Vallecrosia','+390184251351','',''],
+['Italia','Bardonecchia','Piamonte','Via Bramafam 60, 10052 Bardonecchia','+390122999724','','Cerca de pistas de esquí.'],
+['Italia','Colle Isarco','Dolomitas','Località San Antonio, Colle Isarco','+390472632466','',''],
+['Italia','Milano Marittima','Cervia','Via Matteotti 183, Cervia','+390544949339','','Acceso directo al mar.'],
+['Italia','Valcarene','Isla de Elba','Via Scipio Slataper 2, 00197 Portoferraio','+3906809954467','https://www.difesa.it/smd/staff/reparti/v-reparto/clims/fa/mm/soggiorni/elenco/index.html','Bungalows de 4 camas.'],
+['Italia','Club de oficiales y suboficiales de Roma','Roma','Lungotevere Flaminio 47 (oficiales); Viale Tor di Quinto 111 (suboficiales)','+390636804474','',''],
+['Italia','Club de oficiales y suboficiales de La Spezia','La Spezia','Viale Italia 2 (oficiales); Piazza d’Armi (suboficiales)','+390187258001','',''],
+['Italia','Club de oficiales y suboficiales de Livorno','Livorno','Viale Italia 72 (oficiales); Via San Jacopo in Acquaviva 111 (suboficiales)','+390586238314','',''],
+['Italia','Club de oficiales y suboficiales de Nápoles','Nápoles','Via Cesario Console 3 bis (oficiales); Rampa S. Antonio a Posillipo (suboficiales)','+390815520406','',''],
+['Italia','Club de oficiales y suboficiales de Ancona','Ancona','Via San Martino 59 (oficiales); Via XXIX Settembre 1 (suboficiales)','+39071200808','',''],
+['Italia','Club de oficiales de La Maddalena','La Maddalena (Cerdeña)','Lungomare Ammiraglio Mirabello 6','+390789799338','','Solo oficiales.'],
+['Italia','Ischia (Residenza Mareluna)','Ischia (Nápoles)','Via Casciaro 22, Ischia','+39081981062','','42 habitaciones; piscina de agua termal.'],
+['Italia','Merano (Villa Hoffmann)','Merano (Bolzano)','Via Scena 28, Merano','+390473236157','','Piscina exterior, bungalows y habitaciones.'],
+['Italia','Bressanone (Residencia Europa)','Bressanone (Bolzano)','Centro histórico, junto al río Isarco','','','44 habitaciones, 110 camas.'],
+['Grecia','Agia Marina','Atenas (Ática)','Naval Officer’s Resort','+302294060000','https://geetha.mil.gr/en/clims-vacations-abroad/','Residencia de oficiales de la Armada griega.'],
+['Grecia','Aktion','Etolia-Acarnania','','','https://geetha.mil.gr/wp-content/uploads/2020/06/aktio.pdf','A 380 km de Atenas, en el golfo de Ambracia.'],
+['Grecia','Corfú','Isla de Corfú','Estación Naval de Corfú','','https://geetha.mil.gr/en/clims-vacations-abroad/','14 habitaciones. 50 € al día para 2 personas.'],
+['Grecia','Poros','Isla de Poros','Marina Helénica','','https://geetha.mil.gr/wp-content/uploads/2019/11/poros_info.pdf','MTC Poros Resort. Se cruza en ferry desde Galata.'],
+['Grecia','Skotina','Pieria (monte Olimpo)','','','https://geetha.mil.gr/wp-content/uploads/2020/06/BROCHURE-SKOTINA.pdf','16 apartamentos y 126 suites. Pago en efectivo o con tarjeta, solo en recepción.'],
+['Grecia','KEDA Zoumberi','Ática (cerca de Atenas)','','','https://www.haf.gr/staff/keda/keda-zoumberi/','Bungalows y habitaciones tipo motel; accesible. 50 € por noche para 2 personas.'],
+['Hungría','Hotel Hadik','Budapest','Ajtósi Dürer sor 29, H-1146 Budapest','','','12 dobles, 2 apartamentos familiares y 18 suites.'],
+['Hungría','Hotel Aranyhíd','Balatonkenese (lago Balaton)','Tompa Mihály utca 1, 8172 Balatonakarattya','','','Habitaciones con balcón y vistas al lago.'],
+['Alemania','Norderney','Isla de Norderney','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-norderoog/','Hotel de 56 habitaciones.'],
+['Alemania','Göhren','Isla de Rügen','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-am-suedstrand-und-ferienwohnung-goehren/','Hotel de 33 habitaciones.'],
+['Alemania','Grömitz','Mar Báltico','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-seeburg-und-ferienwohnung-groemitz/','Hotel de 65 habitaciones.'],
+['Alemania','Brauneberg (Hotel Lindenhof)','Valle del Mosela','Lindenstrasse 5, 54472 Brauneberg','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/hotel-lindenhof/',''],
+['Alemania','Grünheide (Haus am Werlsee)','Berlín','Walter-Rathenau-Strasse 20, 15537 Grünheide','','','44 habitaciones, 2 adaptadas.'],
+['Alemania','Oberwiesenthal','Erzgebirge','Hüttenbachstrasse 1, 09484 Oberwiesenthal','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/haus-wiesenthal-und-ferienwohnung/','Centro de esquí; 83 habitaciones.'],
+['Alemania','Garmisch (Hotel Edelweiss)','Garmisch-Partenkirchen','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/hotel-edelweiss/','21 habitaciones. Aparcamiento subterráneo 5 € por noche.'],
+['Alemania','Bruck (Austria)','Bruck an der Großglocknerstraße','Kroessenbachstrasse 12, 5671 Bruck','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/kroessenbacherhof/','Media pensión. En Austria.'],
+['Alemania','Mayrhofen (Austria)','Mayrhofen','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/hotel-alpenschloessl-und-ferienwohnung-mayrhofen/','En Austria. La ficha del PDF repite el texto de Bruck: confirmar datos en la web.'],
+['Alemania','Merano (Italia)','Merano','','','https://www.bundeswehr-sozialwerk.de/reiseangebot/unterkuenfte/360-grad-und-ferienwohnungen-meran/','33 habitaciones; media pensión. En Italia.'],
+['Alemania','Tremosine (Italia)','Lago de Garda','','','','Piccola Italia Resort; sin comidas. Ropa de cama 11 € por persona y estancia. En Italia.'],
+['Bélgica','Middelkerke','Ostende','J. Casselaan 3, Middelkerke','+3259310647','https://www.cdsca-ocasc-website.be/fr/services/vacances/clims/middelkerke-clims/','Frente a la playa, habitaciones dobles.'],
+['Bélgica','Cascatelles','Spa (Ardenas)','Rue Chelui, 4900 Spa','','https://www.cdsca-ocasc-website.be/fr/services/vacances/clims/spa-clims/','Apartamentos de 5 plazas y parque acuático.'],
+['Bélgica','Koksijde («’t Liefoord»)','Koksijde (costa)','Koksijde','','','Sábanas y mantas no incluidas (se alquilan).']
+];
+let xp='';
+$('#xc').innerHTML+=[...new Set(X.map(x=>x[0]))].map(c=>`<option>${esc(c)}</option>`).join('');
+function xdraw(){
+  const q=norm($('#xq').value.trim()),c=$('#xc').value;
+  const it=X.filter(x=>(!c||x[0]===c)&&(!q||norm(x.slice(0,4).join(' ')).includes(q)));
+  $('#xcnt').textContent=it.length+' centro'+(it.length===1?'':'s')+' en el extranjero';
+  $('#xlist').innerHTML=it.map(x=>`<div class="card"><div class="row"><p class="nm">${esc(x[1])}</p><span class="pts">${esc(x[0])}</span></div>
+  <p class="loc">${esc(x[2])}${x[3]?' · '+esc(x[3]):''}</p>
+  ${x[6]?`<p class="obs">${esc(x[6])}</p>`:''}
+  <div class="acts">${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" target="_blank" rel="noopener" href="${esc(x[5])}">Web</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x[3]||x[1])+' '+x[2]+' '+x[0])}">Mapa</a></div></div>`).join('')||'<div class="card"><p>Sin resultados.</p></div>';
+}
+$('#xq').addEventListener('input',xdraw);$('#xc').addEventListener('change',xdraw);xdraw();
+
 $('#nor').innerHTML=N.map(n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p></div>`).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
-$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['res','log','nor','pre','sol'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);scrollTo(0,0)});
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['res','log','ext','nor','pre','sol'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);scrollTo(0,0)});
 draw();
 try{const pv=localStorage.getItem('resv');if(pv&&pv!==VERSION){const t=$('#okv');t.textContent='✔ App actualizada a la versión '+VERSION;t.hidden=false;setTimeout(()=>t.hidden=true,6000)}localStorage.setItem('resv',VERSION)}catch(e){}
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
