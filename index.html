@@ -77,6 +77,10 @@
   .bnav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font:800 .8rem Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
   .bnav button.on{color:#fff;border-top-color:var(--ac)}
   .bnav i{font-style:normal;font-size:1.25rem}
+  .seg{display:flex;gap:8px;margin:0 0 14px}
+  .seg button{flex:1;min-height:58px;border-radius:12px;border:2px solid #4b5563;background:var(--input);color:var(--text);font:800 1rem Inter,system-ui,sans-serif;line-height:1.25;cursor:pointer;padding:8px 6px}
+  .seg button small{display:block;font-weight:700;color:var(--muted);font-size:.8rem}
+  .seg button.on{background:var(--ac);border-color:var(--ac)}.seg button.on small{color:#fff}
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -95,8 +99,10 @@
   <section id="p-ET" hidden>
     <div class="card"><label for="q-ET">Buscar en Ejército de Tierra</label>
       <input id="q-ET" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off"></div>
+    <div class="seg" id="seg-ET"></div>
     <div class="cnt" id="cnt-ET"></div>
     <div id="list-ET"></div>
+    <div id="lg-ET" hidden>
     <div id="llist-ET"></div>
     <div class="card aviso"><div class="note" style="margin-top:0">Fuente: listas oficiales «Residencias militares de apoyo a la movilidad» por comunidad (fechas entre 2020 y 2026). Incluye las 18 comunidades que publica DIAPER. Of = oficiales, Subof = suboficiales, TP = tropa permanente, CLD = compromiso de larga duración, CI = compromiso inicial (interpretación de las siglas). Confirma plaza y teléfono con la residencia.</div></div>
     <details>
@@ -115,6 +121,7 @@
       <li>Respuesta en un máximo de 48 horas en uso principal.</li></ul></div>
     <div class="card aviso"><div class="note" style="margin-top:0">Fuente de los datos del ET: IT 17/11 (act. 2013). Puede estar modificada por normativa posterior (OM 45/2022). Verifica antes de decidir.</div></div>
     </details>
+    </div>
     <details class="ej"><summary>Cómo solicitar plaza</summary>
     <div class="card"><span class="title">Ejército de Tierra</span>
       <ul><li><b>Sorteo</b> (Apéndice A): plazas de la temporada estival.</li>
@@ -131,11 +138,14 @@
   <section id="p-AR" hidden>
     <div class="card"><label for="q-AR">Buscar en Armada</label>
       <input id="q-AR" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off"></div>
+    <div class="seg" id="seg-AR"></div>
     <div class="cnt" id="cnt-AR"></div>
     <div id="list-AR"></div>
+    <div id="lg-AR" hidden>
     <div id="llist-AR"></div>
     <div class="card aviso"><div class="note" style="margin-top:0">Fuente: listas oficiales «Residencias militares de apoyo a la movilidad» por comunidad (fechas entre 2020 y 2026). Incluye las 18 comunidades que publica DIAPER. Of = oficiales, Subof = suboficiales, TP = tropa permanente, CLD = compromiso de larga duración, CI = compromiso inicial (interpretación de las siglas). Confirma plaza y teléfono con la residencia.</div></div>
     <div class="card"><span class="title">Apoyo a la movilidad</span><p style="margin:0">La Armada regula sus logísticas por instrucción propia del Almirante Jefe de Personal; en sus residencias pueden usarse plazas libres de descanso como logísticas.</p></div>
+    </div>
     <details class="ej"><summary>Cómo solicitar plaza</summary>
     <div class="card"><span class="title">Armada</span>
       <ul><li>Convocatoria estival anual: residencias, apartamentos gestionados por DIASPER y habitaciones de hotel.</li>
@@ -214,7 +224,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.25';$('#ver').textContent=VERSION;
+const VERSION='1.26';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -319,18 +329,24 @@ function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 const EO=['ET','AR','EA'];const opn={};let fa='';const fb={AR:'',EA:''};
 const chip=(k,f,items,cur)=>`<div class="chips">${items.map(x=>`<button type="button"${x[0]===cur?' class="on"':''} data-k="${k}" data-f="${f}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
 const DEST=[['','Todos'],['O','Oficiales'],['S','Suboficiales'],['T','Tropa y marinería']];
-const TIPO=[['','Todos'],['D','Descanso'],['R','Residencia logística'],['A','Alojamiento logístico']];
+const TIPO=[['','Todos'],['R','Residencia logística'],['A','Alojamiento logístico']];
 const card=r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
   <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.k?`<span class="tag">${r.k}</span>`:''}${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
   ${r.o?`<p class="obs">${esc(r.o)}</p>`:''}
   ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
   ${precios(r)}
   ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">Llamar</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">Correo</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}</div>`;
+const sub={ET:'D',AR:'D'},cn={ET:{},AR:{}};
+function segs(k){const el=$('#seg-'+k);if(!el)return;const c=cn[k],s=sub[k];el.innerHTML=`<button type="button" data-s="D"${s==='D'?' class="on"':''}>Descanso<small>${c.d||0} residencias</small></button><button type="button" data-s="L"${s==='L'?' class="on"':''}>Logísticas<small>${(c.r||0)+(c.l||0)} alojamientos</small></button>`}
 function draw(k){
-  const q=norm($('#q-'+k).value.trim());
-  const it=R.filter(r=>r.e===k&&(k!=='AR'||!fa||tipo(r)===fa||(fa==='D'&&/RMDA/.test(r.k||'')))&&(k==='ET'||!fb[k]||!dest(r)||dest(r)[fb[k]])&&(!q||norm(r.n+' '+r.l).includes(q)));
-  $('#list-'+k).innerHTML=(k==='AR'?`<p class="note">Tipo de alojamiento</p>${chip(k,'t',TIPO,fa)}`:'')+(k==='ET'?'':`<p class="note">Quién puede alojarse</p>${chip(k,'d',DEST,fb[k])}`)+(it.map(card).join('')||'<div class="card"><p>Sin resultados.</p></div>');
-  $('#cnt-'+k).textContent=it.length+' residencia'+(it.length===1?'':'s');
+  const q=norm($('#q-'+k).value.trim()),s=sub[k]||'D';
+  const inD=r=>k!=='AR'||tipo(r)==='D'||/RMDA/.test(r.k||'');
+  const base=R.filter(r=>r.e===k&&(k==='ET'||!fb[k]||!dest(r)||dest(r)[fb[k]])&&(!q||norm(r.n+' '+r.l).includes(q)));
+  const dd=base.filter(inD),rl=base.filter(r=>!inD(r));
+  if(cn[k]){cn[k].d=dd.length;cn[k].r=rl.length}
+  const it=s==='L'?rl.filter(r=>!fa||tipo(r)===fa):dd,none=s==='L'&&k==='ET';
+  $('#list-'+k).innerHTML=none?'':(k==='AR'&&s==='L'?`<p class="note">Tipo de alojamiento</p>${chip(k,'t',TIPO,fa)}`:'')+(k==='ET'?'':`<p class="note">Quién puede alojarse</p>${chip(k,'d',DEST,fb[k])}`)+(it.map(card).join('')||'<div class="card"><p>Sin resultados.</p></div>');
+  $('#cnt-'+k).textContent=none?'':it.length+(s==='L'?' alojamiento':' residencia')+(it.length===1?'':'s');
 }
 /* [comunidad, A=ALA Armada/R=RLM, localidad, nombre, tel, correo, flags OF·SUBOF·TP·CLD·CI, obs] */
 const L=[
@@ -411,11 +427,12 @@ function ldraw(k){
   if(!lst[k])return;
   const q=norm($('#q-'+k).value.trim()),st=lst[k],base=L.filter(x=>(larm(x)?'AR':'ET')===k),coms=[...new Set(base.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es'));
   const it=base.filter(x=>(!st.c||x[0]===st.c)&&(!st.u||(st.u==='T'?/1/.test(x[6].slice(2)):x[6][+st.u]==='1'))&&(!q||norm(x[2]+' '+x[3]+' '+x[0]).includes(q)));
-  $('#llist-'+k).innerHTML=q&&!it.length?'':`<details class="ej" data-e="${k}"${q||lopn[k]?' open':''}><summary>Residencias logísticas · ${it.length}</summary><p class="note">Comunidad</p><select class="lsel" aria-label="Comunidad"><option value="">Todas</option>${coms.map(c=>`<option${c===st.c?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="note">Quién puede alojarse</p>${chip(k,'u',LU,st.u)}${it.map(lcard).join('')||'<div class="card"><p>Sin resultados.</p></div>'}</details>`;
+  cn[k].l=it.length;$('#lg-'+k).hidden=sub[k]!=='L';segs(k);
+  $('#llist-'+k).innerHTML=sub[k]!=='L'||(q&&!it.length)?'':`<details class="ej" data-e="${k}" open><summary>Residencias logísticas · ${it.length}</summary><p class="note">Comunidad</p><select class="lsel" aria-label="Comunidad"><option value="">Todas</option>${coms.map(c=>`<option${c===st.c?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="note">Quién puede alojarse</p>${chip(k,'u',LU,st.u)}${it.map(lcard).join('')||'<div class="card"><p>Sin resultados.</p></div>'}</details>`;
 }
 EO.forEach(k=>{
   $('#q-'+k).addEventListener('input',()=>{draw(k);ldraw(k)});
-  $('#p-'+k).addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;const f=b.dataset.f;if(f==='t')fa=b.dataset.v;else if(f==='d')fb[k]=b.dataset.v;else lst[k].u=b.dataset.v;draw(k);ldraw(k)});
+  $('#p-'+k).addEventListener('click',e=>{const sb=e.target.closest('.seg button');if(sb){sub[k]=sb.dataset.s;draw(k);ldraw(k);return}const b=e.target.closest('button[data-f]');if(!b)return;const f=b.dataset.f;if(f==='t')fa=b.dataset.v;else if(f==='d')fb[k]=b.dataset.v;else lst[k].u=b.dataset.v;draw(k);ldraw(k)});
   $('#p-'+k).addEventListener('change',e=>{if(e.target.classList.contains('lsel')){lst[k].c=e.target.value;ldraw(k)}});
   $('#p-'+k).addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.e&&!$('#q-'+k).value.trim())lopn[k]=d.open},true);
   draw(k);ldraw(k);
@@ -541,7 +558,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
   const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf'];
-  const c=await caches.open('residencias-v25');let n=0,e=0;b.disabled=true;
+  const c=await caches.open('residencias-v26');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
