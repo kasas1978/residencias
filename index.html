@@ -78,6 +78,7 @@
 <div id="okv" hidden role="status"></div>
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
 <header><h1>RESIDENCIAS FAS</h1><p>GUÍA DE RESIDENCIAS MILITARES · v<span id="ver"></span></p></header>
+<div id="offw" style="padding:8px 14px"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800">Guardar fichas sin conexión (~78 MB)</button></div>
 <main>
   <nav class="tabs" aria-label="Secciones">
     <button type="button" data-t="res" class="on">Descanso</button>
@@ -223,7 +224,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.10';$('#ver').textContent=VERSION;
+const VERSION='1.11';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -637,6 +638,13 @@ function pcalc(){
 $$('#t-pre select,#t-pre input').forEach(x=>x.addEventListener('input',pcalc));pcalc();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 ['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);chk();
+
+$('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
+  if(!confirm('Se descargarán unos 78 MB. Mejor con wifi. ¿Continuar?'))return;
+  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf'];
+  const c=await caches.open('residencias-v13');let n=0,e=0;b.disabled=true;
+  for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
+  b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
 </body>
