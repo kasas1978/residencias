@@ -54,6 +54,8 @@
   #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--orange);color:#fff;font-weight:800;
     padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
   #upd[hidden]{display:none}
+  #okv{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:6;background:var(--green);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;max-width:90%;text-align:center}
+  #okv[hidden]{display:none}
   #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
   select{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.05rem;padding:13px 14px;font-family:inherit;min-height:48px}
   select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
@@ -67,6 +69,7 @@
 </style>
 </head>
 <body>
+<div id="okv" hidden role="status"></div>
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
 <header><h1>RESIDENCIAS FAS</h1><p>GUÍA DE RESIDENCIAS MILITARES · v<span id="ver"></span></p></header>
 <main>
@@ -163,7 +166,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.4';$('#ver').textContent=VERSION;
+const VERSION='1.5';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -422,6 +425,7 @@ $('#lq').addEventListener('input',ldraw);$('#lc').addEventListener('change',ldra
 $('#nor').innerHTML=N.map(n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p></div>`).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['res','log','nor','sol'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);scrollTo(0,0)});
 draw();
+try{const pv=localStorage.getItem('resv');if(pv&&pv!==VERSION){const t=$('#okv');t.textContent='✔ App actualizada a la versión '+VERSION;t.hidden=false;setTimeout(()=>t.hidden=true,6000)}localStorage.setItem('resv',VERSION)}catch(e){}
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
