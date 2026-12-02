@@ -72,9 +72,9 @@
   .ej{margin:0 0 14px}.ej>summary{display:block;cursor:pointer;list-style:none;background:var(--card);border-left:5px solid var(--ac);border-radius:14px;padding:16px;font-weight:800;font-size:1.1rem}.ej>summary::after{content:"▾";float:right}.ej[open]>summary{margin-bottom:12px}.ej>.note{margin:4px 2px 6px}.ej>.chips{margin:0 0 10px}.ej>select{margin-bottom:12px}
   .det summary::after{content:"▾";margin-left:8px}
   .det summary{background:none;padding:0;margin:8px 0 0;min-height:36px;font-size:.8rem}
-  body[data-p=ET]{--ac:#15803d}body[data-p=AR]{--ac:#2563eb}body[data-p=EA]{--ac:#0284c7}body[data-p=EXT]{--ac:#9333ea}
+  body[data-p=ET]{--ac:#15803d}body[data-p=AR]{--ac:#2563eb}body[data-p=EA]{--ac:#0284c7}body[data-p=EXT]{--ac:#9333ea}body[data-p=IS]{--ac:#b45309}
   .bnav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;background:#0b1220;border-top:1px solid #374151;padding-bottom:env(safe-area-inset-bottom)}
-  .bnav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font:800 .8rem Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+  .bnav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font:800 .72rem Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0 2px}
   .bnav button.on{color:#fff;border-top-color:var(--ac)}
   .bnav i{font-style:normal;font-size:1.25rem}
   .seg{display:flex;gap:8px;margin:0 0 14px}
@@ -93,6 +93,7 @@
   <button type="button" data-t="ET" class="on"><i>🪖</i>Tierra</button>
   <button type="button" data-t="AR"><i>⚓</i>Armada</button>
   <button type="button" data-t="EA"><i>✈️</i>Aire</button>
+  <button type="button" data-t="IS"><i>🏛️</i>ISFAS</button>
   <button type="button" data-t="EXT"><i>🌍</i>Extranjero</button>
   <button type="button" data-t="MAS"><i>☰</i>Más</button>
 </nav>
@@ -185,6 +186,78 @@
       <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
     </div>
   </section>
+  <section id="p-IS" hidden>
+    <div class="cnt">2 centros del ISFAS (Instituto Social de las Fuerzas Armadas) · comunes a los tres Ejércitos · convocatorias 2026</div>
+    <div class="card"><div class="row"><span class="nm">Residencia «Jorge Juan»</span><span class="tag">ISFAS</span></div>
+      <p class="loc">Alicante · Rambla Méndez Núñez 1, 03002</p>
+      <p>En el centro de la ciudad, frente al puerto deportivo. 117 habitaciones con baño: 20 con salón, 35 con terraza, 34 tipo A y 28 tipo B. Doble con camas individuales, aire acondicionado y wifi en zonas comunes. Sala de estar y de juegos, biblioteca y bar-cafetería. Desayuno obligatorio y pensión completa o media pensión (con menos de 10 noches, solo el desayuno es obligatorio).</p>
+      <div class="acts"><a class="btn" href="tel:965223000">Llamar</a><a class="btn" href="mailto:isfas.jorgejuan.reservas@mde.es">Reservas</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/34696069085">WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rambla%20M%C3%A9ndez%20N%C3%BA%C3%B1ez%201%20Alicante">Mapa</a><a class="btn" target="_blank" rel="noopener" href="https://www.defensa.gob.es/isfas/destacados/Residencias/JorgeJuan.html">Web ISFAS</a></div>
+      <details class="det"><summary>Precios 2026 (€/día por habitación, sin IVA)</summary>
+        <table class="pt"><tr><th>Habitación</th><th>+65 alta</th><th>+65 baja</th><th>Otros alta</th><th>Otros baja</th><th>&lt;8 noches</th></tr>
+        <tr><td>Con salón</td><td>25,5</td><td>19</td><td>33,5</td><td>27</td><td>37</td></tr>
+        <tr><td>Con terraza</td><td>18,5</td><td>14</td><td>27</td><td>22</td><td>31,5</td></tr>
+        <tr><td>Tipo A</td><td>16</td><td>10</td><td>22</td><td>17</td><td>26</td></tr>
+        <tr><td>Tipo B</td><td>13</td><td>8</td><td>19</td><td>14</td><td>22</td></tr></table>
+        <p class="obs">Estancias de 8 noches o más; con menos de 8 noches, un único precio en cualquier temporada. Más IVA. Niños hasta 2 años gratis; de 2 a 11 años, 5 €/día. En temporada baja, 5 % adicional a mayores de 65 en la 2.ª quincena consecutiva y siguientes.</p>
+        <p class="obs"><b>Comidas (IVA incluido):</b> desayuno 5,06 · comida 12,64 · cena 7,58. Media pensión 17,70 (con comida) o 12,64 (con cena). Pensión completa 25,28. De 2 a 11 años, la mitad. Se pagan en recepción al salir.</p></details>
+      <details class="det"><summary>Turnos, plazos y contacto</summary>
+        <ul><li><b>Temporada alta:</b> del 16 de mayo al 15 de octubre (10 quincenas), Semana Santa (27 mar–6 abr) y Navidad (1–7 ene y 18–31 dic). El resto es baja y no tiene turnos.</li>
+        <li>Quincenas del 1 al 16 y del 16 al 1 del mes siguiente. Entrada desde las 12:00 y salida antes de las 10:00.</li>
+        <li><b>Plazo para temporada alta:</b> del 1 de febrero al 31 de marzo. Resto del año: entre 2 meses y 48 horas antes.</li>
+        <li>Máximo 2 personas por habitación. Segunda habitación para hijo/a con discapacidad ≥65 % y dependencia ≥ grado II.</li>
+        <li>Teléfono 96 522 30 00 · otros asuntos: isfasjorgejuan@oc.mde.es · información ISFAS 900 504 326.</li></ul></details>
+      <div class="acts"><a class="btn" href="fichas/isfas-convocatoria-jorge-juan.pdf" target="_blank" rel="noopener">Convocatoria (PDF)</a><a class="btn" href="fichas/isfas-solicitud-jorge-juan.pdf" target="_blank" rel="noopener">Solicitud (PDF)</a></div></div>
+
+    <div class="card"><div class="row"><span class="nm">Centro residencial «CG Gutiérrez Mellado»</span><span class="tag">ISFAS</span></div>
+      <p class="loc">Benidorm (Alicante) · C/ Rumanía 26, 03503</p>
+      <p>En Sierra Helada, dentro del complejo «Ciudad Patricia», a 2 km de la playa de Levante. 175 apartamentos de dos dormitorios dobles, salón-comedor, cocina completa, baño y terraza, para un máximo de 4 personas. Sin wifi; aire acondicionado solo en los bloques C y D. Piscina, salón de juegos, billar, gimnasio, biblioteca y pista de tenis. <b>El Bloque A (59 apartamentos) está cerrado en 2026 por obras.</b> Bloques B (33), C (47) y D (36).</p>
+      <div class="acts"><a class="btn" href="tel:966808020">Llamar</a><a class="btn" href="mailto:isfasbenidorm@mde.es">Correo</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Ruman%C3%ADa%2026%20Benidorm">Mapa</a></div>
+      <details class="det"><summary>Precios 2026 (€/día por apartamento, sin IVA)</summary>
+        <table class="pt"><tr><th>Bloque</th><th>+65 alta</th><th>+65 baja</th><th>Otros alta</th><th>Otros baja</th></tr>
+        <tr><td>B</td><td>27</td><td>14</td><td>32,5</td><td>17</td></tr>
+        <tr><td>C y D</td><td>30</td><td>16</td><td>36</td><td>19</td></tr></table>
+        <p class="obs">Incluye alojamiento, servicios comunes, agua y electricidad. Más IVA. Las estancias de menos de 8 noches pagan el precio de temporada alta en cualquier época. En baja, 5 % adicional a mayores de 65 en la 2.ª quincena consecutiva y siguientes, y 5 % a familias numerosas que ocupen varios apartamentos (con justificante). Cada usuario lleva el material de limpieza e higiene; hay toallas y ropa de cama.</p></details>
+      <details class="det"><summary>Turnos, plazos y contacto</summary>
+        <ul><li><b>Temporada alta:</b> del 1 de junio al 30 de septiembre (8 quincenas). El resto del año es baja.</li>
+        <li>Quincenas del 1 al 15 y del 16 al 30/31. Llaves desde las 12:00 y salida antes de las 10:00.</li>
+        <li><b>Plazo para temporada alta:</b> del 1 de febrero al 31 de marzo. Resto del año: entre 2 meses y 72 horas antes.</li>
+        <li>Máximo 4 personas por apartamento (familias de hasta 6, con autorización). Derecho a aparcar un solo vehículo en el recinto (datos en la solicitud).</li>
+        <li>Sin animales. No se fuma en edificios, terrazas ni espacios cerrados comunes.</li>
+        <li>Teléfono 96 680 80 20 · información ISFAS 900 504 326 (laborables, 8 a 14 h).</li></ul></details>
+      <div class="acts"><a class="btn" href="fichas/isfas-convocatoria-gutierrez-mellado.pdf" target="_blank" rel="noopener">Convocatoria (PDF)</a><a class="btn" href="fichas/isfas-solicitud-gutierrez-mellado.pdf" target="_blank" rel="noopener">Solicitud (PDF)</a></div></div>
+
+    <details class="ej"><summary>Quién puede usarlas y prioridad</summary>
+    <div class="card"><span class="title">Quién puede usarlas</span>
+      <ul><li>Titulares y beneficiarios del ISFAS.</li>
+      <li>Personal civil del Instituto o del Ministerio de Defensa, y civil retirado o jubilado que trabajó en el ISFAS.</li>
+      <li>Cónyuges no separados, parejas de hecho y viudos/as de titulares del ISFAS que pertenezcan a otro régimen de la Seguridad Social.</li>
+      <li>Hay que valerse por sí mismo y no padecer enfermedad contagiosa ni trastorno psicopatológico que altere la convivencia.</li></ul></div>
+    <div class="card"><span class="title">Orden de prioridad</span>
+      <ul><li><b>1.º</b> Titulares del ISFAS mayores de 55 años, según: no haber usado turno de alta el año anterior; más tiempo desde su última estancia de alta; menos estancias de alta; mayor edad.</li>
+      <li><b>2.º</b> Titulares retirados por inutilidad permanente sin llegar a esa edad. <b>3.º</b> Otros titulares. <b>4.º</b> Beneficiarios. <b>5.º</b> Cónyuges, parejas de hecho y viudos/as de otro régimen. <b>6.º</b> Personal civil del ISFAS. <b>7.º</b> Personal del Ministerio de Defensa. <b>8.º</b> Civil retirado o jubilado del ISFAS.</li>
+      <li>En Gutiérrez Mellado, quien ya tenga una quincena de alta en Jorge Juan ese año va al final.</li>
+      <li>Se adjudica primero Jorge Juan y después Gutiérrez Mellado. En temporada baja se aplican los mismos criterios, contando solo las estancias en baja.</li>
+      <li>Lista de espera por quincena: con plaza de alta no se puede estar en otras listas; rechazar una vacante pasa al último puesto.</li></ul></div>
+    </details>
+    <details class="ej"><summary>Cómo solicitar, pagar y anular</summary>
+    <div class="card"><span class="title">Solicitud</span>
+      <ul><li>Un solo impreso (Anexo I) con todos los periodos numerados por orden de preferencia, firmado por el titular.</li>
+      <li>Se presenta en la Sede Electrónica del ISFAS (sede.isfas.gob.es), por correo electrónico o postal a la dirección del centro, o en cualquier Delegación del ISFAS.</li>
+      <li>Fecha de presentación: la del sello de correos o certificado con acuse; en correo ordinario o email, la de llegada al centro. Fuera de plazo en Delegación: lista de espera.</li>
+      <li>Recurso de alzada ante la Ministra de Defensa en 1 mes desde la notificación.</li></ul>
+      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://sede.isfas.gob.es">Sede electrónica</a></div></div>
+    <div class="card"><span class="title">Pago y anulaciones</span>
+      <ul><li>Pago del alojamiento desde la concesión y como máximo 7 días antes de la entrada, por transferencia a la cuenta del ISFAS que indica la convocatoria (con el nombre del adjudicatario). Si no, se cancela. Estancias cortas: tarjeta en el centro.</li>
+      <li>Anular o renunciar por escrito y cuanto antes. Con menos de 15 días de antelación cuenta como estancia disfrutada.</li>
+      <li>Renuncia con menos de 24 h (Gutiérrez Mellado) o 72 h (Jorge Juan): 15 % de descuento sobre lo pagado. Salida anticipada: devolución solo justificada y con el 15 %.</li>
+      <li>Prórrogas: previa solicitud y si hay plazas libres.</li>
+      <li>Al llegar: carta de adjudicación, documento que acredite la vinculación, DNI de titular y acompañantes, teléfonos de urgencia y justificante de pago.</li></ul>
+      <div class="acts"><a class="btn" href="fichas/isfas-precios-2026.pdf" target="_blank" rel="noopener">Resolución de precios 2026 (PDF)</a></div></div>
+    </details>
+    <div class="card aviso"><span class="title">Aviso</span>
+      <div class="note" style="margin-top:0">Fuente: BOD n.º 248 de 22/12/2025 (convocatorias y precios 2026 del ISFAS) y web del ISFAS. Vigentes desde el 01/01/2026 hasta nueva resolución. Son centros del ISFAS, no de los Ejércitos: confirma plazas, precios y requisitos con el centro.</div>
+    </div>
+  </section>
   <section id="p-EXT" hidden>
     <div class="card">
       <label for="xq">Centros CLIMS en el extranjero (2026)</label>
@@ -233,7 +306,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.43';$('#ver').textContent=VERSION;
+const VERSION='1.44';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -590,7 +663,7 @@ const nc=n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="
 const NA={ET:[0,1,3,4,5,7,8],AR:[0,1,8],EA:[0,1,6,8]};
 EO.forEach(k=>$('#nor-'+k).innerHTML=NA[k].map(i=>nc(N[i])).join(''));
 $('#nor').innerHTML=N.map(n=>nc(n)).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
-const PG={ET:'EJÉRCITO DE TIERRA',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',EXT:'EXTRANJERO (CLIMS)',MAS:'NORMATIVA Y ENLACES'};
+const PG={ET:'EJÉRCITO DE TIERRA',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',IS:'ISFAS (ALICANTE Y BENIDORM)',EXT:'EXTRANJERO (CLIMS)',MAS:'NORMATIVA Y ENLACES'};
 function go(p){document.body.dataset.p=p;$$('.bnav button').forEach(x=>x.classList.toggle('on',x.dataset.t===p));Object.keys(PG).forEach(t=>$('#p-'+t).hidden=t!==p);$('#sub').textContent=PG[p];try{localStorage.setItem('respg',p)}catch(e){}scrollTo(0,0)}
 $$('.bnav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let p0='ET';try{p0=localStorage.getItem('respg')||'ET'}catch(e){}go(PG[p0]?p0:'ET');
@@ -604,7 +677,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
-  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/armada-solicitud-rl-rmda.pdf','fichas/alcazar-solicitud-reserva.pdf','fichas/tierra-anexo-iii-rlm.pdf'];
+  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/armada-solicitud-rl-rmda.pdf','fichas/isfas-convocatoria-jorge-juan.pdf','fichas/isfas-convocatoria-gutierrez-mellado.pdf','fichas/isfas-solicitud-jorge-juan.pdf','fichas/isfas-solicitud-gutierrez-mellado.pdf','fichas/isfas-precios-2026.pdf','fichas/alcazar-solicitud-reserva.pdf','fichas/tierra-anexo-iii-rlm.pdf'];
   const c=await caches.open('residencias-v31');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
