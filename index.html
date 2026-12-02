@@ -233,7 +233,7 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.41';$('#ver').textContent=VERSION;
+const VERSION='1.42';$('#ver').textContent=VERSION;
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -427,6 +427,36 @@ const L=[
 ['Murcia','R','Cartagena','La Muralla (RLA)','968509342','residencialamuralla@fn.mde.es','11000','Armada · Cat. C/D'],
 ['Islas Baleares','R','Palma de Mallorca','La Corbeta (RLA)','971709900','residencialacorbeta@fn.mde.es','11000','Armada · Cat. C/D'],
 ];
+const LD={
+'Almería|Almería':['1 individual, 34 dobles, 11 de matrimonio, 1 doble adaptada; cunas y camas supletorias','Aparcamiento, WifiRAP y teléfono en habitaciones, A/A y calefacción centralizados, gimnasio y lavandería (residentes permanentes), sala office, sala de TV, sala de reuniones, recepción y conserjería, guardaequipajes, guardabicicletas, PC con intranet'],
+'Tarifa|Guzmán El Bueno':['30 habitaciones (51 plazas)','Lavandería, nevera, TV, microondas, sala de descanso y TV, wifi, biblioteca con intranet, bar-cafetería, comedor, aparcamiento, internet fibra y telefonía exterior en habitaciones, gimnasio, sala de ocio, puestos informáticos (intranet), oficio'],
+'Huesca|Félix de Azara':['Dato no disponible','Dato no disponible'],
+'Jaca|Mallo Blanco':['4 de 6 plazas, 9 de 4 plazas, 8 triples, 3 de matrimonio, 25 dobles (tipo suite), 1 suite','Bar/cafetería, sala TV, piscina, wifi, conserjería, lavandería, guardaesquís, parking, camas supletorias, cunas'],
+'Cartagena|Villamartín':['32 dobles, 8 de matrimonio, 20 camas supletorias; todas con teléfono, A/A, TV, minibar y baño completo','Recepción 24 h, parking, wifi, sala de reuniones, sala TV, lectura y juegos, lavadora, secadora y plancha de autoservicio, sala oficio-comedor'],
+'San Sebastián|General González Vallés':['No disponible','Dato no disponible'],
+'Bilbao|Juan de Garay':['14 dobles, 14 de matrimonio, 8 individuales, 1 suite; 7 camas supletorias, 1 cuna','Cafetería, txoko, salón multiusos (posible sala de conferencias para 30 personas), salón noble, salón TV; internet en todo el establecimiento'],
+'Valencia|Valencia':['69 dobles (2 adaptadas para movilidad reducida), 2 individuales, 3 suites','A/A, wifi'],
+'Logroño|Logroño':['1 de matrimonio, 9 dobles, 23 individuales; camas y cunas supletorias','Bar-cafetería, salones sociales, wifi, acceso a internet, sala TV, aparcamiento descubierto'],
+'Melilla|General García Margallo':['42 individuales, 9 dobles, 2 de matrimonio; todas con A/A, TV, teléfono, frigorífico e internet','Dato no disponible'],
+'Ceuta|General Galera':['38 dobles','Aparcamiento, wifi y telefonía exterior en habitaciones, habitación para discapacitados, A/A, TV, lavandería de autoservicio'],
+'Ceuta|Virgen de África':['40 dobles, 60 individuales','Cafetería, comedor, sala TV-biblioteca, lavandería'],
+'La Coruña|Atocha y Maestranza':['36 individuales, 15 de matrimonio, 9 dobles, 4 cuádruples, 1 triple','Cafetería, wifi en habitaciones y zonas comunes, sala de TV'],
+'Pontevedra|Virgen Peregrina':['72 habitaciones (1 para movilidad reducida); camas supletorias (6)','Baño completo, teléfono, TV, caja fuerte y minibar en habitaciones; wifi; cafetería; catering; comedor de diario (aforo 60, pensión no obligatoria); salón de actos (aforo 100); sala de reuniones con puesto informático; terraza de verano; aparcamiento (plazas limitadas); recepción 24 h; cunas de viaje (2) y tronas; lavandería de autoservicio; guardabicicletas; peluquería (tardes de martes y jueves); ascensor y rampa'],
+'Las Palmas de Gran Canaria|Las Palmas de Gran Canaria':['50 dobles, 19 individuales, 10 cuádruples, 1 triple','Cafetería, comedor, terraza/pérgola, biblioteca, salas de juegos, gimnasio'],
+'Arrecife|Arrecife':['','Calle Dr. Juan Negrín, 125, 35500 Arrecife'],
+'Puerto del Rosario|Puerto del Rosario':['10 individuales, 26 dobles','Gimnasio, comedor (autogestionable por el usuario), wifi, TV en habitaciones, sala de internet para estudio, camas supletorias, lavadora, secadora y plancha'],
+'Breña Baja|Breña Baja':['17 dobles, 8 individuales; camas supletorias','Comedor (office), salón biblioteca, sala TV, wifi, TV en habitaciones'],
+'Pamplona|San Francisco Javier':['49 individuales, 34 dobles (2 camas), 2 cunas, 6 camas supletorias','Cafetería, comedor, biblioteca, sala de juegos, gimnasio, lavandería, aparcamiento según disponibilidad, wifi, recepción 24 h'],
+'Madrid|Infante Don Juan':['151 de matrimonio, 33 dobles, 24 individuales, 2 adaptadas','Cafetería, comedor, sala polivalente, biblioteca, salas de juegos, gimnasio, lavadoras y secadoras de autoservicio'],
+'Madrid|La Inmaculada':['36 dobles, 12 individuales','Sala de TV, gimnasio, biblioteca, capilla, pista deportiva (tenis/baloncesto), sala de lavadoras, sala de planchado'],
+'Madrid|San Fernando':['102 individuales, 11 dobles','Cafetería, comedor, sala polivalente, biblioteca, sala de juego, gimnasio, polideportivo polivalente'],
+'Alcalá de Henares|Alcalá':['27 individuales, 6 dobles, 2 cuádruples','Cocina-office, comedor, aparcamiento, internet ADSL (wifi) y telefonía exterior en habitaciones, gimnasio, sala de ocio con TV y puestos informáticos, recepción/conserjería, lavadoras y secadoras de autoservicio'],
+'Badajoz|Gravelinas':['50 dobles, 42 individuales, 8 de matrimonio, 4 suites','Cafetería, comedor, wifi, locutorio, sala de reuniones, biblioteca, aparcamiento'],
+'Barcelona|Pedralbes':['59 individuales, 44 de matrimonio, 17 dobles; nevera, TV y A/A en todas','Parking, bar/cafetería, comedor, camas supletorias, cunas, habitación para discapacitados, lavandería, salón multiusos, piscina, gimnasio, wifi, sala de juegos, sala de lectura'],
+'Burgos|Dos de Mayo':['Módulo A: 35 suites, 48 dobles, 47 sencillas. Módulo B: 6 suites, 54 dobles, 12 sencillas','Comedor y cafetería, lavandería de autoservicio, aparcamiento (personal residente), salones sociales, biblioteca con intranet, guardabicicletas y guardamaletas, wifi en ambos módulos, peluquería y barbería masculina, fisioterapia, gimnasio en ambos módulos'],
+'Segovia|General García Loygorri':['No disponible','Dato no disponible'],
+'Toledo|Los Alijares':['132 individuales, 60 de matrimonio (cama de 1,35), 10 triples (2 camas de 90 + supletoria), 9 dobles (2 camas de 90)','TV y ventilador de techo (o A/A) en todas las habitaciones, sala de reuniones (20 personas), aula de conferencias (55), aparcamiento, cafetería, restaurante (menú del día y carta), terraza de verano'],
+};
 const larm=x=>/^Armada/.test(x[7]||'');
 const FL=['Of','Subof','TP','CLD','CI'];
 const lst={ET:{c:'',u:''},AR:{c:'',u:''}};const lopn={};
@@ -435,6 +465,7 @@ const lcard=x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p
   <p class="loc">${esc(x[2])} · ${esc(x[0])}</p>
   <div class="meta">${FL.map((f,i)=>x[6][i]==='1'?`<span class="tag u">${f}</span>`:'').join('')}</div>
   ${x[7]?`<p class="obs">${esc(x[7])}</p>`:''}
+  ${(()=>{const d=LD[x[2]+'|'+x[3]];return d?(d[0]?`<p class="obs"><b>Habitaciones:</b> ${esc(d[0])}</p>`:'')+(d[1]?`<p class="obs"><b>${d[0]?'Instalaciones':'Dirección'}:</b> ${esc(d[1])}</p>`:''):''})()}
   ${x[3]==='Alcázar'?'<p class="obs">Reserva: no más de 2 meses antes; motivos particulares, con 7 días de antelación. Impreso en Adobe Acrobat, se envía a reservasrmalcazar@mde.es (más de 6 beneficiarios: otra solicitud). Garaje: altura máxima 1,85 m.</p>':''}
   <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[3]==='Alcázar'?fbtn('fichas/alcazar-solicitud-reserva.pdf').replace('>Ficha<','>Impreso de reserva<'):''}${x[4]?`<a class="btn" href="tel:${x[4]}">Llamar</a>`:''}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">Correo</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div></div>`;
 function ldraw(k){
