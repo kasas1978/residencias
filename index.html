@@ -74,7 +74,7 @@
   .ej{margin:0 0 14px}.ej>summary{display:block;cursor:pointer;list-style:none;background:var(--card);border-left:5px solid var(--ac);border-radius:14px;padding:16px;font-weight:800;font-size:1.1rem}.ej>summary::after{content:"▾";float:right}.ej[open]>summary{margin-bottom:12px}.ej>.note{margin:4px 2px 6px}.ej>.chips{margin:0 0 10px}.ej>select{margin-bottom:12px}
   .det summary::after{content:"▾";margin-left:8px}
   .det summary{background:none;padding:0;margin:8px 0 0;min-height:36px;font-size:.8rem}
-  body[data-p=ET]{--ac:#15803d}body[data-p=AR]{--ac:#2563eb}body[data-p=EA]{--ac:#0284c7}body[data-p=EXT]{--ac:#9333ea}body[data-p=IS]{--ac:#b45309}
+  body[data-p=ET]{--ac:#15803d}body[data-p=AR]{--ac:#2563eb}body[data-p=EA]{--ac:#0284c7}body[data-p=EXT]{--ac:#9333ea}body[data-p=IS]{--ac:#b45309}body[data-p=GC]{--ac:#0f766e}
   .bnav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;background:#0b1220;border-top:1px solid #374151;padding-bottom:env(safe-area-inset-bottom)}
   .bnav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font:800 .72rem Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0 2px}
   .bnav button.on{color:#fff;border-top-color:var(--ac)}
@@ -98,6 +98,7 @@
   <button type="button" data-t="ET" class="on"><i>🪖</i>Tierra</button>
   <button type="button" data-t="AR"><i>⚓</i>Armada</button>
   <button type="button" data-t="EA"><i>✈️</i>Aire</button>
+  <button type="button" data-t="GC"><i>🛡️</i>G. Civil</button>
   <button type="button" data-t="IS"><i>🏛️</i>ISFAS</button>
   <button type="button" data-t="EXT"><i>🌍</i>Extranjero</button>
   <button type="button" data-t="MAS"><i>☰</i>Más</button>
@@ -201,6 +202,123 @@
     <div class="card aviso"><span class="title">Aviso</span>
       <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
     </div>
+  </section>
+  <section id="p-GC" hidden>
+    <div class="cnt">Residencias de descanso de la Guardia Civil · temporada no veraniega 2026/2027 (1 oct 2026 – 31 may 2027)</div>
+    <div class="card aviso"><span class="title">Opciones del personal de las FAS</span>
+      <p>Depende de dónde estés. En los dos casos pueden acompañarte tu cónyuge o pareja de hecho y tus descendientes.</p></div>
+    <div class="card"><div class="row"><span class="title">Destinado en la Guardia Civil</span><span class="tag">6.ª prioridad</span></div>
+      <p>Militares que prestan servicio en la Dirección General de la Guardia Civil y cobran por su Servicio de Retribuciones (titulares, apartado 1.4).</p>
+      <ul><li><b>Temporada no veraniega:</b> impreso del Anexo III al jefe de la Zona o Comandancia donde está la residencia.</li>
+      <li><b>Navidad y Semana Santa:</b> si estás en activo o reserva con destino, solicitud telemática obligatoria (intranet de la Guardia Civil, Gestión de residencias).</li>
+      <li><b>Antigüedad en fechas señaladas:</b> tu alta en la Guardia Civil o, si ya disfrutaste una, el 31 de diciembre del último año (desde Navidad 2021).</li>
+      <li><b>Renuncia en fechas señaladas:</b> por la misma aplicación (auto-renuncia obligatoria).</li>
+      <li><b>Otros usuarios:</b> otros familiares hasta 2.º grado (a tu cargo, dependientes o convivientes) y cuidadores no familiares: en fechas señaladas, solo en casos excepcionales y con autorización; el resto de la temporada, sin autorización, si te acompañan. Los cuidadores siempre deben acompañarte.</li></ul></div>
+    <div class="card"><div class="row"><span class="title">Resto de militares</span><span class="tag">8.ª prioridad</span></div>
+      <p>Personal de las FAS no destinado en la Guardia Civil, en las mismas situaciones administrativas que se contemplan para los guardias civiles (apartado 1.5). La solicitud no veraniega se tramita <b>tras comprobar que existe reciprocidad</b>.</p>
+      <ul><li><b>Temporada no veraniega:</b> Anexo III, por conducto de tu unidad o de tu dirección de Asistencia al Personal, al Coronel Jefe del Servicio de Acción Social (C/ Príncipe de Vergara 246, 28016 Madrid · <a class="lnk" href="mailto:dg-accionsocial-residencias@guardiacivil.org">dg-accionsocial-residencias@guardiacivil.org</a>).</li>
+      <li><b>Navidad y Semana Santa:</b> en papel, Anexo IV; puede presentarse en cualquier unidad de la Guardia Civil.</li>
+      <li><b>Antigüedad en fechas señaladas:</b> la de ingreso en las Fuerzas Armadas (régimen de reciprocidad).</li>
+      <li><b>Renuncia en fechas señaladas:</b> Anexo V al Servicio de Acción Social.</li>
+      <li>La resolución no te incluye en la posibilidad de llevar otros familiares o cuidadores (apartados 2.4 y 2.5).</li></ul></div>
+    <details class="ej"><summary>Beneficiarios y condiciones</summary>
+    <div class="card"><ul><li><b>Hijos:</b> menores de 26 años (sin cumplirlos en 2026 a la fecha de inicio) o mayores con discapacidad igual o superior al 33 %, con convivencia y dependencia económica (rentas de 2025 inferiores a 8.400 €). Hay excepciones a la convivencia en casos de custodia.</li>
+      <li>La concesión es personal e intransferible: el titular debe hacerse cargo del apartamento.</li>
+      <li>No se puede superar la capacidad máxima (cuentan los mayores de 2 años; excepción autorizable para familia numerosa).</li>
+      <li>Cada acompañante mayor de 14 años firma el Anexo VI, que se envía antes de llegar.</li>
+      <li>No se admiten animales ni se puede fumar en los apartamentos. La limpieza diaria es del usuario.</li></ul></div></details>
+    <details class="ej"><summary>Plazos y adjudicación</summary>
+    <div class="card"><span class="title">Temporada no veraniega</span>
+      <ul><li>Renuncia: a la misma jefatura a la que enviaste la petición.</li><li>Solicitudes desde el 2 de septiembre de 2026. Deben entrar en la Zona o Comandancia en un plazo no superior a 30 días naturales respecto al inicio de la estancia (sin contar ese día).</li>
+      <li>Máximo 10 días seguidos, prorrogables si nadie más pide esas fechas.</li>
+      <li>Se evalúan cada martes hábil: primero la prioridad, después el orden de entrada y por último la antigüedad.</li>
+      <li>Renuncia: máximo 5 días naturales desde la notificación. Si no, hay que pagar.</li></ul></div>
+    <div class="card"><span class="title">Navidad y Semana Santa</span>
+      <ul><li>El Servicio de Acción Social anuncia aparte los plazos de solicitud.</li>
+      <li>Se adjudica por prioridad y, dentro de ella, por antigüedad. Quien no obtiene plaza queda en lista de espera.</li>
+      <li>Renuncia: máximo 5 días naturales desde la publicación de adjudicatarios. Después, solo por fuerza mayor, en 3 días naturales desde el hecho.</li>
+      <li>La plaza no renunciada cuenta como disfrutada.</li></ul></div></details>
+    <details class="ej"><summary>Turnos y precios</summary>
+    <div class="card"><span class="title">Turnos de fechas señaladas</span>
+      <table class="pt"><tr><th>Turno</th><th>Entrada</th><th>Salida</th><th>Temporada</th></tr>
+      <tr><td>Navidad 1.º</td><td>21/12/26</td><td>27/12/26</td><td>Baja</td></tr><tr><td>Navidad 2.º</td><td>28/12/26</td><td>03/01/27</td><td>Baja</td></tr><tr><td>Navidad 3.º</td><td>04/01/27</td><td>10/01/27</td><td>Baja</td></tr>
+      <tr><td>S. Santa 1.º</td><td>17/03/27</td><td>21/03/27</td><td>Baja</td></tr><tr><td>S. Santa 2.º</td><td>22/03/27</td><td>26/03/27</td><td>Media</td></tr><tr><td>S. Santa 3.º</td><td>27/03/27</td><td>31/03/27</td><td>Media</td></tr></table>
+      <div class="note">Entrada desde las 12:00 (según residencia) y salida antes de las 10:00.</div></div>
+    <div class="card"><span class="title">Precios por apartamento, sin IVA</span>
+      <table class="pt"><tr><th>Periodo</th><th>Clase A</th><th>Clase B</th><th>Clase C</th></tr>
+      <tr><td>Navidad (turno)</td><td>132 €</td><td>126 €</td><td>120 €</td></tr><tr><td>S. Santa media (turno)</td><td>112 €</td><td>100 €</td><td>88 €</td></tr><tr><td>S. Santa baja (turno)</td><td>88 €</td><td>84 €</td><td>80 €</td></tr><tr><td>Resto (por día)</td><td>22 €</td><td>21 €</td><td>20 €</td></tr></table>
+      <ul><li>Capacidad 2/3 personas: −10 %. Capacidad de 6 o más: +10 %.</li><li>Familia numerosa: −10 % general, −20 % especial.</li><li>Fuera de fechas señaladas, estancias de menos de 5 noches: +5 € por persona (pago único).</li></ul></div></details>
+    <details class="ej"><summary>Residencias ofertadas (41)</summary>
+    <div class="card"><span class="title">Costa</span><table class="pt"><tr><th>Residencia</th><th>Cód.</th><th>Apart.</th><th>Clase</th><th>Plazas</th></tr>
+<tr><td>ADRA VI (Almería)</td><td>1051</td><td>16</td><td>A</td><td>6</td></tr>
+<tr><td>ALCOCEBRE (Castellón)</td><td>1043</td><td>6</td><td>A</td><td>6</td></tr>
+<tr><td>ALMENARA (Castellón)</td><td>1063</td><td>11</td><td>A</td><td>5/6</td></tr>
+<tr><td>ALMARDÁ (Sagunto-Valencia)</td><td>1076</td><td>2</td><td>A</td><td>2</td></tr>
+<tr><td>CABO DE GATA II (Almería)</td><td>1069</td><td>3</td><td>A</td><td>2</td></tr>
+<tr><td>CABO DE GATA VI (Almería)</td><td>1052</td><td>8</td><td>A</td><td>6</td></tr>
+<tr><td>CADAQUÉS (Girona)</td><td>1064</td><td>10</td><td>A</td><td>6</td></tr>
+<tr><td>CALAFELL (Tarragona) *</td><td>1093</td><td>3</td><td>C</td><td>6</td></tr>
+<tr><td>CORCUBIÓN (Coruña)</td><td>1059</td><td>8</td><td>B</td><td>6</td></tr>
+<tr><td>ESTEPONA (Málaga)</td><td>1054</td><td>19</td><td>A</td><td>6</td></tr>
+<tr><td>GANDÍA VI (Valencia)</td><td>1065</td><td>8</td><td>A</td><td>6</td></tr>
+<tr><td>GANDÍA VII (Valencia)</td><td>1066</td><td>1</td><td>A</td><td>7</td></tr>
+<tr><td>GANDÍA X (Valencia)</td><td>1067</td><td>2</td><td>A</td><td>10</td></tr>
+<tr><td>LA LINEA CONCEPCIÓN III (Cádiz)</td><td>1070</td><td>2</td><td>B</td><td>2/3</td></tr>
+<tr><td>LA LÍNEA CONCEPCIÓN IV (Cádiz)</td><td>1071</td><td>1</td><td>B</td><td>3/4</td></tr>
+<tr><td>RIBADEO IV (Lugo)</td><td>1078</td><td>4</td><td>B</td><td>4</td></tr>
+<tr><td>RIBADEO V (Lugo)</td><td>1046</td><td>9</td><td>B</td><td>5</td></tr>
+<tr><td>SAN JOSÉ (Almería)</td><td>1053</td><td>5</td><td>A</td><td>6</td></tr>
+<tr><td>SANLÚCAR BARRAMEDA (Cádiz)</td><td>1057</td><td>20</td><td>A</td><td>6</td></tr>
+<tr><td>ORTIGUEIRA (A Coruña)</td><td>1060</td><td>6</td><td>B</td><td>6</td></tr>
+<tr><td>LA MAGDALENA IV (Santander)</td><td>1073</td><td>1</td><td>A</td><td>4</td></tr>
+<tr><td>LA MAGDALENA V (Santander)</td><td>1072</td><td>4</td><td>A</td><td>5</td></tr>
+<tr><td>SOTO DEL BARCO (Gijón)</td><td>1062</td><td>9</td><td>B</td><td>6</td></tr>
+<tr><td>TOSSA DE MAR (Girona)</td><td>1047</td><td>13</td><td>A</td><td>6</td></tr>
+</table></div>
+    <div class="card"><span class="title">Interior</span><table class="pt"><tr><th>Residencia</th><th>Cód.</th><th>Apart.</th><th>Clase</th><th>Plazas</th></tr>
+<tr><td>ARBO (Pontevedra)</td><td>1055</td><td>6</td><td>A</td><td>6</td></tr>
+<tr><td>BAEZA II (Jaén)</td><td>1075</td><td>4</td><td>A</td><td>2</td></tr>
+<tr><td>BAEZA III (Jaén)</td><td>1082</td><td>2</td><td>A</td><td>3</td></tr>
+<tr><td>BARREIROS (Lugo)</td><td>1061</td><td>3</td><td>C</td><td>6</td></tr>
+<tr><td>BOSSOST (Lleida)</td><td>1077</td><td>7</td><td>A</td><td>6</td></tr>
+<tr><td>CAZORLA (Jaén)</td><td>1074</td><td>2</td><td>A</td><td>2/3</td></tr>
+<tr><td>CABUÉRNIGA (Santander) *</td><td>1087</td><td>1</td><td>B</td><td>5</td></tr>
+<tr><td>FERMOSELLE VI (Zamora)</td><td>1089</td><td>1</td><td>A</td><td>4/6</td></tr>
+<tr><td>FERMOSELLE VIII (Zamora)</td><td>1091</td><td>1</td><td>A</td><td>6/8</td></tr>
+<tr><td>OLIVENZA (Badajoz)</td><td>1058</td><td>6</td><td>B</td><td>5/6</td></tr>
+<tr><td>PUEBLA DE SANABRIA IV (Zamora)</td><td>1056</td><td>1</td><td>C</td><td>4</td></tr>
+<tr><td>PUEBLA DE SANABRIA VI (Zamora)</td><td>1085</td><td>5</td><td>C</td><td>6</td></tr>
+<tr><td>SABIÑÁNIGO (Huesca)</td><td>1044</td><td>3</td><td>C</td><td>6</td></tr>
+<tr><td>TORLA II (Huesca)</td><td>1048</td><td>5</td><td>C</td><td>2</td></tr>
+<tr><td>TORLA IV (Huesca)</td><td>1045</td><td>2</td><td>B</td><td>4</td></tr>
+<tr><td>TORLA VII (Huesca)</td><td>1049</td><td>2</td><td>A</td><td>6</td></tr>
+<tr><td>VALDERREDIBLE-POLIENTES (Santander)</td><td>1080</td><td>1</td><td>B</td><td>5</td></tr>
+</table>
+      <div class="note">* Aprobada pero aún no abierta. El número de apartamentos es el máximo y puede cambiar.</div></div></details>
+    <details class="ej"><summary>Correos de Acción Social</summary>
+    <div class="card"><ul><li>Almería (Adra, Cabo de Gata, San José): <a class="lnk" href="mailto:al-cmd-almeria-accionsocial@guardiacivil.org">al-cmd-almeria-accionsocial@guardiacivil.org</a></li>
+<li>Algeciras (La Línea): <a class="lnk" href="mailto:ca-cmd-algeciras-residencia@guardiacivil.org">ca-cmd-algeciras-residencia@guardiacivil.org</a></li>
+<li>Badajoz (Olivenza): <a class="lnk" href="mailto:ba-cmd-badajoz-accionsocial@guardiacivil.org">ba-cmd-badajoz-accionsocial@guardiacivil.org</a></li>
+<li>Cádiz (Sanlúcar): <a class="lnk" href="mailto:ca-cmd-cadiz-residencia@guardiacivil.org">ca-cmd-cadiz-residencia@guardiacivil.org</a></li>
+<li>Castellón (Alcocebre, Almenara): <a class="lnk" href="mailto:cs-cmd-castellon-accionsocial@guardiacivil.org">cs-cmd-castellon-accionsocial@guardiacivil.org</a></li>
+<li>Coruña (Ortigueira): <a class="lnk" href="mailto:c-cmd-coruna-asocial@guardiacivil.org">c-cmd-coruna-asocial@guardiacivil.org</a></li>
+<li>Gijón (Soto del Barco): <a class="lnk" href="mailto:o-zon-asturias-gi-accionsocial@guardiacivil.org">o-zon-asturias-gi-accionsocial@guardiacivil.org</a></li>
+<li>Girona (Cadaqués, Tossa): <a class="lnk" href="mailto:gi-cmd-girona-residencia@guardiacivil.org">gi-cmd-girona-residencia@guardiacivil.org</a></li>
+<li>Huesca (Torla): <a class="lnk" href="mailto:hu-cmd-huesca-accionsocial@guardiacivil.org">hu-cmd-huesca-accionsocial@guardiacivil.org</a></li>
+<li>Jaén (Baeza, Cazorla): <a class="lnk" href="mailto:j-cmd-jaen-accionsocial@guardiacivil.org">j-cmd-jaen-accionsocial@guardiacivil.org</a></li>
+<li>Lleida (Bossòst): <a class="lnk" href="mailto:l-cmd-lleida-accionsocial@guardiacivil.org">l-cmd-lleida-accionsocial@guardiacivil.org</a></li>
+<li>Lugo (Ribadeo, Barreiros): <a class="lnk" href="mailto:lu-cmd-lugo-as@guardiacivil.org">lu-cmd-lugo-as@guardiacivil.org</a></li>
+<li>Málaga (Estepona): <a class="lnk" href="mailto:ma-resid-estepona@guardiacivil.org">ma-resid-estepona@guardiacivil.org</a></li>
+<li>Pontevedra (Arbo): <a class="lnk" href="mailto:po-cmd-pontevedra-accionsocial@guardiacivil.org">po-cmd-pontevedra-accionsocial@guardiacivil.org</a></li>
+<li>Santander (La Magdalena, Valderredible, Cabuérniga): <a class="lnk" href="mailto:s-zon-santander-accionsocial@guardiacivil.org">s-zon-santander-accionsocial@guardiacivil.org</a></li>
+<li>Tarragona (Calafell): <a class="lnk" href="mailto:t-cmd-tarragona-plm-residencia@guardiacivil.org">t-cmd-tarragona-plm-residencia@guardiacivil.org</a></li>
+<li>Valencia (Almardá): <a class="lnk" href="mailto:v-zon-valencia-accionsocial-almarda@guardiacivil.org">v-zon-valencia-accionsocial-almarda@guardiacivil.org</a></li>
+<li>Valencia (Gandía): <a class="lnk" href="mailto:v-cia-gandia-residencia@guardiacivil.org">v-cia-gandia-residencia@guardiacivil.org</a></li>
+<li>Zamora (Puebla de Sanabria): <a class="lnk" href="mailto:za-cmd-zamora-accionsocial@guardiacivil.org">za-cmd-zamora-accionsocial@guardiacivil.org</a></li>
+</ul><div class="note">Tal como figuran en el Anexo VII.</div></div></details>
+    <div class="card"><span class="title">Impresos y resolución</span>
+      <div class="acts"><a class="btn" href="fichas/gc-anexo-iii-no-veraniega.pdf" target="_blank" rel="noopener">Anexo III: no veraniega</a><a class="btn" href="fichas/gc-anexo-iv-fechas-senaladas.pdf" target="_blank" rel="noopener">Anexo IV: Navidad y S. Santa</a><a class="btn" href="fichas/gc-anexo-v-renuncia.pdf" target="_blank" rel="noopener">Anexo V: renuncia</a><a class="btn" href="fichas/gc-anexo-vi-consentimiento.pdf" target="_blank" rel="noopener">Anexo VI: consentimiento</a><a class="btn" href="fichas/gc-anexo-vii-directorio.pdf" target="_blank" rel="noopener">Anexo VII: directorio</a><a class="btn" href="fichas/gc-resolucion-2026-27.pdf" target="_blank" rel="noopener">Resolución completa</a></div></div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: Resolución de 25 de agosto de 2026 (BOGC n.º 71, 01/09/2026), que remite a la Orden INT/126/2021 y a la Orden General 38/2021. No incluye la temporada de verano.</div></div>
   </section>
   <section id="p-IS" hidden>
     <div class="cnt">2 centros del ISFAS (Instituto Social de las Fuerzas Armadas) · comunes a los tres Ejércitos · convocatorias 2026</div>
@@ -328,8 +446,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.50';$('#ver').textContent=VERSION;
-const CAMBIOS=['Tierra: tarjeta de identidad para hijos de 18 a 25 años, con requisitos e impreso (Anexo IV).','Nuevo aviso legal: los datos son informativos y prevalecen las residencias, la normativa y DIAPER.','Aviso arriba con los pasos para instalar la app, cuando aún no está instalada.','La app se actualiza sola y te avisa aquí arriba de lo que cambia.','Las fichas guardadas sin conexión se conservan al actualizar.'];
+const VERSION='1.51';$('#ver').textContent=VERSION;
+const CAMBIOS=['Nueva pestaña Guardia Civil: opciones del personal de las FAS, turnos, precios, residencias e impresos (2026/2027).','Tierra: tarjeta de identidad para hijos de 18 a 25 años, con requisitos e impreso (Anexo IV).','Nuevo aviso legal: los datos son informativos y prevalecen las residencias, la normativa y DIAPER.','Aviso arriba con los pasos para instalar la app, cuando aún no está instalada.','La app se actualiza sola y te avisa aquí arriba de lo que cambia.','Las fichas guardadas sin conexión se conservan al actualizar.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -686,7 +804,7 @@ const nc=n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="
 const NA={ET:[0,1,3,4,5,7,8],AR:[0,1,8],EA:[0,1,6,8]};
 EO.forEach(k=>$('#nor-'+k).innerHTML=NA[k].map(i=>nc(N[i])).join(''));
 $('#nor').innerHTML=N.map(n=>nc(n)).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
-const PG={ET:'EJÉRCITO DE TIERRA',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',IS:'ISFAS (ALICANTE Y BENIDORM)',EXT:'EXTRANJERO (CLIMS)',MAS:'NORMATIVA Y ENLACES'};
+const PG={ET:'EJÉRCITO DE TIERRA',GC:'GUARDIA CIVIL',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',IS:'ISFAS (ALICANTE Y BENIDORM)',EXT:'EXTRANJERO (CLIMS)',MAS:'NORMATIVA Y ENLACES'};
 function go(p){document.body.dataset.p=p;$$('.bnav button').forEach(x=>x.classList.toggle('on',x.dataset.t===p));Object.keys(PG).forEach(t=>$('#p-'+t).hidden=t!==p);$('#sub').textContent=PG[p];try{localStorage.setItem('respg',p)}catch(e){}scrollTo(0,0)}
 $$('.bnav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let p0='ET';try{p0=localStorage.getItem('respg')||'ET'}catch(e){}go(PG[p0]?p0:'ET');
@@ -708,7 +826,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
-  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/tierra-anexo-iv-tarjeta-hijos.pdf','fichas/armada-solicitud-rl-rmda.pdf','fichas/isfas-convocatoria-jorge-juan.pdf','fichas/isfas-convocatoria-gutierrez-mellado.pdf','fichas/isfas-solicitud-jorge-juan.pdf','fichas/isfas-solicitud-gutierrez-mellado.pdf','fichas/isfas-precios-2026.pdf','fichas/alcazar-solicitud-reserva.pdf','fichas/tierra-anexo-iii-rlm.pdf'];
+  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/tierra-anexo-iv-tarjeta-hijos.pdf','fichas/armada-solicitud-rl-rmda.pdf','fichas/isfas-convocatoria-jorge-juan.pdf','fichas/isfas-convocatoria-gutierrez-mellado.pdf','fichas/isfas-solicitud-jorge-juan.pdf','fichas/isfas-solicitud-gutierrez-mellado.pdf','fichas/isfas-precios-2026.pdf','fichas/alcazar-solicitud-reserva.pdf','fichas/tierra-anexo-iii-rlm.pdf','fichas/gc-resolucion-2026-27.pdf','fichas/gc-anexo-iii-no-veraniega.pdf','fichas/gc-anexo-iv-fechas-senaladas.pdf','fichas/gc-anexo-v-renuncia.pdf','fichas/gc-anexo-vi-consentimiento.pdf','fichas/gc-anexo-vii-directorio.pdf'];
   const c=await caches.open('residencias-v31');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
