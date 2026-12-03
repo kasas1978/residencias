@@ -139,6 +139,17 @@
       <li>Quejas y sugerencias: se responden en 20 días hábiles; si no, escribir a diaper-centrosdedescanso@et.mde.es.</li></ul>
       <div class="acts"><a class="btn" href="fichas/tierra-anexo-iii-solicitud.pdf" target="_blank" rel="noopener">Anexo III: solicitud (PDF)</a><a class="btn" href="fichas/tierra-anexo-x-quejas.pdf" target="_blank" rel="noopener">Anexo X: quejas (PDF)</a></div></div>
     </details>
+    <details class="ej"><summary>Tarjeta de identidad para hijos (18 a 25 años)</summary>
+    <div class="card"><span class="title">Residencias de descanso sin ir acompañados</span>
+      <ul><li>Para hijos no emancipados, mayores de 18 y menores de 25 años: permite usar las residencias militares de descanso del Ejército de Tierra sin ir acompañados por el titular.</li>
+      <li><b>Solo</b> para titulares del derecho del Ejército de Tierra y de los Cuerpos Comunes adscritos a su Acción Social.</li>
+      <li><b>Documentación:</b> fotografía en color tamaño DNI (preferiblemente JPG, o en papel); fotocopia del DNI y de la TIM del solicitante; fotocopia del DNI del hijo; fotocopia de la tarjeta del ISFAS o del Libro de Familia; en Cuerpos Comunes, además, el documento acreditativo.</li>
+      <li><b>Envío:</b> por mensajería oficial (preferiblemente en digital) o por correo postal al Excmo. Sr. General Director de Asistencia al Personal (Subdirección de Gestión de Centros), Paseo Moret 3, 28008 Madrid.</li>
+      <li><b>Pago:</b> solo cuando se apruebe y te lo comuniquen: 3 € por tarjeta en la cuenta ES66 0182 7594 3802 0158 5789. Envía el justificante a diaper-centrosdedescanso@et.mde.es.</li>
+      <li>Después se emiten las tarjetas y se envían a la dirección postal indicada.</li></ul>
+      <div class="note">Fuente: DIAPER, NT 02/26 e impreso de su Anexo IV.</div>
+      <div class="acts"><a class="btn" href="fichas/tierra-anexo-iv-tarjeta-hijos.pdf" target="_blank" rel="noopener">Anexo IV: solicitud (PDF)</a></div></div>
+    </details>
     <details class="ej"><summary>Normativa de Ejército de Tierra</summary><div id="nor-ET"></div></details>
     <div class="card aviso"><span class="title">Aviso</span>
       <div class="note" style="margin-top:0">Datos del Ejército de Tierra tomados de las fichas de DIAPER y de la convocatoria estival 2024; Aire y Armada, de sus normas y convocatorias publicadas. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
@@ -317,8 +328,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.49';$('#ver').textContent=VERSION;
-const CAMBIOS=['Nuevo aviso legal: los datos son informativos y prevalecen las residencias, la normativa y DIAPER.','Aviso arriba con los pasos para instalar la app, cuando aún no está instalada.','La app se actualiza sola y te avisa aquí arriba de lo que cambia.','Las fichas guardadas sin conexión se conservan al actualizar.'];
+const VERSION='1.50';$('#ver').textContent=VERSION;
+const CAMBIOS=['Tierra: tarjeta de identidad para hijos de 18 a 25 años, con requisitos e impreso (Anexo IV).','Nuevo aviso legal: los datos son informativos y prevalecen las residencias, la normativa y DIAPER.','Aviso arriba con los pasos para instalar la app, cuando aún no está instalada.','La app se actualiza sola y te avisa aquí arriba de lo que cambia.','Las fichas guardadas sin conexión se conservan al actualizar.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -389,7 +400,7 @@ const N=[
 ['Orden DEF/1459/2015, de 13 de julio','Plan de Acción Social del Personal Militar (BOE 172, 20/07/2015; deroga la OM 81/2010). Incluye entre las prestaciones de asistencia las residencias y alojamientos militares, los centros deportivos socioculturales y las residencias suscritas por acuerdos internacionales (CLIMS). Las residencias se rigen por su propia normativa. Titulares: militar profesional, retirado, cónyuge viudo y huérfanos con pensión de clases pasivas. Beneficiarios: también el cónyuge no separado y los hijos menores de 25 años (o con discapacidad igual o superior al 33 %) que convivan y dependan económicamente del titular.'],
 ['IG 02/10 e IT 17/11 (ET)','Instrucciones del Ejército de Tierra sobre clasificación, uso y funcionamiento de las residencias militares y de las de apoyo a la movilidad.'],
 ['NT 06/22 (ET)','Uso y funcionamiento de las residencias militares de acción social de estudiantes del ET.'],
-['NT 02/26 (ET)','Norma técnica de DIAPER sobre residencias. Sus anexos incluyen el impreso de solicitud de alojamiento (Anexo III) y el formulario de quejas y sugerencias (Anexo X).'],
+['NT 02/26 (ET)','Norma técnica de DIAPER sobre residencias. Sus anexos incluyen el impreso de solicitud de alojamiento (Anexo III), el de la tarjeta de identidad para hijos de 18 a 25 años (Anexo IV) y el formulario de quejas y sugerencias (Anexo X).'],
 ['Normas RMD del Ejército del Aire (mar. 2024)','Desarrollan la OM 13/2009 para las RMD del Aire: usuarios, adjudicación, plazos y estancias.'],
 ['IT 10/11 (act. 2013, ET)','Clasificación, uso y funcionamiento de las residencias militares de acción social de descanso del Ejército de Tierra (se consulta por intranet).'],
 ['Convocatorias anuales','Cada Ejército publica la oferta estival con apéndices de plazas, categorías y régimen. Son la referencia para pedir plaza.'],
@@ -697,7 +708,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 
 $('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
   if(!confirm('Se descargarán unos 95 MB. Mejor con wifi. ¿Continuar?'))return;
-  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/armada-solicitud-rl-rmda.pdf','fichas/isfas-convocatoria-jorge-juan.pdf','fichas/isfas-convocatoria-gutierrez-mellado.pdf','fichas/isfas-solicitud-jorge-juan.pdf','fichas/isfas-solicitud-gutierrez-mellado.pdf','fichas/isfas-precios-2026.pdf','fichas/alcazar-solicitud-reserva.pdf','fichas/tierra-anexo-iii-rlm.pdf'];
+  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/tierra-anexo-iv-tarjeta-hijos.pdf','fichas/armada-solicitud-rl-rmda.pdf','fichas/isfas-convocatoria-jorge-juan.pdf','fichas/isfas-convocatoria-gutierrez-mellado.pdf','fichas/isfas-solicitud-jorge-juan.pdf','fichas/isfas-solicitud-gutierrez-mellado.pdf','fichas/isfas-precios-2026.pdf','fichas/alcazar-solicitud-reserva.pdf','fichas/tierra-anexo-iii-rlm.pdf'];
   const c=await caches.open('residencias-v31');let n=0,e=0;b.disabled=true;
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
   b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
