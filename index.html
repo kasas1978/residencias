@@ -64,9 +64,13 @@
   #updc{font-weight:600;font-size:.9rem;margin-top:4px}
   #updc ul{margin:4px 0 0;padding-left:18px}
   #upd button[hidden]{display:none}
-  #ins{background:#7e22ce;color:#fff;font-weight:800;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #ins{background:#7e22ce;border-bottom:4px solid var(--orange);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
   #ins[hidden]{display:none}
-  #ins button{flex:none;background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:900;font-family:inherit}
+  #ins b{font-size:1.15rem;font-weight:900}
+  #inst{margin-top:6px;font-weight:600;line-height:1.4}
+  #ins .ib{display:flex;gap:10px;margin-top:12px}
+  #ins button{flex:1;background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:900;font-family:inherit}
+  #ins button[hidden]{display:none}
   #upd button{flex:none;background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
   select{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.05rem;padding:13px 14px;font-family:inherit;min-height:48px}
   select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
@@ -92,7 +96,7 @@
 </head>
 <body>
 <div id="upd" hidden role="status" aria-live="polite"><div><div id="updt"></div><div id="updc"></div></div><button id="updb" type="button">Entendido</button></div>
-<div id="ins" hidden><span>📲 Instala la app en tu móvil</span><button id="insb" type="button">Cómo instalar</button></div>
+<div id="ins" hidden role="region" aria-label="Instalar la app"><b>📲 Instala la app en tu móvil</b><div id="inst"></div><div class="ib"><button id="insb" type="button" hidden>Instalar</button><button id="insx" type="button">Cerrar</button></div></div>
 <header><h1>RESIDENCIAS FAS</h1><p><span id="sub">EJÉRCITO DE TIERRA</span> · v<span id="ver"></span></p></header>
 <nav class="bnav" aria-label="Secciones">
   <button type="button" data-t="ET" class="on"><i>🪖</i>Tierra</button>
@@ -287,14 +291,6 @@
     </details>
   </section>
   <section id="p-MAS" hidden>
-    <details class="ej" id="man"><summary>📲 Cómo instalar la app</summary>
-    <div class="card"><span class="title">Instalar en el móvil u ordenador</span>
-      <ul><li><b>iPhone (Safari):</b> abre <b>residencias.appsfas.com</b> en Safari (no en Chrome) → pulsa Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio» → «Añadir».</li>
-      <li><b>Android (Chrome):</b> abre la dirección → menú ⋮ → «Instalar aplicación» (o «Añadir a pantalla de inicio») → «Instalar».</li>
-      <li><b>Ordenador (Chrome o Edge):</b> pulsa el icono de instalar que aparece a la derecha de la barra de direcciones → «Instalar».</li>
-      <li>Se abrirá como una app más, a pantalla completa. Se actualiza sola y, tras cada actualización, un aviso arriba te cuenta lo que ha cambiado.</li>
-      <li>Para consultar las fichas sin cobertura, pulsa «Guardar fichas sin conexión» (mejor con wifi).</li></ul></div>
-    </details>
     <div id="offw"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;margin-bottom:14px">Guardar fichas sin conexión (~95 MB)</button></div>
     <details class="ej"><summary>Normativa general</summary><div id="nor"></div></details>
     <details class="ej"><summary>Quién puede usarlas</summary>
@@ -319,8 +315,8 @@
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.45';$('#ver').textContent=VERSION;
-const CAMBIOS=['Nuevo manual para instalar la app (pestaña Más).','La app se actualiza sola y te avisa aquí arriba de lo que cambia.','Aviso para instalar la app cuando aún no está instalada.','Las fichas guardadas sin conexión se conservan al actualizar.'];
+const VERSION='1.46';$('#ver').textContent=VERSION;
+const CAMBIOS=['Aviso arriba con los pasos para instalar la app, cuando aún no está instalada.','La app se actualiza sola y te avisa aquí arriba de lo que cambia.','Las fichas guardadas sin conexión se conservan al actualizar.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -685,10 +681,13 @@ function showUpd(t,c,b,f){$('#updt').textContent=t;$('#updc').innerHTML=c;const 
 async function applyUpd(){try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
   await Promise.all((await caches.keys()).filter(k=>k!=='residencias-v31').map(k=>caches.delete(k)))}catch(e){}location.reload()}
 let ip=null;const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if(!inst){$('#ins').hidden=false;
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#insb').textContent='Instalar'});
+if(!inst){const u=navigator.userAgent;
+  $('#inst').innerHTML=/iPhone|iPad|iPod/.test(u)?(/CriOS|FxiOS|EdgiOS/.test(u)?'Ábrela en <b>Safari</b>, pulsa Compartir y elige «Añadir a pantalla de inicio».':'Pulsa <b>Compartir</b> (cuadrado con flecha) → «Añadir a pantalla de inicio» → «Añadir».'):/Android/.test(u)?'Pulsa el menú <b>⋮</b> → «Instalar aplicación» → «Instalar».':'Pulsa el icono de instalar, a la derecha de la barra de direcciones → «Instalar».';
+  $('#inst').innerHTML+=' Se abre como una app más y se actualiza sola.';$('#ins').hidden=false;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#insb').hidden=false});
   addEventListener('appinstalled',()=>{$('#ins').hidden=true});
-  $('#insb').onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null}else{go('MAS');$('#man').open=true;$('#man').scrollIntoView()}}}
+  $('#insb').onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null;$('#insb').hidden=true}};
+  $('#insx').onclick=()=>{$('#ins').hidden=true}}
 try{const pv=localStorage.getItem('resv');localStorage.setItem('resv',VERSION);
   if(pv&&pv!==VERSION)showUpd('✔ App actualizada a la versión '+VERSION,'<ul>'+CAMBIOS.map(x=>'<li>'+x+'</li>').join('')+'</ul>','Entendido',()=>{$('#upd').hidden=true})}catch(e){}
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
