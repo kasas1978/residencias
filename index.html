@@ -462,8 +462,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.66';$('#ver').textContent=VERSION;
-const CAMBIOS=['Aire, descanso: el filtro muestra las residencias con prioridad para oficiales, suboficiales o tropa.','Descarga sin conexión: ahora son unos 110 MB.','Gravelinas: quitado el teléfono repetido.','Aire: nueva sección Logísticas con las residencias logísticas (RLM) de la Instrucción 26/2024, sin los alojamientos que solo son ALM.','Virgen del Puerto (Santoña): segundo teléfono 942 62 85 78.','Aire: categoría de cada residencia cuando funciona como logística (Instrucción 26/2024).','Los Cogorros: en el Real Sitio de San Ildefonso (Segovia); admite suboficiales si Navacerrada está completa.','Aire: quitado el dato de prensa sobre el límite de estancia.','Corbeta: categorías C y D.','Castañón de Mena (núcleo Luján): petición directa solo hasta el 31 de agosto, según la convocatoria 2026.','Más › Quién puede usarlas: corregida la remisión a las prioridades de Tierra (IT 04/26).','Avisos y «Cómo solicitar»: datos de las convocatorias estivales de 2026, a la espera de las de 2027.','Corbeta (Palma): añadido el segundo correo, residencialacorbeta@fn.mde.es.','Javier Quiroga, García Romeral y Bajel: en la lista de logísticas, los mismos destinatarios que en su ficha.','Virgen del Puerto (Santoña): residencia de descanso (RMASD).','La comprobación de versiones ya no ocupa memoria en el móvil.','Normativa: cada pestaña muestra ya sus propias normas (Tierra, Armada y Aire).','Aire: añadida a Normativa la Instrucción 26/2024 del JEMA (residencias de apoyo a la movilidad).','Extranjero: ficha PDF de Bulgaria y sus centros (Borovets, Olimp, Flagman, Harmony y Ribaritsa).','Armada: Galeón ya no sale repetido en Logísticas.','Armada: segundos teléfonos en Bajel, Corbeta, San Carlos, Almirante Miranda, Llaúd, Evaristo Díaz, La Muralla, La Cortina y Tramontana.','El Prat (Aire): entrada desde las 12:00.','San Hermenegildo: ya es también residencia de descanso (NT 02/26).','La temporada de verano va del 16 de junio al 15 de septiembre.','Riu Clar (Tarragona): añadido el correo rmd-riuclar@mde.es.','Ícue (Cartagena): quitado el teléfono 968 53 23 46.','Galatea (Ferrol): quitado el teléfono 981 36 91 89.','Aire: precios 2024 de las residencias de descanso en cada ficha.','Tierra: prioridades, plazo de respuesta y recurso según la IT 04/26, añadida a Normativa.','Galatea (Ferrol): teléfonos 981 36 90 21 y 981 36 99 69.','Tierra, residencias logísticas según la IT 05/26: solicitud, prioridades, estancias, categorías e impreso del Anexo III.','Logísticas: añadidos los segundos teléfonos que figuran en la IT 05/26.','Tierra: precios 2026 corregidos (topes de reducción y uso logístico) y precios de San Hermenegildo.','Tierra: antelación, renuncias, estancias, animales y días gratis tras operaciones, según la NT 02/26.','Normativa actualizada (NT 02/26 y Orden DEF/2096/2015) y segundo teléfono de Es Fortí.','Normativa: el Real Decreto 1751/1990 está derogado; se sustituye por la Ley 26/1999.','Corregido el teléfono de la residencia logística Félix de Azara (Huesca): 974 26 47 14.','Nueva pestaña Guardia Civil: opciones del personal de las FAS, turnos, precios, residencias e impresos (2026/2027).','Tierra: tarjeta de identidad para hijos de 18 a 25 años, con requisitos e impreso (Anexo IV).','Nuevo aviso legal: los datos son informativos y prevalecen las residencias, la normativa y DIAPER.','Aviso arriba con los pasos para instalar la app, cuando aún no está instalada.','La app se actualiza sola y te avisa aquí arriba de lo que cambia.','Las fichas guardadas sin conexión se conservan al actualizar.'];
+const VERSION='1.67';$('#ver').textContent=VERSION;
+const CAMBIOS=['Nuevo botón «💬 Pregúntanos»: si no encuentras lo que buscas, envíanos tu duda y te responderemos.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -933,5 +933,72 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 })();
 </script>
 <!-- /instalar-app -->
+<!-- buzón «Pregúntanos» (común a las apps de appsfas.com): envía la duda al formulario de Google «Buzón de preguntas · Apps FAS» -->
+<style>
+.bzaj-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(72px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:#ff7a00;color:#1b1330;font:800 15px system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer}
+.bzaj-ov{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.bzaj-ov[hidden]{display:none}
+.bzaj-box{background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:16px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:10px;text-align:left}
+.bzaj-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bzaj-hd h2{margin:0;font-size:20px;color:#fff}
+.bzaj-x{width:44px;height:44px;border:0;border-radius:10px;background:#374151;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.bzaj-box p{margin:0}
+.bzaj-box label.bzaj-l{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#c4b5fd}
+.bzaj-box textarea,.bzaj-box input[type=email]{font:inherit;font-size:16px;color:#fff;background:#111827;border:1px solid #4b5563;border-radius:12px;padding:12px;width:100%;box-sizing:border-box}
+.bzaj-box textarea{min-height:7rem;resize:vertical}
+.bzaj-ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.bzaj-ck input{width:22px;height:22px;flex:none;accent-color:#ff7a00}
+.bzaj-note{font-size:13px;color:#d1d5db}
+.bzaj-send{min-height:48px;border:0;border-radius:12px;background:#ff7a00;color:#1b1330;font:800 16px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}
+.bzaj-send:disabled{opacity:.6}
+.bzaj-msg{font-size:14px;font-weight:700;min-height:1em}
+.bzaj-msg.ok{color:#5fd0a0}.bzaj-msg.err{color:#ff8fa3}
+.bzaj-box label,.bzaj-box span,.bzaj-box p{text-transform:none!important;letter-spacing:normal!important}
+.bzaj-ck span{color:#fff!important;font-weight:400!important;font-size:14px!important}
+.bzaj-box textarea,.bzaj-box input[type=email]{font-weight:400!important}
+.bzaj-box label.bzaj-l{color:#c4b5fd!important;font-size:13px!important}
+</style>
+<script>
+/* buzón: window.abrirBuzon(texto) abre la ventana; el botón flotante se crea si BZAJ_FAB es true */
+(function(){
+  var BZAJ_APP='Residencias FAS', BZAJ_FAB=true;
+  var URL_F='https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse';
+  var ov=document.createElement('div');ov.className='bzaj-ov';ov.hidden=true;
+  ov.innerHTML='<form class="bzaj-box" role="dialog" aria-modal="true" aria-labelledby="bzaj-t" novalidate>'+
+    '<div class="bzaj-hd"><h2 id="bzaj-t">💬 Pregúntanos</h2><button type="button" class="bzaj-x" aria-label="Cerrar">✕</button></div>'+
+    '<p>¿No encuentras lo que buscas? Escríbenos tu duda y te responderemos lo antes posible. Las preguntas que se repitan las añadiremos a la app.</p>'+
+    '<label class="bzaj-l">Tu pregunta<textarea id="bzaj-q" maxlength="1500" required placeholder="Escribe tu duda con tus palabras"></textarea></label>'+
+    '<label class="bzaj-l">Correo para contestarte (opcional)<input id="bzaj-m" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></label>'+
+    '<label class="bzaj-ck"><input type="checkbox" id="bzaj-ok"><span>He leído el aviso de abajo.</span></label>'+
+    '<p class="bzaj-note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Tu pregunta se envía a un formulario de Google de los responsables de la app. Es una app informativa y no oficial.</p>'+
+    '<button type="submit" class="bzaj-send">Enviar pregunta</button><p class="bzaj-msg" role="status" aria-live="polite"></p></form>';
+  function q(s){return ov.querySelector(s);}
+  function cerrar(){ov.hidden=true;document.body.style.overflow='';}
+  window.abrirBuzon=function(t){ov.hidden=false;document.body.style.overflow='hidden';var a=q('#bzaj-q');if(t&&!a.value.trim()){a.value=t;}q('.bzaj-msg').textContent='';q('.bzaj-msg').className='bzaj-msg';setTimeout(function(){a.focus();},50);};
+  function init(){
+    document.body.appendChild(ov);
+    if(BZAJ_FAB){var b=document.createElement('button');b.type='button';b.className='bzaj-fab';b.textContent='💬 Pregúntanos';b.setAttribute('aria-label','Pregúntanos: envía tu duda');b.onclick=function(){window.abrirBuzon();};document.body.appendChild(b);}
+    q('.bzaj-x').onclick=cerrar;
+    ov.addEventListener('click',function(e){if(e.target===ov){cerrar();}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){cerrar();}});
+    q('form').addEventListener('submit',function(e){
+      e.preventDefault();
+      var t=q('#bzaj-q').value.trim(),m=q('#bzaj-m').value.trim(),msg=q('.bzaj-msg'),btn=q('.bzaj-send');
+      function err(x){msg.className='bzaj-msg err';msg.textContent=x;}
+      if(t.length<5){err('Escribe tu pregunta.');return;}
+      if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err('Revisa el correo o déjalo vacío.');return;}
+      if(!q('#bzaj-ok').checked){err('Marca la casilla del aviso para enviar.');return;}
+      if(!navigator.onLine){err('No tienes conexión. Tu pregunta sigue escrita: envíala cuando tengas cobertura.');return;}
+      var body=new URLSearchParams();body.append('entry.372053091',BZAJ_APP);body.append('entry.2126165734',t);body.append('entry.192458388',m);
+      btn.disabled=true;msg.className='bzaj-msg';msg.textContent='Enviando…';
+      fetch(URL_F,{method:'POST',mode:'no-cors',body:body}).then(function(){
+        msg.className='bzaj-msg ok';msg.textContent='Recibido, gracias. '+(m?'Te contestaremos a tu correo.':'Si se repite, añadiremos la respuesta a la app.');
+        q('#bzaj-q').value='';q('#bzaj-m').value='';q('#bzaj-ok').checked=false;
+      },function(){err('No se ha podido enviar. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.');}).then(function(){btn.disabled=false;});
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
 </body>
 </html>
