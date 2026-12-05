@@ -69,6 +69,15 @@
   select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
   summary{cursor:pointer;min-height:44px;display:flex;align-items:center;background:var(--card);border-radius:14px;padding:0 16px;margin-bottom:14px;color:var(--purple);font-weight:800;text-transform:uppercase;font-size:.9rem;letter-spacing:.04em}
   .tag.u{background:#14532d;color:#bbf7d0}
+  .rev{font-size:.8rem;color:#86efac;margin:0 2px 10px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  button.sb,.tools button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;font-family:inherit;font-size:.95rem;cursor:pointer}
+  .tools button.on{background:var(--ac);border-color:var(--ac)}
+  .gr{display:block;width:100%;text-align:left;background:var(--input);border:1px solid #4b5563;color:var(--text);border-radius:10px;padding:10px 12px;margin-top:8px;font-family:inherit;font-size:.95rem;cursor:pointer}
+  .gr small{display:block;color:var(--muted);font-weight:400}
+  .calc label{display:block;margin:10px 0 4px;font-weight:700}
+  .calc select,.calc input{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1rem;padding:11px 12px;font-family:inherit}
+  .hl{outline:3px solid var(--ac);outline-offset:2px}
   .tag.cl{background:#7f1d1d;color:#fecaca}
   .tag.al{background:#78350f;color:#fde68a}
   .tag.r{background:#7c2d12;color:#fed7aa}
@@ -107,9 +116,11 @@
 </nav>
 <main>
   <section id="p-ET" hidden>
+    <div class="rev">✔ Datos revisados con las fuentes oficiales el 05/12/2026.</div>
     <div class="card"><label for="q-ET">Buscar en Ejército de Tierra</label>
       <input id="q-ET" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off"></div>
     <div class="seg" id="seg-ET"></div>
+    <div class="tools" id="tl-ET"></div>
     <div class="cnt" id="cnt-ET"></div>
     <div id="list-ET"></div>
     <div id="lg-ET" hidden>
@@ -169,9 +180,11 @@
     </div>
   </section>
   <section id="p-AR" hidden>
+    <div class="rev">✔ Datos revisados con las fuentes oficiales el 05/12/2026.</div>
     <div class="card"><label for="q-AR">Buscar en Armada</label>
       <input id="q-AR" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off"></div>
     <div class="seg" id="seg-AR"></div>
+    <div class="tools" id="tl-AR"></div>
     <div class="cnt" id="cnt-AR"></div>
     <div id="list-AR"></div>
     <div id="lg-AR" hidden>
@@ -200,9 +213,11 @@
     </div>
   </section>
   <section id="p-EA" hidden>
+    <div class="rev">✔ Datos revisados con las fuentes oficiales el 05/12/2026.</div>
     <div class="card"><label for="q-EA">Buscar en Ejército del Aire y del Espacio</label>
       <input id="q-EA" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off"></div>
     <div class="seg" id="seg-EA"></div>
+    <div class="tools" id="tl-EA"></div>
     <div class="cnt" id="cnt-EA"></div>
     <div id="list-EA"></div>
     <div id="lg-EA" hidden>
@@ -215,6 +230,16 @@
       <ul><li>Fuera de convocatoria centralizada, cada residencia adjudica por orden de llegada.</li>
       <li>Hasta 1 mes de antelación (categorías a las que va destinada) o 10 días (resto). Mínimo 48 h.</li>
       <li>Estancia general de 15 días, ampliable por la dirección.</li></ul></div>
+    <div class="card"><span class="title">Convocatoria de invierno 2026-2027</span>
+      <ul><li><b>Armilla:</b> del 4 al 13 de diciembre de 2026, del 18 al 27 de diciembre de 2026 y del 1 al 10 de enero de 2027. Destinada a la tropa del Aire; oficiales y suboficiales, si quedan plazas.</li>
+      <li><b>Navacerrada y Los Cogorros:</b> del 30 de diciembre de 2026 al 3 de enero de 2027, con Nochevieja. En esta convocatoria Navacerrada admite también a la tropa, si quedan plazas.</li>
+      <li>Plazo de solicitud: hasta el 12 de noviembre de 2026 (cerrado). Lista de adjudicatarios publicada el 27/11/2026.</li>
+      <li>Prioridad: primero el personal del Aire y de los Cuerpos Comunes adscritos (activo, reserva, retirado, viudos y huérfanos); después Tierra y Armada; después Guardia Civil.</li>
+      <li>Se da preferencia a quien no la haya disfrutado en los tres últimos años. Si renuncias, avisa cuanto antes a la DAP: tu plaza pasa a la lista de espera.</li></ul>
+      <div class="acts"><a class="btn" href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es/Personal/Asistencia-al-personal/" target="_blank" rel="noopener">Convocatoria y adjudicatarios</a></div></div>
+    <div class="card"><span class="title">Dirección de Asistencia al Personal (DAP) del Aire</span>
+      <p style="margin:0">Gestiona las convocatorias centralizadas de las residencias de descanso del Aire.</p>
+      <div class="acts"><a class="btn" href="mailto:docsera@mde.es">docsera@mde.es</a><a class="btn" href="tel:915032191">Llamar 91 503 21 91</a><a class="btn" href="tel:915032604">91 503 26 04</a><a class="btn" href="tel:915032598">91 503 25 98</a></div></div>
     </details>
     <details class="ej"><summary>Normativa de Ejército del Aire y del Espacio</summary><div id="nor-EA"></div></details>
     <div class="card aviso"><span class="title">Aviso</span>
@@ -222,6 +247,7 @@
     </div>
   </section>
   <section id="p-GC" hidden>
+    <div class="rev" style="color:var(--muted)">Datos de la resolución del BOGC n.º 71 (01/09/2026). La Guardia Civil no publica sus residencias en abierto, así que no se han podido revisar más tarde.</div>
     <div class="cnt">Residencias de descanso de la Guardia Civil · temporada no veraniega 2026/2027 (1 oct 2026 – 31 may 2027)</div>
     <div class="card aviso"><span class="title">Opciones del personal de las FAS</span>
       <p>Depende de dónde estés. En los dos casos pueden acompañarte tu cónyuge o pareja de hecho y tus descendientes.</p></div>
@@ -339,6 +365,7 @@
     <div class="card aviso"><div class="note" style="margin-top:0">Fuente: Resolución de 25 de agosto de 2026 (BOGC n.º 71, 01/09/2026), que remite a la Orden INT/126/2021 y a la Orden General 38/2021. No incluye la temporada de verano.</div></div>
   </section>
   <section id="p-IS" hidden>
+    <div class="rev">✔ Datos revisados con las fuentes oficiales el 05/12/2026.</div>
     <div class="cnt">2 centros del ISFAS (Instituto Social de las Fuerzas Armadas) · comunes a los tres Ejércitos · convocatorias 2026</div>
     <div class="card"><div class="row"><span class="nm">Residencia «Jorge Juan»</span><span class="tag">ISFAS</span></div>
       <p class="loc">Alicante · Rambla Méndez Núñez 1, 03002</p>
@@ -411,6 +438,7 @@
     </div>
   </section>
   <section id="p-EXT" hidden>
+    <div class="rev">✔ Datos revisados con las fuentes oficiales el 05/12/2026.</div>
     <div class="card">
       <label for="xq">Centros CLIMS en el extranjero (2026)</label>
       <input id="xq" type="search" placeholder="Buscar por nombre o localidad" autocomplete="off">
@@ -434,7 +462,13 @@
     </details>
   </section>
   <section id="p-MAS" hidden>
-    <div id="offw"><button id="offb" type="button" class="btn" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;margin-bottom:14px">Guardar fichas sin conexión (~110 MB)</button></div>
+    <div class="card"><label for="gq">🔎 Buscar en toda la app</label>
+      <input id="gq" type="search" placeholder="Residencia, localidad o país" autocomplete="off"><div id="gres"></div></div>
+    <details class="ej" id="favd"><summary>⭐ Mis favoritas</summary><div id="favl"></div></details>
+    <details class="ej"><summary>📅 Próximas fechas y convocatorias</summary><div id="calv"></div></details>
+    <details class="ej"><summary>🧮 Calculadora de precio</summary><div class="card calc" id="calc"></div></details>
+    <details class="ej" id="mapd"><summary>🗺️ Mapa de residencias</summary><div class="card"><label class="note" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" id="mapl" style="width:auto"> Mostrar también las logísticas</label><div id="map" style="height:440px;border-radius:10px;background:#0b1220"></div><p class="note">Posición aproximada (por localidad). Necesita conexión. Mapa © colaboradores de OpenStreetMap.</p></div></details>
+    <details class="ej"><summary>📥 Guardar fichas sin conexión</summary><div class="card" id="offw"></div></details>
     <details class="ej"><summary>Normativa general</summary><div id="nor"></div></details>
     <details class="ej"><summary>Quién puede usarlas</summary>
     <div class="card"><span class="title">Quién puede usarlas (descanso)</span>
@@ -465,7 +499,7 @@
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const VERSION='1.68';$('#ver').textContent=VERSION;
-const CAMBIOS=['Tierra: cada residencia de descanso avisa si está cerrada o en temporada alta hoy, con su calendario de 2026 (cierres por mantenimiento y temporadas altas de DIAPER).','La Cortadura: fuera del verano, media pensión obligatoria (nueva tabla de DIAPER del 04/12/2026).','San Hermenegildo: aviso de que DIAPER la da por ahora solo para uso logístico.'];
+const CAMBIOS=['Pestaña «Más»: buscador de toda la app, favoritas, calendario de próximas fechas (con botón para añadirlas al calendario del móvil), calculadora de precio, mapa de residencias y descarga sin conexión por partes.','Botones «Favorita» y «Compartir» en cada residencia, y «Más cercanas primero» en Tierra, Armada y Aire.','Tierra: cada residencia de descanso avisa si está cerrada o en temporada alta hoy, y puedes ocultar las cerradas.','Aire: convocatoria de invierno 2026-2027 (Armilla, Navacerrada y Los Cogorros) y contacto de su Dirección de Asistencia al Personal.','La Cortadura: media pensión obligatoria fuera del verano. San Hermenegildo: aviso de uso solo logístico.','Nuevo formulario CLIMS de DIAPER (03/12/2026) y fecha de revisión en cada pestaña.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -520,9 +554,8 @@ const R=[
 {n:'Bajel',l:'Las Palmas de Gran Canaria',e:'AR',k:'RLA/RMDA',c:'C/D',d:'C/ León y Castillo 310, 35007',t:'928443664',t2:'928443197',m:'rlabajel@mde.es',i:'Cafetería, comedor, wifi, lavandería, piscina, terraza, instalaciones deportivas de la base',h:'65: 30 dobles, 28 individuales, 1 doble adaptada, 6 suites',o:'Admite: Oficiales, Suboficiales y MPTM.'},
 {n:'Balandra',l:'Ferrol (A Coruña)',e:'AR',k:'RLA',c:'D/C',d:'C/ Irmandiños s/n, 15490',t:'981338900',m:'alojamiento_mptm_ferrol@fn.mde.es',i:'Wifi',h:'172: 106 dobles, 66 individuales',o:'Admite: MPTM.'},
 {n:'Vapor',l:'Cádiz',e:'AR',k:'RLA',c:'D/C',d:'Estación Naval de Puntales, C/ Salvador Viniegra y Valdés s/n, 11011',t:'956545082',m:'alapuntales@fn.mde.es',i:'Internet, aparcamiento, habitaciones climatizadas, TV, lavandería, sala de estar, gimnasio',h:'15 individuales con baño',o:'Admite: Oficiales y Suboficiales.'},
-{n:'Chereguini',l:'Cartagena (Murcia)',e:'AR',k:'RLA',c:'D/C',d:'C/ Real s/n, Arsenal Militar, 30290',t:'968127102',m:'alachereguini@mde.es',i:'Wifi, sala de TV, gimnasio, biblioteca, office',h:'67: 2 dobles, 65 individuales',o:'Admite: Oficiales y Suboficiales.'},
 ];
-const FI={'Armilla':'ea-armilla','El Prat':'ea-el-prat','Navío':'ar-navio','Galeón':'ar-galeon','La Cortina':'ar-la-cortina','Galatea':'ar-galatea','El Montón':'ar-el-monton','Javier Quiroga':'ar-javier-quiroga','C. García Romeral':'ar-c-garcia-romeral','Evaristo Díaz':'ar-evaristo-diaz','Dorna':'ar-dorna','San Carlos':'ar-san-carlos','La Muralla':'ar-la-muralla','Corbeta':'ar-corbeta','Bajel':'ar-bajel','Bergantín':'ar-bergantin','Carabela':'ar-carabela','Balandra':'ar-balandra','Goleta':'ar-goleta','San Lorenzo del Puntal':'ar-san-lorenzo-del-puntal','Vapor':'ar-vapor','Chereguini':'ar-chereguini','Galeaza':'ar-galeaza','Pinaza':'ar-pinaza','Galera':'ar-galera','Tramontana':'ar-tramontana','Almirante Miranda':'ar-almirante-miranda','Llaúd':'ar-llaud','Cristóbal Colón':'ar-cristobal-colon','Ícue':'ar-icue','El Castillito':'ar-el-castillito','Los Cogorros':'ea-los-cogorros','Navacerrada (Aire)':'ea-navacerrada','Málaga':'ea-malaga','Los Alcázares':'ea-los-alcazares','Riu Clar':'ea-riu-clar','Pollensa':'ea-pollensa','Fuerte Santiago':'fuerte-santiago','Archena':'archena','La Cortadura':'la-cortadura','La Plana (núcleo La Plana)':'la-plana','La Plana (núcleo Castalia)':'la-plana-castalia','El Baluarte':'el-baluarte','Coronel Gallegos':'coronel-gallegos','Fernando Primo de Rivera':'primo-de-rivera','Héroes de Filipinas (núcleo El Soto)':'heroes-filipinas-el-soto','Héroes de Filipinas (núcleo San Antonio)':'heroes-filipinas-san-antonio','Santa Bárbara':'santa-barbara','Mahón':'mahon','Mahón (núcleo San Felipe)':'mahon-san-felipe','Castañón de Mena (núcleo A)':'castanon-de-mena-a','Castañón de Mena (núcleo B, Reyes Católicos)':'castanon-de-mena-reyes-catolicos','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'castanon-de-mena-lujan','Es Fortí':'es-forti','Navacerrada':'navacerrada','Rey Juan Carlos I':'rey-juan-carlos-i','Virgen del Puerto':'virgen-del-puerto','Paso Alto':'paso-alto','San Hermenegildo':'san-hermenegildo'};
+const FI={'Armilla':'ea-armilla','El Prat':'ea-el-prat','Navío':'ar-navio','Galeón':'ar-galeon','La Cortina':'ar-la-cortina','Galatea':'ar-galatea','El Montón':'ar-el-monton','Javier Quiroga':'ar-javier-quiroga','C. García Romeral':'ar-c-garcia-romeral','Evaristo Díaz':'ar-evaristo-diaz','Dorna':'ar-dorna','San Carlos':'ar-san-carlos','La Muralla':'ar-la-muralla','Corbeta':'ar-corbeta','Bajel':'ar-bajel','Balandra':'ar-balandra','Vapor':'ar-vapor','Tramontana':'ar-tramontana','Almirante Miranda':'ar-almirante-miranda','Llaúd':'ar-llaud','Cristóbal Colón':'ar-cristobal-colon','Ícue':'ar-icue','El Castillito':'ar-el-castillito','Los Cogorros':'ea-los-cogorros','Navacerrada (Aire)':'ea-navacerrada','Málaga':'ea-malaga','Los Alcázares':'ea-los-alcazares','Riu Clar':'ea-riu-clar','Pollensa':'ea-pollensa','Fuerte Santiago':'fuerte-santiago','Archena':'archena','La Cortadura':'la-cortadura','La Plana (núcleo La Plana)':'la-plana','La Plana (núcleo Castalia)':'la-plana-castalia','El Baluarte':'el-baluarte','Coronel Gallegos':'coronel-gallegos','Fernando Primo de Rivera':'primo-de-rivera','Héroes de Filipinas (núcleo El Soto)':'heroes-filipinas-el-soto','Héroes de Filipinas (núcleo San Antonio)':'heroes-filipinas-san-antonio','Santa Bárbara':'santa-barbara','Mahón':'mahon','Mahón (núcleo San Felipe)':'mahon-san-felipe','Castañón de Mena (núcleo A)':'castanon-de-mena-a','Castañón de Mena (núcleo B, Reyes Católicos)':'castanon-de-mena-reyes-catolicos','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'castanon-de-mena-lujan','Es Fortí':'es-forti','Navacerrada':'navacerrada','Rey Juan Carlos I':'rey-juan-carlos-i','Virgen del Puerto':'virgen-del-puerto','Paso Alto':'paso-alto','San Hermenegildo':'san-hermenegildo'};
 R.forEach(r=>{if(FI[r.n])r.f='fichas/'+FI[r.n]+'.pdf'});
 const TV={'La Cortina':['Oficiales','981 369 620'],'El Montón':['Suboficiales','981 373 032'],'Galatea':['Oficiales y suboficiales',''],'Cristóbal Colón':['Oficiales y suboficiales','933 040 971'],'San Carlos':['Oficiales y suboficiales','956 880 400'],'El Castillito':['Marinería y tropa','956 593 074'],'Almirante Miranda':['Oficiales y suboficiales','971 157 541'],'Llaúd':['Marinería y tropa','971 157 541'],'Tramontana':['Oficiales, suboficiales y marinería permanente','971 631 500'],'La Muralla':['Oficiales y suboficiales','968 509 342'],'Ícue':['Marinería y tropa',''],'C. García Romeral':['Suboficiales','986 884 300'],'Javier Quiroga':['Oficiales','986 884 111']};
 R.forEach(r=>{if(r.e==='AR'&&TV[r.n])r.tv=TV[r.n]});
@@ -555,6 +588,15 @@ function calr(r){if(r.e!=='ET'||!(GV[r.n]||CAL[r.n]))return '';const own=CAL[r.n
   return bd+`<details class="det"><summary>Calendario ${CALY}${y>CALY?' (a la espera del de '+y+')':''}</summary><ul class="obs">${all.map(x=>`<li><b>${CALT[x[2]]}:</b> ${x[0]===x[1]?fmd(x[0]):'del '+fmd(x[0])+' al '+fmd(x[1])}${x[3]?' · '+esc(x[3]):''}</li>`).join('')}</ul><p class="obs">Fuente: web de DIAPER. Fechas «ambas inclusive» y sujetas a cambios: confirma con la residencia.</p></details>`}
 const PRE=new Date().getFullYear()>2026?' · últimos publicados':'';
 if(PRE)$$('summary').forEach(x=>{if(/^Precios 2026 \(€/.test(x.textContent))x.textContent=x.textContent.replace('Precios 2026','Precios 2026'+PRE)});
+const COORD={"Algeciras (Cádiz)": [36.13, -5.45], "Archena (Murcia)": [38.12, -1.3], "Armilla (Granada)": [37.14, -3.62], "Barcelona": [41.39, 2.17], "Cartagena (Murcia)": [37.6, -0.98], "Castellón": [39.99, -0.05], "Cercedilla (Madrid)": [40.79, -4.01], "Churriana (Málaga)": [36.67, -4.5], "Cádiz": [36.52, -6.29], "El Grao, Castellón": [39.97, 0.02], "El Prat de Llobregat (Barcelona)": [41.33, 2.1], "Es Castell (Menorca)": [39.88, 4.29], "Ferrol (A Coruña)": [43.48, -8.24], "Gijón (Asturias)": [43.54, -5.66], "Ibiza (Baleares)": [38.91, 1.43], "Jerez de la Frontera (Cádiz)": [36.69, -6.14], "Las Palmas de Gran Canaria": [28.12, -15.43], "León": [42.6, -5.57], "Los Alcázares (Murcia)": [37.74, -0.85], "Madrid": [40.42, -3.7], "Mahón (Menorca)": [39.89, 4.26], "Marín (Pontevedra)": [42.39, -8.7], "Málaga": [36.72, -4.42], "Palma de Mallorca": [39.57, 2.65], "Puerto Pollensa (Mallorca)": [39.91, 3.08], "Puerto de Navacerrada, Real Sitio de San Ildefonso (Segovia)": [40.79, -4.0], "Quart de Poblet (Valencia)": [39.48, -0.44], "Rota (Cádiz)": [36.62, -6.36], "San Antonio de Portmany (Ibiza)": [38.98, 1.3], "San Fernando (Cádiz)": [36.46, -6.2], "Santa Cruz de Tenerife": [28.47, -16.25], "Santoña (Cantabria)": [43.44, -3.46], "Sevilla": [37.39, -5.98], "Sóller (Mallorca)": [39.77, 2.72], "Torreforta (Tarragona)": [41.12, 1.22], "Albacete": [38.99, -1.86], "Alcalá de Henares": [40.48, -3.36], "Almería": [36.84, -2.46], "Arrecife": [28.96, -13.55], "Badajoz": [38.88, -6.97], "Bilbao": [43.26, -2.93], "Bobadilla (Málaga)": [37.04, -4.7], "Breña Baja": [28.65, -17.78], "Burgos": [42.34, -3.7], "Cartagena": [37.6, -0.98], "Ceuta": [35.89, -5.32], "Córdoba": [37.89, -4.78], "Ferrol": [43.48, -8.24], "Figueras": [42.27, 2.96], "Getafe": [40.31, -3.73], "Granada": [37.18, -3.6], "Huesca": [42.14, -0.41], "Jaca": [42.57, -0.55], "La Coruña": [43.36, -8.41], "Las Palmas": [28.12, -15.43], "Logroño": [42.47, -2.45], "Marín": [42.39, -8.7], "Melilla": [35.29, -2.94], "Morón de la Frontera (Sevilla)": [37.12, -5.45], "Motril (Granada)": [36.75, -3.52], "Pamplona": [42.81, -1.64], "Pollensa (Mallorca)": [39.88, 3.02], "Pontevedra": [42.43, -8.64], "Puerto del Rosario": [28.5, -13.86], "Rota": [36.62, -6.36], "Salamanca": [40.97, -5.66], "San Bartolomé (Lanzarote)": [28.99, -13.61], "San Fernando": [36.46, -6.2], "San Javier (Murcia)": [37.8, -0.84], "San Sebastián": [43.32, -1.98], "Sangonera la Seca (Murcia)": [37.96, -1.21], "Santiago de Compostela": [42.88, -8.54], "Segovia": [40.95, -4.12], "Talavera la Real (Badajoz)": [38.88, -6.77], "Tarifa": [36.01, -5.6], "Telde (Gran Canaria)": [27.99, -15.42], "Toledo": [39.86, -4.02], "Torrejón de Ardoz": [40.46, -3.48], "Valencia": [39.47, -0.38], "Valladolid": [41.65, -4.72], "Villagonzalo de Tormes (Salamanca)": [40.89, -5.5], "Villanubla (Valladolid)": [41.7, -4.84], "Virgen del Camino (León)": [42.58, -5.64], "Zaragoza": [41.65, -0.89], "Alicante": [38.34, -0.48], "Benidorm": [38.56, -0.1]};
+let geo=null,soloAb=false;
+function dkm(l){const c=COORD[l];if(!geo||!c)return 1e9;const r=Math.PI/180,a=Math.sin((c[0]-geo[0])*r/2)**2+Math.cos(geo[0]*r)*Math.cos(c[0]*r)*Math.sin((c[1]-geo[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(a))}
+const kmt=l=>{const d=dkm(l);return d<1e8?`<p class="obs">📍 A unos ${Math.round(d)} km en línea recta</p>`:''};
+function estHoy(r){if(r.e!=='ET'||!(GV[r.n]||CAL[r.n]))return '';const d=new Date();if(d.getFullYear()!==CALY)return '';const h=String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),own=CAL[r.n]||[],all=own.some(x=>x[3]==='Todo el año')?own:CALG.concat(own),ya=all.filter(x=>h>=x[0]&&h<=x[1]).map(x=>x[2]);return ['C','P','S','A'].find(c=>ya.includes(c))||''}
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('resfav')||'[]')}catch(e){}
+const isFav=k=>FAV.includes(k);
+const favb=k=>`<button type="button" class="sb" data-fav="${esc(k)}" aria-pressed="${isFav(k)}">${isFav(k)?'★ Favorita':'☆ Favorita'}</button>`;
+const shb=k=>`<button type="button" class="sb" data-sh="${esc(k)}">↗ Compartir</button>`;
 const fbtn=f=>`<a class="btn" target="_blank" rel="noopener" href="${f}">Ficha</a>`;
 const N=[
 ['OM 13/2009, de 26 de marzo','Clasifica las residencias militares (ET, Armada, Aire), sus usuarios y precios. Distingue residencias de acción social (descanso, estudiantes) y de apoyo a la movilidad (ALM y RLM). Permite usar plazas libres de descanso como logísticas. Incluye también las residencias de atención a mayores (RMAM). Beneficiarios: cónyuge o pareja de hecho, cónyuge viudo e hijos menores de 25 años (o con discapacidad igual o superior al 33 %) con rentas brutas de hasta 8.000 € al año. Estancia en descanso: 10 o 15 días según la convocatoria. Deroga la OM 346/1998 (BOD 61, 30/03/2009).'],
@@ -624,7 +666,7 @@ const EO=['ET','AR','EA'];const opn={};let fa='';const fb={AR:'',EA:''};
 const chip=(k,f,items,cur)=>`<div class="chips">${items.map(x=>`<button type="button"${x[0]===cur?' class="on"':''} data-k="${k}" data-f="${f}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
 const DEST=[['','Todos'],['O','Oficiales'],['S','Suboficiales'],['T','Tropa y marinería']];
 const card=r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
-  <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.k?`<span class="tag">${r.k}</span>`:''}${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
+  <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p>${kmt(r.l)}<div class="meta"><span class="tag">${EJ[r.e]}</span>${r.k?`<span class="tag">${r.k}</span>`:''}${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
   ${r.av?`<p class="obs"><span class="tag cl">Aviso</span> ${esc(r.av)}</p>`:''}
   ${r.o?`<p class="obs">${esc(r.o)}</p>`:''}
   ${r.tv?`<p class="obs"><b>Convocatoria de verano 2026:</b> ${esc(r.tv[0])}${r.tv[1]?' · tel. '+esc(r.tv[1]):''}</p>`:''}
@@ -632,7 +674,7 @@ const card=r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>$
   ${calr(r)}
   ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
   ${precios(r)}
-  ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">${r.t2?'Llamar '+r.t:'Llamar'}</a>`:''}${r.t2?`<a class="btn" href="tel:${r.t2}">Llamar ${r.t2}</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">${r.m2?(r.ml||['Correo 1','Correo 2'])[0]:'Correo'}</a>`:''}${r.m2?`<a class="btn" href="mailto:${esc(r.m2)}">${(r.ml||['Correo 1','Correo 2'])[1]}</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}</div>`;
+  ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">${r.t2?'Llamar '+r.t:'Llamar'}</a>`:''}${r.t2?`<a class="btn" href="tel:${r.t2}">Llamar ${r.t2}</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">${r.m2?(r.ml||['Correo 1','Correo 2'])[0]:'Correo'}</a>`:''}${r.m2?`<a class="btn" href="mailto:${esc(r.m2)}">${(r.ml||['Correo 1','Correo 2'])[1]}</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}<div class="acts">${favb('R|'+r.n)}${shb('R|'+r.n)}</div></div>`;
 const sub={ET:'D',AR:'D',EA:'D'},cn={ET:{},AR:{},EA:{}};
 function segs(k){const el=$('#seg-'+k);if(!el)return;const c=cn[k],s=sub[k];el.innerHTML=`<button type="button" data-s="D"${s==='D'?' class="on"':''}>Descanso<small>${c.d||0} residencias</small></button><button type="button" data-s="L"${s==='L'?' class="on"':''}>Logísticas<small>${(c.r||0)+(c.l||0)} alojamientos</small></button>`}
 function draw(k){
@@ -641,7 +683,7 @@ function draw(k){
   const base=R.filter(r=>r.e===k&&(k==='ET'||!fb[k]||!dest(r)||dest(r)[fb[k]])&&(!q||norm(r.n+' '+r.l).includes(q)));
   const dd=base.filter(inD),rl=base.filter(r=>!inD(r));
   if(cn[k]){cn[k].d=dd.length;cn[k].r=rl.length}
-  const it=s==='L'?rl.filter(r=>!fa||tipo(r)===fa):dd,none=s==='L'&&k!=='AR';
+  let it=s==='L'?rl.filter(r=>!fa||tipo(r)===fa):dd;const none=s==='L'&&k!=='AR';if(k==='ET'&&soloAb&&s!=='L')it=it.filter(r=>estHoy(r)!=='C');if(geo)it=[...it].sort((a,b)=>dkm(a.l)-dkm(b.l));
   $('#list-'+k).innerHTML=none?'':(k==='ET'?'':`<p class="note">${k==='EA'?'Con prioridad para':'Quién puede alojarse'}</p>${chip(k,'d',DEST,fb[k])}`)+(it.map(card).join('')||'<div class="card"><p>Sin resultados.</p></div>');
   $('#cnt-'+k).textContent=none?'':it.length+(s==='L'?' alojamiento':' residencia')+(it.length===1?'':'s');
 }
@@ -773,12 +815,12 @@ const lcard=x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p
   ${(()=>{const d=LD[x[2]+'|'+x[3]];return d?(d[0]?`<p class="obs"><b>Habitaciones:</b> ${esc(d[0])}</p>`:'')+(d[1]?`<p class="obs"><b>${d[0]?'Instalaciones':'Dirección'}:</b> ${esc(d[1])}</p>`:''):''})()}
   ${(c=>c?`<p class="obs"><b>Categoría:</b> ${c[0]} en uso principal · ${c[1]} como descanso</p>`:'')(RLCAT[x[2]+'|'+x[3]])}
   ${x[3]==='Alcázar'?'<p class="obs">Reserva: no más de 2 meses antes; motivos particulares, con 7 días de antelación. Impreso en Adobe Acrobat, se envía a reservasrmalcazar@mde.es (más de 6 beneficiarios: otra solicitud). Garaje: altura máxima 1,85 m.</p>':''}
-  <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[3]==='Alcázar'?fbtn('fichas/alcazar-solicitud-reserva.pdf').replace('>Ficha<','>Impreso de reserva<'):''}${(t=>(x[4]?[x[4]]:[]).concat(t||[]).map(n=>`<a class="btn" href="tel:${n}">${t?'Llamar '+n:'Llamar'}</a>`).join(''))(RLT2[x[2]+'|'+x[3]])}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">${LM2[x[2]+'|'+x[3]]?'Correo 1':'Correo'}</a>`:''}${LM2[x[2]+'|'+x[3]]?`<a class="btn" href="mailto:${esc(LM2[x[2]+'|'+x[3]])}">Correo 2</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div></div>`;
+  <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[3]==='Alcázar'?fbtn('fichas/alcazar-solicitud-reserva.pdf').replace('>Ficha<','>Impreso de reserva<'):''}${(t=>(x[4]?[x[4]]:[]).concat(t||[]).map(n=>`<a class="btn" href="tel:${n}">${t?'Llamar '+n:'Llamar'}</a>`).join(''))(RLT2[x[2]+'|'+x[3]])}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">${LM2[x[2]+'|'+x[3]]?'Correo 1':'Correo'}</a>`:''}${LM2[x[2]+'|'+x[3]]?`<a class="btn" href="mailto:${esc(LM2[x[2]+'|'+x[3]])}">Correo 2</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div>${kmt(x[2])}<div class="acts">${favb('L|'+x[2]+'|'+x[3])}${shb('L|'+x[2]+'|'+x[3])}</div></div>`;
 function ldraw(k){
   if(!lst[k])return;
   const q=norm($('#q-'+k).value.trim()),st=lst[k],base=L.filter(x=>(larm(x)?'AR':/^Aire/.test(x[7]||'')?'EA':'ET')===k),coms=[...new Set(base.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,'es'));
   const it=base.filter(x=>(!st.c||x[0]===st.c)&&(!st.u||(st.u==='T'?/1/.test(x[6].slice(2)):x[6][+st.u]==='1'))&&(!q||norm(x[2]+' '+x[3]+' '+x[0]).includes(q)));
-  cn[k].l=it.length;$('#lg-'+k).hidden=sub[k]!=='L';segs(k);
+  if(geo)it.sort((a,b)=>dkm(a[2])-dkm(b[2]));cn[k].l=it.length;$('#lg-'+k).hidden=sub[k]!=='L';segs(k);
   $('#llist-'+k).innerHTML=sub[k]!=='L'||(q&&!it.length)?'':`<details class="ej" data-e="${k}" open><summary>Residencias logísticas · ${it.length}</summary><p class="note">Comunidad</p><select class="lsel" aria-label="Comunidad"><option value="">Todas</option>${coms.map(c=>`<option${c===st.c?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="note">Quién puede alojarse</p>${chip(k,'u',LU,st.u)}${it.map(lcard).join('')||'<div class="card"><p>Sin resultados.</p></div>'}</details>`;
 }
 EO.forEach(k=>{
@@ -920,12 +962,126 @@ async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 ['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);chk();
 
-$('#offb').onclick=async()=>{const b=$('#offb');if(!('caches' in window))return;
-  if(!confirm('Se descargarán unos 110 MB. Mejor con wifi. ¿Continuar?'))return;
-  const u=[...Object.values(FI).map(f=>'fichas/'+f+'.pdf'),...Object.values(XF).map(f=>'fichas/ext-'+f+'.pdf'),'fichas/gravelinas.pdf','fichas/formulario-solicitud-clims.pdf','fichas/tierra-anexo-iii-solicitud.pdf','fichas/tierra-anexo-x-quejas.pdf','fichas/tierra-anexo-iv-tarjeta-hijos.pdf','fichas/armada-solicitud-rl-rmda.pdf','fichas/isfas-convocatoria-jorge-juan.pdf','fichas/isfas-convocatoria-gutierrez-mellado.pdf','fichas/isfas-solicitud-jorge-juan.pdf','fichas/isfas-solicitud-gutierrez-mellado.pdf','fichas/isfas-precios-2026.pdf','fichas/alcazar-solicitud-reserva.pdf','fichas/tierra-anexo-iii-rlm.pdf','fichas/gc-resolucion-2026-27.pdf','fichas/gc-anexo-iii-no-veraniega.pdf','fichas/gc-anexo-iv-fechas-senaladas.pdf','fichas/gc-anexo-v-renuncia.pdf','fichas/gc-anexo-vi-consentimiento.pdf','fichas/gc-anexo-vii-directorio.pdf'];
-  const c=await caches.open('residencias-v31');let n=0,e=0;b.disabled=true;
-  for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;b.textContent='Descargando '+n+'/'+u.length+'…'}
-  b.disabled=false;b.textContent=e?('Guardadas con '+e+' errores. Reintentar'):'✔ Fichas guardadas sin conexión';};
+const OFF=[["Tierra", ["fichas/fuerte-santiago.pdf", "fichas/archena.pdf", "fichas/la-cortadura.pdf", "fichas/la-plana.pdf", "fichas/la-plana-castalia.pdf", "fichas/el-baluarte.pdf", "fichas/coronel-gallegos.pdf", "fichas/primo-de-rivera.pdf", "fichas/heroes-filipinas-el-soto.pdf", "fichas/heroes-filipinas-san-antonio.pdf", "fichas/santa-barbara.pdf", "fichas/mahon.pdf", "fichas/mahon-san-felipe.pdf", "fichas/castanon-de-mena-a.pdf", "fichas/castanon-de-mena-reyes-catolicos.pdf", "fichas/castanon-de-mena-lujan.pdf", "fichas/es-forti.pdf", "fichas/navacerrada.pdf", "fichas/rey-juan-carlos-i.pdf", "fichas/virgen-del-puerto.pdf", "fichas/paso-alto.pdf", "fichas/san-hermenegildo.pdf", "fichas/gravelinas.pdf", "fichas/tierra-anexo-iii-solicitud.pdf", "fichas/tierra-anexo-x-quejas.pdf", "fichas/tierra-anexo-iv-tarjeta-hijos.pdf", "fichas/alcazar-solicitud-reserva.pdf", "fichas/tierra-anexo-iii-rlm.pdf"], 54], ["Armada", ["fichas/ar-navio.pdf", "fichas/ar-galeon.pdf", "fichas/ar-la-cortina.pdf", "fichas/ar-galatea.pdf", "fichas/ar-el-monton.pdf", "fichas/ar-javier-quiroga.pdf", "fichas/ar-c-garcia-romeral.pdf", "fichas/ar-evaristo-diaz.pdf", "fichas/ar-dorna.pdf", "fichas/ar-san-carlos.pdf", "fichas/ar-la-muralla.pdf", "fichas/ar-corbeta.pdf", "fichas/ar-bajel.pdf", "fichas/ar-balandra.pdf", "fichas/ar-vapor.pdf", "fichas/ar-tramontana.pdf", "fichas/ar-almirante-miranda.pdf", "fichas/ar-llaud.pdf", "fichas/ar-cristobal-colon.pdf", "fichas/ar-icue.pdf", "fichas/ar-el-castillito.pdf", "fichas/armada-solicitud-rl-rmda.pdf"], 9], ["Aire", ["fichas/ea-armilla.pdf", "fichas/ea-el-prat.pdf", "fichas/ea-los-cogorros.pdf", "fichas/ea-navacerrada.pdf", "fichas/ea-malaga.pdf", "fichas/ea-los-alcazares.pdf", "fichas/ea-riu-clar.pdf", "fichas/ea-pollensa.pdf"], 8], ["Extranjero", ["fichas/ext-portugal.pdf", "fichas/ext-republica-checa.pdf", "fichas/ext-rumania.pdf", "fichas/ext-polonia.pdf", "fichas/ext-francia.pdf", "fichas/ext-italia.pdf", "fichas/ext-grecia.pdf", "fichas/ext-hungria.pdf", "fichas/ext-alemania.pdf", "fichas/ext-belgica.pdf", "fichas/ext-bulgaria.pdf", "fichas/formulario-solicitud-clims.pdf"], 28], ["ISFAS y Guardia Civil", ["fichas/isfas-convocatoria-jorge-juan.pdf", "fichas/isfas-convocatoria-gutierrez-mellado.pdf", "fichas/isfas-solicitud-jorge-juan.pdf", "fichas/isfas-solicitud-gutierrez-mellado.pdf", "fichas/isfas-precios-2026.pdf", "fichas/gc-resolucion-2026-27.pdf", "fichas/gc-anexo-iii-no-veraniega.pdf", "fichas/gc-anexo-iv-fechas-senaladas.pdf", "fichas/gc-anexo-v-renuncia.pdf", "fichas/gc-anexo-vi-consentimiento.pdf", "fichas/gc-anexo-vii-directorio.pdf"], 2]];
+let OFD={};try{OFD=JSON.parse(localStorage.getItem('resoff')||'{}')}catch(e){}
+function offr(){const t=OFF.reduce((a,g)=>a+g[2],0);$('#offw').innerHTML='<p style="margin-top:0">Descarga las fichas PDF para verlas sin cobertura. Mejor con wifi.</p><div class="acts">'+OFF.map((g,i)=>`<button type="button" class="sb" data-off="${i}">${OFD[g[0]]?'✔ ':''}${g[0]} · ${g[2]||1} MB</button>`).join('')+`<button type="button" class="sb" data-off="all">Todo · ${t} MB</button></div><p class="note" id="offm"></p>`}
+async function offdl(ix){if(!('caches' in window))return;const gs=ix==='all'?OFF:[OFF[+ix]],mb=gs.reduce((a,g)=>a+g[2],0);
+  if(!confirm('Se descargarán unos '+(mb||1)+' MB. ¿Continuar?'))return;
+  const u=gs.flatMap(g=>g[1]),c=await caches.open('residencias-v31'),m=$('#offm');let n=0,e=0;$$('#offw button').forEach(x=>x.disabled=true);
+  for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;m.textContent='Descargando '+n+'/'+u.length+'…'}
+  if(!e){gs.forEach(g=>OFD[g[0]]=1);try{localStorage.setItem('resoff',JSON.stringify(OFD))}catch(_){}}
+  offr();$('#offm').textContent=e?('Guardadas con '+e+' errores. Vuelve a intentarlo.'):'✔ Fichas guardadas sin conexión.'}
+offr();$('#offw').addEventListener('click',e=>{const b=e.target.closest('[data-off]');if(b)offdl(b.dataset.off)});
+
+/* ---------- favoritas y compartir ---------- */
+const LK=k=>L.find(x=>'L|'+x[2]+'|'+x[3]===k),RK=k=>R.find(r=>'R|'+r.n===k);
+function favr(){$('#favl').innerHTML=FAV.length?FAV.map(k=>k[0]==='R'?(RK(k)?card(RK(k)):''):(LK(k)?lcard(LK(k)):'')).join(''):'<div class="card"><p style="margin:0">Aún no tienes favoritas. Pulsa «☆ Favorita» en cualquier residencia y aparecerá aquí.</p></div>';$('#favd').querySelector('summary').textContent='⭐ Mis favoritas ('+FAV.length+')'}
+document.addEventListener('click',async e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){const k=f.dataset.fav;FAV=isFav(k)?FAV.filter(x=>x!==k):FAV.concat(k);try{localStorage.setItem('resfav',JSON.stringify(FAV))}catch(_){}
+    $$('[data-fav]').forEach(b=>{if(b.dataset.fav===k){b.textContent=isFav(k)?'★ Favorita':'☆ Favorita';b.setAttribute('aria-pressed',isFav(k))}});favr();return}
+  const sh=e.target.closest('[data-sh]');
+  if(sh){const k=sh.dataset.sh,r=k[0]==='R'?RK(k):null,x=r?null:LK(k);if(!r&&!x)return;
+    const n=r?r.n:x[3],l=r?r.l:x[2],t=r?r.t:x[4],m=r?r.m:x[5];
+    const txt=`${n} · ${l}${t?' · Tel. '+t:''}${m?' · '+m:''}`,url='https://residencias.appsfas.com/';
+    try{if(navigator.share){await navigator.share({title:n,text:txt,url});return}}catch(_){return}
+    open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url),'_blank','noopener')}});
+favr();
+
+/* ---------- cercanía y abiertas hoy ---------- */
+function toolsr(){EO.forEach(k=>{$('#tl-'+k).innerHTML=`<button type="button" data-geo class="${geo?'on':''}">📍 ${geo?'Ordenadas por cercanía':'Más cercanas primero'}</button>`+(k==='ET'?`<button type="button" data-abi class="${soloAb?'on':''}">${soloAb?'✔ ':''}Ocultar cerradas hoy</button>`:'')})}
+function redraw(){EO.forEach(k=>{draw(k);ldraw(k)});toolsr();favr()}
+EO.forEach(k=>$('#tl-'+k).addEventListener('click',e=>{
+  if(e.target.closest('[data-abi]')){soloAb=!soloAb;redraw();return}
+  if(!e.target.closest('[data-geo]'))return;
+  if(geo){geo=null;redraw();return}
+  if(!navigator.geolocation){alert('Tu navegador no permite saber tu ubicación.');return}
+  navigator.geolocation.getCurrentPosition(p=>{geo=[p.coords.latitude,p.coords.longitude];redraw()},()=>alert('No se ha podido obtener tu ubicación. Revisa el permiso de ubicación del navegador.'),{maximumAge:600000,timeout:15000})}));
+toolsr();
+
+/* ---------- buscador general ---------- */
+const lej=x=>larm(x)?'AR':/^Aire/.test(x[7]||'')?'EA':'ET';
+function verR(r){const k=r.e;go(k);sub[k]=(k!=='AR'||tipo(r)==='D'||/RMDA/.test(r.k||''))?'D':'L';$('#q-'+k).value=r.n;draw(k);ldraw(k)}
+function verL(x){const k=lej(x);go(k);sub[k]='L';lst[k].c='';lst[k].u='';$('#q-'+k).value=x[3];draw(k);ldraw(k)}
+function verEl(t,el){go(t);let d=el.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}setTimeout(()=>{el.scrollIntoView({block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2500)},50)}
+let GR=[];
+function gsearch(){const q=norm($('#gq').value.trim());GR=[];
+  if(q.length>=2){
+    R.forEach(r=>{if(norm(r.n+' '+r.l).includes(q))GR.push([r.n,r.l+' · '+EJ[r.e]+' · descanso'+(r.k?' / '+r.k:''),()=>verR(r)])});
+    L.forEach(x=>{if(norm(x[3]+' '+x[2]+' '+x[0]).includes(q))GR.push([x[3],x[2]+' · '+EJ[lej(x)]+' · logística',()=>verL(x)])});
+    X.forEach(x=>{if(norm(x.slice(0,3).join(' ')).includes(q))GR.push([x[1],x[2]+' · '+x[0]+' · extranjero',()=>{go('EXT');$('#xq').value=x[1];xdraw()}])});
+    $$('#p-GC tr').forEach(tr=>{const td=tr.querySelector('td');if(td&&tr.closest('.card')&&/^(Costa|Interior)$/.test((tr.closest('.card').querySelector('.title')||{}).textContent||'')&&norm(td.textContent).includes(q))GR.push([td.textContent,'Guardia Civil · descanso',()=>verEl('GC',tr)])});
+    $$('#p-IS .card').forEach(c=>{const n=c.querySelector('.nm');if(n&&norm(c.textContent).includes(q))GR.push([n.textContent,'ISFAS',()=>verEl('IS',c)])})}
+  $('#gres').innerHTML=q.length<2?'':GR.length?`<p class="note">${GR.length} resultado${GR.length===1?'':'s'}${GR.length>40?' (se muestran 40)':''}</p>`+GR.slice(0,40).map((g,i)=>`<button type="button" class="gr" data-g="${i}">${esc(g[0])}<small>${esc(g[1])}</small></button>`).join(''):'<p class="note">Sin resultados.</p>'}
+$('#gq').addEventListener('input',gsearch);
+$('#gres').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)GR[+b.dataset.g][2]()});
+
+/* ---------- próximas fechas ---------- */
+const CV=[
+['2026-12-04','2026-12-13','Aire · Armilla, 1.er turno de invierno','Convocatoria de invierno 2026-2027 (ya adjudicada).','EA'],
+['2026-12-18','2026-12-27','Aire · Armilla, 2.º turno de invierno','Convocatoria de invierno 2026-2027 (ya adjudicada).','EA'],
+['2027-01-01','2027-01-10','Aire · Armilla, 3.er turno de invierno','Convocatoria de invierno 2026-2027 (ya adjudicada).','EA'],
+['2026-12-30','2027-01-03','Aire · Navacerrada y Los Cogorros, Nochevieja','Convocatoria de invierno 2026-2027 (ya adjudicada).','EA'],
+['2026-12-21','2026-12-27','Guardia Civil · Navidad, 1.er turno','Fechas señaladas, temporada baja.','GC'],
+['2026-12-28','2027-01-03','Guardia Civil · Navidad, 2.º turno','Fechas señaladas, temporada baja.','GC'],
+['2027-01-04','2027-01-10','Guardia Civil · Navidad, 3.er turno','Fechas señaladas, temporada baja.','GC'],
+['2027-02-01','2027-03-31','ISFAS · plazo para pedir la temporada alta','Jorge Juan (Alicante) y Gutiérrez Mellado (Benidorm). Es el plazo habitual (del 1 de febrero al 31 de marzo): confírmalo en la web del ISFAS.','IS'],
+['2027-03-17','2027-03-21','Guardia Civil · Semana Santa, 1.er turno','Temporada baja.','GC'],
+['2027-03-22','2027-03-26','Guardia Civil · Semana Santa, 2.º turno','Temporada media.','GC'],
+['2027-03-27','2027-03-31','Guardia Civil · Semana Santa, 3.er turno','Temporada media.','GC'],
+['2027-06-16','2027-09-15','Tierra · temporada de verano','Periodo habitual de la convocatoria de verano de DIAPER. Las fechas de 2027 están pendientes de publicar.','ET']];
+const CVP=[['Convocatorias de verano 2027 de Tierra, Armada y Aire','Se publican en el BOD, normalmente en primavera.'],['Extranjero (CLIMS) 2027','La de 2026 se publicó en marzo.'],['Aire, convocatoria de invierno 2027-2028','La de 2026-2027 se publicó en octubre.'],['Guardia Civil, temporada no veraniega 2027/2028','La de 2026/2027 admitió solicitudes desde el 2 de septiembre.']];
+const fdt=d=>{const[y,m,x]=d.split('-');return +x+' '+MES[m-1]+' '+y};
+function calvr(){const h=new Date().toISOString().slice(0,10),it=CV.filter(c=>c[1]>=h).sort((a,b)=>a[0].localeCompare(b[0]));
+  $('#calv').innerHTML=it.map(c=>{const i=CV.indexOf(c),ya=c[0]<=h;return `<div class="card"><div class="row"><span class="title">${esc(c[2])}</span>${ya?'<span class="tag al">Ahora</span>':''}</div><p class="loc">${c[0]===c[1]?fdt(c[0]):'Del '+fdt(c[0])+' al '+fdt(c[1])}</p><p class="obs">${esc(c[3])}</p><div class="acts"><button type="button" class="sb" data-ics="${i}">📅 Añadir al calendario</button><button type="button" class="sb" data-cvt="${c[4]}">Ver</button></div></div>`}).join('')+
+  `<div class="card aviso"><span class="title">Pendientes de publicar</span><ul>${CVP.map(c=>`<li><b>${esc(c[0])}:</b> ${esc(c[1])}</li>`).join('')}</ul><div class="note">Fechas tomadas de las convocatorias y webs oficiales. Confírmalas siempre antes de organizarte.</div></div>`}
+function ics(c){const d=x=>x.replace(/-/g,''),q=x=>x.replace(/[\\,;]/g,m=>'\\'+m),e=new Date(c[1]+'T12:00:00');e.setDate(e.getDate()+1);
+  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Residencias FAS//ES','BEGIN:VEVENT','UID:'+d(c[0])+'-'+c[2].replace(/[^A-Za-z0-9]/g,'')+'@residencias.appsfas.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+d(c[0]),'DTEND;VALUE=DATE:'+e.getFullYear()+String(e.getMonth()+1).padStart(2,'0')+String(e.getDate()).padStart(2,'0'),'SUMMARY:'+q(c[2]),'DESCRIPTION:'+q(c[3]),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='residencias-'+d(c[0])+'.ics';document.body.appendChild(a);a.click();a.remove()}
+$('#calv').addEventListener('click',e=>{const b=e.target.closest('[data-ics]');if(b){ics(CV[+b.dataset.ics]);return}const v=e.target.closest('[data-cvt]');if(v)go(v.dataset.cvt)});
+calvr();
+
+/* ---------- calculadora ---------- */
+const CR=R.filter(r=>(r.e==='ET'&&ETC[r.c])||(r.e==='EA'&&EAT[r.n])||(r.e==='AR'&&r.c&&(/RMDA|^RLA/.test(r.k||'')||/^ALA\/RLA/.test(r.k||''))&&r.c.split('/').some(x=>PD[x])));
+const opt=(a,v)=>a.map((x,i)=>`<option value="${i}"${i===v?' selected':''}>${esc(x)}</option>`).join('');
+let CS={r:0,a:0,e:0,t:0,c:0,f:0,n:7,h:1};
+function calcRows(r){if(r.e==='ET'){const k=ETC[r.c];return ETB.slice(0,k===1.4?11:8).map(x=>x[0])}if(r.e==='EA')return EAT[r.n].flat().map(x=>x[0]);const c=r.c.split('/').filter(x=>PD[x]);return PD[c[Math.min(CS.c,c.length-1)]].map(x=>x[0])}
+function calcPrice(r){const e=CS.e;if(r.e==='ET'){const k=ETC[r.c],b=ETB[CS.a][1]*k,f=[1,.8,.6][e];return CS.t===0?b*Math.max(f,.75):b*Math.max(.75*f,.65)}
+  if(r.e==='EA'){const x=EAT[r.n].flat()[CS.a];return e===0?x[1][CS.f]:e===1?x[2][CS.f]:x[3]}
+  const c=r.c.split('/').filter(x=>PD[x]),row=PD[c[Math.min(CS.c,c.length-1)]][CS.a];return row[1+CS.t][e]}
+function calcr(){const r=CR[CS.r],rows=calcRows(r);if(CS.a>=rows.length)CS.a=0;
+  const cats=r.e==='AR'?r.c.split('/').filter(x=>PD[x]):[],tem=r.e==='ET'?['Alta','Baja']:r.e==='AR'?['Alta','Media','Baja']:null;if(tem&&CS.t>=tem.length)CS.t=0;
+  const groups=['ET','AR','EA'].map(k=>`<optgroup label="${EJ[k]}">${CR.map((x,i)=>x.e===k?`<option value="${i}"${i===CS.r?' selected':''}>${esc(x.n)}</option>`:'').join('')}</optgroup>`).join('');
+  const p=Math.round(calcPrice(r)*100)/100,sin=p*CS.n*CS.h,con=sin*1.1,eu=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+  $('#calc').innerHTML=`<label for="c-r">Residencia</label><select id="c-r" data-c="r">${groups}</select>
+  ${cats.length>1?`<label for="c-c">Categoría</label><select id="c-c" data-c="c">${opt(cats.map(x=>'Categoría '+x),CS.c)}</select>`:''}
+  <label for="c-a">Alojamiento</label><select id="c-a" data-c="a">${opt(rows,CS.a)}</select>
+  <label for="c-e">Empleo del titular</label><select id="c-e" data-c="e">${opt(['Oficial','Suboficial','Tropa y marinería'],CS.e)}</select>
+  ${tem?`<label for="c-t">Temporada</label><select id="c-t" data-c="t">${opt(tem,CS.t)}</select>`:`<label for="c-f">Familia numerosa</label><select id="c-f" data-c="f">${opt(['No','General','Especial'],CS.f)}</select>`}
+  <label for="c-n">Noches</label><input id="c-n" data-c="n" type="number" min="1" max="30" inputmode="numeric" value="${CS.n}">
+  <label for="c-h">Número de ${r.e==='EA'&&/Vivienda/.test(rows[CS.a])?'viviendas':'habitaciones'}</label><input id="c-h" data-c="h" type="number" min="1" max="10" inputmode="numeric" value="${CS.h}">
+  <div class="card aviso" style="margin:14px 0 0"><p style="margin:0">Precio por día: <b>${eu(p)}</b> sin IVA</p><p style="margin:6px 0 0">Total ${CS.n} noche${CS.n===1?'':'s'}: <b>${eu(sin)}</b> sin IVA · <b style="color:var(--ac)">${eu(con)}</b> con el 10 % de IVA</p></div>
+  <p class="note">Orientativo, con los precios publicados (${r.e==='EA'?'Aire: anexo A, marzo 2024, con la reducción máxima':r.e==='ET'?'Tierra: anexo V de la NT 02/26':'Armada: precios 2026'}). ${r.e==='EA'?'Por persona invitada, 4,44 € más al día. ':'No incluye reducciones por familia numerosa ni el uso logístico. '}Las fechas de cada temporada están en la ficha de la residencia. Confirma siempre con la residencia.</p>`}
+$('#calc').addEventListener('change',e=>{const k=e.target.dataset.c;if(!k)return;let v=+e.target.value;if(k==='n')v=Math.min(30,Math.max(1,v||1));if(k==='h')v=Math.min(10,Math.max(1,v||1));CS[k]=v;if(k==='r'){CS.a=0;CS.c=0;CS.t=0}calcr()});
+calcr();
+
+/* ---------- mapa ---------- */
+let MAP=null,MLR=null,MLL=null;
+const ldf=(t,a)=>new Promise((ok,ko)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
+const MCOL={ET:'#22c55e',AR:'#3b82f6',EA:'#38bdf8',IS:'#f97316',L:'#9ca3af'};
+async function mapr(){if(MAP)return;try{await ldf('link',{rel:'stylesheet',href:'lib/leaflet/leaflet.css'});await ldf('script',{src:'lib/leaflet/leaflet.js'})}catch(e){$('#map').innerHTML='<p class="note" style="padding:12px">No se ha podido cargar el mapa. Comprueba la conexión.</p>';return}
+  const L_=window.L;MAP=L_.map('map');L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(MAP);
+  const used={},pos=l=>{const c=COORD[l];if(!c)return null;const n=used[l]=(used[l]||0)+1;return [c[0]+(n-1)*.012,c[1]+(n-1)*.012]};
+  const mk=(p,col,rad,html,f)=>{const m=L_.circleMarker(p,{radius:rad,color:'#111827',weight:1,fillColor:col,fillOpacity:.95}).bindPopup(html);m.on('popupopen',ev=>{const b=ev.popup.getElement().querySelector('button');if(b)b.onclick=f});return m};
+  MLR=L_.layerGroup();const pts=[];
+  R.forEach(r=>{const p=pos(r.l);if(!p)return;pts.push(p);mk(p,MCOL[r.e],8,`<b>${esc(r.n)}</b><br>${esc(r.l)} · ${EJ[r.e]}<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verR(r)).addTo(MLR)});
+  [['Residencia «Jorge Juan»','Alicante'],['Centro residencial «Gutiérrez Mellado»','Benidorm']].forEach(x=>{const p=pos(x[1]);pts.push(p);mk(p,MCOL.IS,8,`<b>${x[0]}</b><br>${x[1]} · ISFAS<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>go('IS')).addTo(MLR)});
+  MLR.addTo(MAP);MLL=L_.layerGroup();L.forEach(x=>{const p=pos(x[2]);if(p)mk(p,MCOL.L,5,`<b>${esc(x[3])}</b><br>${esc(x[2])} · logística (${EJ[lej(x)]})<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verL(x)).addTo(MLL)});
+  if($('#mapl').checked)MLL.addTo(MAP);
+  MAP.fitBounds(pts,{padding:[20,20]});
+  const lg=L_.control({position:'bottomleft'});lg.onAdd=()=>{const d=document.createElement('div');d.style.cssText='background:#1f2937;color:#f9fafb;padding:6px 8px;border-radius:8px;font-size:12px;line-height:1.6';d.innerHTML=[['ET','Tierra'],['AR','Armada'],['EA','Aire'],['IS','ISFAS'],['L','Logística']].map(x=>`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${MCOL[x[0]]};margin-right:5px"></span>${x[1]}`).join('<br>');return d};lg.addTo(MAP)}
+$('#mapd').addEventListener('toggle',async()=>{if(!$('#mapd').open)return;await mapr();if(MAP)setTimeout(()=>MAP.invalidateSize(),60)});
+$('#mapl').addEventListener('change',()=>{if(!MAP)return;$('#mapl').checked?MLL.addTo(MAP):MAP.removeLayer(MLL)});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
 <!-- instalar-app -->

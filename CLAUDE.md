@@ -19,3 +19,10 @@ Envía por fetch no-cors al formulario de Google común a las apps (cuenta de Gm
 `https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
 con `entry.372053091` = «Residencias FAS», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
 `window.abrirBuzon(texto)` abre la ventana con la pregunta ya escrita.
+
+## Revisión 05/12/2026 (versión 1.68)
+- Calendario de Tierra (`CALY`, `CALG`, `CAL`): cierres y temporadas altas de 2026 según DIAPER. Cada año hay que cambiar `CALY` y las fechas.
+- Próximas fechas (`CV` y `CVP`), calculadora (`CR`), cercanía y mapa (`COORD`, coordenadas aproximadas por localidad). Si se añade una residencia en una localidad nueva, hay que añadirla también a `COORD`.
+- Mapa: Leaflet en `lib/leaflet/`, servido desde la propia web; el fondo del mapa viene de OpenStreetMap.
+- Descarga sin conexión por partes (`OFF`): cada grupo lleva su lista de PDF y su tamaño en MB.
+- Sin ALM de Tierra ni ALA de la Armada (decisión del propietario). Chereguini se quitó en la 1.68.
