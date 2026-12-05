@@ -500,8 +500,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.70';$('#ver').textContent=VERSION;
-const CAMBIOS=['En la pestaña «Extranjero» ya no aparece el mapa de residencias.','El mapa de residencias está ahora encima de todas las secciones, siempre a la vista. Los buscadores tienen botón «Buscar»: al pulsarlo (o dar a Intro) se esconde el teclado y se muestran los resultados.','Pestaña «Más»: buscador de toda la app, favoritas, calendario de próximas fechas (con botón para añadirlas al calendario del móvil), calculadora de precio, mapa de residencias y descarga sin conexión por partes.','Botones «Favorita» y «Compartir» en cada residencia, y «Más cercanas primero» en Tierra, Armada y Aire.','Tierra: cada residencia de descanso avisa si está cerrada o en temporada alta hoy, y puedes ocultar las cerradas.','Aire: convocatoria de invierno 2026-2027 (Armilla, Navacerrada y Los Cogorros) y contacto de su Dirección de Asistencia al Personal.','La Cortadura: media pensión obligatoria fuera del verano. San Hermenegildo: aviso de uso solo logístico.','Nuevo formulario CLIMS de DIAPER (03/12/2026) y fecha de revisión en cada pestaña.'];
+const VERSION='1.71';$('#ver').textContent=VERSION;
+const CAMBIOS=['El mapa ahora enseña solo las residencias de la pestaña en la que estás (Tierra, Armada, Aire o ISFAS). En las demás pestañas se ven todas.','En la pestaña «Extranjero» ya no aparece el mapa de residencias.','El mapa de residencias está ahora encima de todas las secciones, siempre a la vista. Los buscadores tienen botón «Buscar»: al pulsarlo (o dar a Intro) se esconde el teclado y se muestran los resultados.','Pestaña «Más»: buscador de toda la app, favoritas, calendario de próximas fechas (con botón para añadirlas al calendario del móvil), calculadora de precio, mapa de residencias y descarga sin conexión por partes.','Botones «Favorita» y «Compartir» en cada residencia, y «Más cercanas primero» en Tierra, Armada y Aire.','Tierra: cada residencia de descanso avisa si está cerrada o en temporada alta hoy, y puedes ocultar las cerradas.','Aire: convocatoria de invierno 2026-2027 (Armilla, Navacerrada y Los Cogorros) y contacto de su Dirección de Asistencia al Personal.','La Cortadura: media pensión obligatoria fuera del verano. San Hermenegildo: aviso de uso solo logístico.','Nuevo formulario CLIMS de DIAPER (03/12/2026) y fecha de revisión en cada pestaña.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -945,7 +945,7 @@ const NA={ET:[0,1,3,4,5,6,7,9],AR:[0,1,9],EA:[0,1,8,11,9]};
 EO.forEach(k=>$('#nor-'+k).innerHTML=NA[k].map(i=>nc(N[i])).join(''));
 $('#nor').innerHTML=N.map(n=>nc(n)).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
 const PG={ET:'EJÉRCITO DE TIERRA',GC:'GUARDIA CIVIL',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',IS:'ISFAS (ALICANTE Y BENIDORM)',EXT:'EXTRANJERO (CLIMS)',MAS:'NORMATIVA Y ENLACES'};
-function go(p){document.body.dataset.p=p;$$('.bnav button').forEach(x=>x.classList.toggle('on',x.dataset.t===p));Object.keys(PG).forEach(t=>$('#p-'+t).hidden=t!==p);$('#sub').textContent=PG[p];{const m=$('#mapc');if(m){m.hidden=p==='EXT';if(!m.hidden)try{if(MAP)setTimeout(()=>MAP.invalidateSize(),60)}catch(e){}}}try{localStorage.setItem('respg',p)}catch(e){}scrollTo(0,0)}
+function go(p){document.body.dataset.p=p;$$('.bnav button').forEach(x=>x.classList.toggle('on',x.dataset.t===p));Object.keys(PG).forEach(t=>$('#p-'+t).hidden=t!==p);$('#sub').textContent=PG[p];{const m=$('#mapc');if(m){m.hidden=p==='EXT';if(!m.hidden)try{if(MAP)setTimeout(()=>{MAP.invalidateSize();mfil()},60)}catch(e){}}}try{localStorage.setItem('respg',p)}catch(e){}scrollTo(0,0)}
 $$('.bnav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let p0='ET';try{p0=localStorage.getItem('respg')||'ET'}catch(e){}go(PG[p0]?p0:'ET');
 function showUpd(t,c,b,f){$('#updt').textContent=t;$('#updc').innerHTML=c;const k=$('#updb');k.hidden=!b;k.textContent=b;k.onclick=f;$('#upd').hidden=false}
@@ -1068,19 +1068,23 @@ $('#calc').addEventListener('change',e=>{const k=e.target.dataset.c;if(!k)return
 calcr();
 
 /* ---------- mapa ---------- */
-let MAP=null,MLR=null,MLL=null;
+let MAP=null,MLR=null,MLL=null,MA=[],ML=[];
+/* en la pestaña de un ejército (o ISFAS) el mapa enseña solo sus residencias; en las demás, todas */
+function mfil(){if(!MAP)return;const p=document.body.dataset.p,ok=m=>['ET','AR','EA','IS'].includes(p)?m._e===p:true;
+  MLR.clearLayers();MLL.clearLayers();MA.forEach(m=>ok(m)&&MLR.addLayer(m));ML.forEach(m=>ok(m)&&MLL.addLayer(m));
+  const ps=MA.filter(ok).map(m=>m.getLatLng());if(ps.length)MAP.fitBounds(ps,{padding:[20,20],maxZoom:9})}
 const ldf=(t,a)=>new Promise((ok,ko)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
 const MCOL={ET:'#22c55e',AR:'#3b82f6',EA:'#38bdf8',IS:'#f97316',L:'#9ca3af'};
 async function mapr(){if(MAP)return;try{await ldf('link',{rel:'stylesheet',href:'lib/leaflet/leaflet.css'});await ldf('script',{src:'lib/leaflet/leaflet.js'})}catch(e){$('#map').innerHTML='<p class="note" style="padding:12px">No se ha podido cargar el mapa. Comprueba la conexión.</p>';return}
   const L_=window.L;MAP=L_.map('map');L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(MAP);
   const used={},pos=l=>{const c=COORD[l];if(!c)return null;const n=used[l]=(used[l]||0)+1;return [c[0]+(n-1)*.012,c[1]+(n-1)*.012]};
   const mk=(p,col,rad,html,f)=>{const m=L_.circleMarker(p,{radius:rad,color:'#111827',weight:1,fillColor:col,fillOpacity:.95}).bindPopup(html);m.on('popupopen',ev=>{const b=ev.popup.getElement().querySelector('button');if(b)b.onclick=f});return m};
-  MLR=L_.layerGroup();const pts=[];
-  R.forEach(r=>{const p=pos(r.l);if(!p)return;pts.push(p);mk(p,MCOL[r.e],8,`<b>${esc(r.n)}</b><br>${esc(r.l)} · ${EJ[r.e]}<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verR(r)).addTo(MLR)});
-  [['Residencia «Jorge Juan»','Alicante'],['Centro residencial «Gutiérrez Mellado»','Benidorm']].forEach(x=>{const p=pos(x[1]);pts.push(p);mk(p,MCOL.IS,8,`<b>${x[0]}</b><br>${x[1]} · ISFAS<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>go('IS')).addTo(MLR)});
-  MLR.addTo(MAP);MLL=L_.layerGroup();L.forEach(x=>{const p=pos(x[2]);if(p)mk(p,MCOL.L,5,`<b>${esc(x[3])}</b><br>${esc(x[2])} · logística (${EJ[lej(x)]})<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verL(x)).addTo(MLL)});
+  MLR=L_.layerGroup();MA=[];ML=[];
+  R.forEach(r=>{const p=pos(r.l);if(!p)return;{const m=mk(p,MCOL[r.e],8,`<b>${esc(r.n)}</b><br>${esc(r.l)} · ${EJ[r.e]}<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verR(r));m._e=r.e;MA.push(m)}});
+  [['Residencia «Jorge Juan»','Alicante'],['Centro residencial «Gutiérrez Mellado»','Benidorm']].forEach(x=>{const p=pos(x[1]);const m=mk(p,MCOL.IS,8,`<b>${x[0]}</b><br>${x[1]} · ISFAS<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>go('IS'));m._e='IS';MA.push(m)});
+  MLR.addTo(MAP);MLL=L_.layerGroup();L.forEach(x=>{const p=pos(x[2]);if(p){const m=mk(p,MCOL.L,5,`<b>${esc(x[3])}</b><br>${esc(x[2])} · logística (${EJ[lej(x)]})<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verL(x));m._e=lej(x);ML.push(m)}});
   if($('#mapl').checked)MLL.addTo(MAP);
-  MAP.fitBounds(pts,{padding:[20,20]});
+  mfil();
   const lg=L_.control({position:'bottomleft'});lg.onAdd=()=>{const d=document.createElement('div');d.style.cssText='background:#1f2937;color:#f9fafb;padding:6px 8px;border-radius:8px;font-size:12px;line-height:1.6';d.innerHTML=[['ET','Tierra'],['AR','Armada'],['EA','Aire'],['IS','ISFAS'],['L','Logística']].map(x=>`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${MCOL[x[0]]};margin-right:5px"></span>${x[1]}`).join('<br>');return d};lg.addTo(MAP)}
 async function showMap(){await mapr();if(MAP)setTimeout(()=>MAP.invalidateSize(),60)}
 showMap();
