@@ -500,8 +500,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.69';$('#ver').textContent=VERSION;
-const CAMBIOS=['El mapa de residencias está ahora encima de todas las secciones, siempre a la vista. Los buscadores tienen botón «Buscar»: al pulsarlo (o dar a Intro) se esconde el teclado y se muestran los resultados.','Pestaña «Más»: buscador de toda la app, favoritas, calendario de próximas fechas (con botón para añadirlas al calendario del móvil), calculadora de precio, mapa de residencias y descarga sin conexión por partes.','Botones «Favorita» y «Compartir» en cada residencia, y «Más cercanas primero» en Tierra, Armada y Aire.','Tierra: cada residencia de descanso avisa si está cerrada o en temporada alta hoy, y puedes ocultar las cerradas.','Aire: convocatoria de invierno 2026-2027 (Armilla, Navacerrada y Los Cogorros) y contacto de su Dirección de Asistencia al Personal.','La Cortadura: media pensión obligatoria fuera del verano. San Hermenegildo: aviso de uso solo logístico.','Nuevo formulario CLIMS de DIAPER (03/12/2026) y fecha de revisión en cada pestaña.'];
+const VERSION='1.70';$('#ver').textContent=VERSION;
+const CAMBIOS=['En la pestaña «Extranjero» ya no aparece el mapa de residencias.','El mapa de residencias está ahora encima de todas las secciones, siempre a la vista. Los buscadores tienen botón «Buscar»: al pulsarlo (o dar a Intro) se esconde el teclado y se muestran los resultados.','Pestaña «Más»: buscador de toda la app, favoritas, calendario de próximas fechas (con botón para añadirlas al calendario del móvil), calculadora de precio, mapa de residencias y descarga sin conexión por partes.','Botones «Favorita» y «Compartir» en cada residencia, y «Más cercanas primero» en Tierra, Armada y Aire.','Tierra: cada residencia de descanso avisa si está cerrada o en temporada alta hoy, y puedes ocultar las cerradas.','Aire: convocatoria de invierno 2026-2027 (Armilla, Navacerrada y Los Cogorros) y contacto de su Dirección de Asistencia al Personal.','La Cortadura: media pensión obligatoria fuera del verano. San Hermenegildo: aviso de uso solo logístico.','Nuevo formulario CLIMS de DIAPER (03/12/2026) y fecha de revisión en cada pestaña.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -945,7 +945,7 @@ const NA={ET:[0,1,3,4,5,6,7,9],AR:[0,1,9],EA:[0,1,8,11,9]};
 EO.forEach(k=>$('#nor-'+k).innerHTML=NA[k].map(i=>nc(N[i])).join(''));
 $('#nor').innerHTML=N.map(n=>nc(n)).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
 const PG={ET:'EJÉRCITO DE TIERRA',GC:'GUARDIA CIVIL',AR:'ARMADA',EA:'EJÉRCITO DEL AIRE Y DEL ESPACIO',IS:'ISFAS (ALICANTE Y BENIDORM)',EXT:'EXTRANJERO (CLIMS)',MAS:'NORMATIVA Y ENLACES'};
-function go(p){document.body.dataset.p=p;$$('.bnav button').forEach(x=>x.classList.toggle('on',x.dataset.t===p));Object.keys(PG).forEach(t=>$('#p-'+t).hidden=t!==p);$('#sub').textContent=PG[p];try{localStorage.setItem('respg',p)}catch(e){}scrollTo(0,0)}
+function go(p){document.body.dataset.p=p;$$('.bnav button').forEach(x=>x.classList.toggle('on',x.dataset.t===p));Object.keys(PG).forEach(t=>$('#p-'+t).hidden=t!==p);$('#sub').textContent=PG[p];{const m=$('#mapc');if(m){m.hidden=p==='EXT';if(!m.hidden)try{if(MAP)setTimeout(()=>MAP.invalidateSize(),60)}catch(e){}}}try{localStorage.setItem('respg',p)}catch(e){}scrollTo(0,0)}
 $$('.bnav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let p0='ET';try{p0=localStorage.getItem('respg')||'ET'}catch(e){}go(PG[p0]?p0:'ET');
 function showUpd(t,c,b,f){$('#updt').textContent=t;$('#updc').innerHTML=c;const k=$('#updb');k.hidden=!b;k.textContent=b;k.onclick=f;$('#upd').hidden=false}
