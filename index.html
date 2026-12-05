@@ -69,6 +69,8 @@
   select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
   summary{cursor:pointer;min-height:44px;display:flex;align-items:center;background:var(--card);border-radius:14px;padding:0 16px;margin-bottom:14px;color:var(--purple);font-weight:800;text-transform:uppercase;font-size:.9rem;letter-spacing:.04em}
   .tag.u{background:#14532d;color:#bbf7d0}
+  .tag.cl{background:#7f1d1d;color:#fecaca}
+  .tag.al{background:#78350f;color:#fde68a}
   .tag.r{background:#7c2d12;color:#fed7aa}
   .pt{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0}.pt th,.pt td{padding:4px 6px;text-align:right;border-bottom:1px solid #0003}.pt th:first-child,.pt td:first-child{text-align:left}
   .ej{margin:0 0 14px}.ej>summary{display:block;cursor:pointer;list-style:none;background:var(--card);border-left:5px solid var(--ac);border-radius:14px;padding:16px;font-weight:800;font-size:1.1rem}.ej>summary::after{content:"▾";float:right}.ej[open]>summary{margin-bottom:12px}.ej>.note{margin:4px 2px 6px}.ej>.chips{margin:0 0 10px}.ej>select{margin-bottom:12px}
@@ -462,14 +464,14 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.67';$('#ver').textContent=VERSION;
-const CAMBIOS=['Nuevo botón «💬 Pregúntanos»: si no encuentras lo que buscas, envíanos tu duda y te responderemos.'];
+const VERSION='1.68';$('#ver').textContent=VERSION;
+const CAMBIOS=['Tierra: cada residencia de descanso avisa si está cerrada o en temporada alta hoy, con su calendario de 2026 (cierres por mantenimiento y temporadas altas de DIAPER).','La Cortadura: fuera del verano, media pensión obligatoria (nueva tabla de DIAPER del 04/12/2026).','San Hermenegildo: aviso de que DIAPER la da por ahora solo para uso logístico.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
 {n:'Fuerte Santiago',l:'Algeciras (Cádiz)',e:'ET',c:'A',g:'AD',d:'Avda. Capitán Ontañón 1-3, 11202',t:'956589600',m:'fuertesantiago@et.mde.es',i:'Piscina, solárium, terraza, gimnasio, barbacoa, sala polivalente, comedores, cafetería, lavadoras, aparcamiento, wifi',h:'43 dobles (1 PMR), 2 cuádruples, 3 triples, 2 dobles superior · 107 plazas'},
 {n:'Archena',l:'Archena (Murcia)',e:'ET',c:'A',g:'AD',d:'Av. de la Residencia Militar 2, 30600',t:'968688230',m:'archena@et.mde.es',i:'Jardines, cafetería, terraza, aparcamiento, salón recreativo, sala de lectura, consulta médica',h:'10 matrimonio, 55 dobles (2 accesibles)',o:'A unos 200 m del balneario de Archena'},
-{n:'La Cortadura',l:'Cádiz',e:'ET',c:'A',d:'Glorieta de Cortadura 2, 11011',t:'956242200',m:'lacortadura@et.mde.es',i:'Jardines, terraza, cafetería, comedor, aparcamiento, lavandería, piscina, instalaciones deportivas, acceso directo a la playa',h:'13 individuales, 52 dobles, 47 matrimonio, 2 cuádruples, 2 familiares (5 pers.)',o:'Alimentación no obligatoria'},
+{n:'La Cortadura',l:'Cádiz',e:'ET',c:'A',d:'Glorieta de Cortadura 2, 11011',t:'956242200',m:'lacortadura@et.mde.es',i:'Jardines, terraza, cafetería, comedor, aparcamiento, lavandería, piscina, instalaciones deportivas, acceso directo a la playa',h:'13 individuales, 52 dobles, 47 matrimonio, 2 cuádruples, 2 familiares (5 pers.)',o:'En la convocatoria de verano: alimentación no obligatoria.'},
 {n:'La Plana (núcleo La Plana)',l:'El Grao, Castellón',e:'ET',c:'A',g:'MP',d:'Avda. Ferrandis Salvador 66, 12100',t:'964738471',m:'laplanareservas@et.mde.es',i:'Aparcamiento, lavandería, jardines, terraza, cafetería, comedor, minigolf, pádel, tenis, piscina, pista de fútbol, gimnasio, biblioteca, salas de juego, petanca, parque infantil, capilla, wifi',h:'Habitaciones dobles'},
 {n:'La Plana (núcleo Castalia)',l:'Castellón',e:'ET',c:'B',g:'S/A',d:'Avda. Benicàssim 2, 12004',t:'964738471',m:'laplanareservas@et.mde.es',i:'Biblioteca, sala de juegos, wifi, lavandería con lavadora y secadora, jardín, terraza, piscina, jacuzzi, gimnasio',h:'21 dobles, 5 matrimonio'},
 {n:'El Baluarte',l:'Ferrol (A Coruña)',e:'ET',c:'B',g:'AD',d:'C/ Roi Xordo s/n, 15402',t:'981333026',m:'baluarte@et.mde.es',i:'Jardines, terraza, cafetería, comedor, aparcamiento, lavandería',h:'46 dobles, 1 doble accesible, 5 individuales'},
@@ -488,7 +490,7 @@ const R=[
 {n:'Rey Juan Carlos I',l:'Quart de Poblet (Valencia)',e:'ET',c:'A',g:'AD',d:'Avda. Comarques del País Valencià 2, 46930',t:'961534320',m:'rmdjuancarlos@et.mde.es',i:'Comedor, cafetería, sala office, sala de informática, piscinas, área de picnic, barbacoas, pistas de tenis, pádel y frontón, minigolf, aparcamiento, lavandería',h:'4 dobles superior, 2 individuales, 50 dobles (2 accesibles), 3 triples, 3 cuádruples, 8 matrimonio',o:'A 15 minutos de Valencia'},
 {n:'Virgen del Puerto',l:'Santoña (Cantabria)',e:'ET',c:'A',g:'AD',d:'Avda. Carrero Blanco 53, 39740',t:'942660150',t2:'942628578',m:'virgenpuerto@et.mde.es',i:'Comedor, cafetería, lavandería, aparcamiento, jardines, terraza, salas de reuniones y juegos, sala de TV, capilla, wifi',h:'25 dobles, 4 triples, 2 sencillas',o:'Residencia de acción social de descanso (RMASD)'},
 {n:'Paso Alto',l:'Santa Cruz de Tenerife',e:'ET',c:'A',g:'AD',d:'Avda. Anaga (Fco. La Roche) 4, 38001',t:'922596400',m:'rmasd_pasoalto@mde.es',i:'Salones y terrazas, piscinas (olímpica, recreativa y climatizada), actividades deportivas, gimnasio, lavadora y secadora, wifi',h:'14 triples, 12 dobles (1 accesible), 4 matrimonio, 4 dobles superior, 3 individuales',o:'Temporada alta todo el año'},
-{n:'San Hermenegildo',l:'Sevilla',e:'ET',c:'A',d:'Avda. de la Borbolla 2, 41004',t:'954420211',m:'maperreservashermenegildo@mde.es',i:'Comedor, terraza, office-cafetería, piscina, sala de juegos, sala de TV, capilla, biblioteca, wifi',h:'15 individuales con baño (autorizadas como residencia logística)',o:'Uso principal: estudiantes. También es residencia de descanso (categoría A, NT 02/26). En Sevilla, pedir primero a la RLM Virgen de los Reyes (SIGERES); si no hay plaza, Anexo III'},
+{n:'San Hermenegildo',l:'Sevilla',e:'ET',c:'A',av:'La web de DIAPER (consultada el 05/12/2026) indica que las instalaciones no están disponibles temporalmente por mantenimiento, con apertura prevista en 2026, y que es «solo uso logístico». Confirma con la residencia antes de pedirla como residencia de descanso.',d:'Avda. de la Borbolla 2, 41004',t:'954420211',m:'maperreservashermenegildo@mde.es',i:'Comedor, terraza, office-cafetería, piscina, sala de juegos, sala de TV, capilla, biblioteca, wifi',h:'15 individuales con baño (autorizadas como residencia logística)',o:'Uso principal: estudiantes. También es residencia de descanso (categoría A, NT 02/26). En Sevilla, pedir primero a la RLM Virgen de los Reyes (SIGERES); si no hay plaza, Anexo III'},
 {n:'Tramontana',l:'Sóller (Mallorca)',e:'AR',k:'RMDA',c:'C/D',d:'C/ Marina 64, 07108',t:'971631500',t2:'971638517',m:'reservas.residenciatramontana@mde.es',i:'Cafetería, restauración, lavandería, aparcamiento, wifi, piscina, gimnasio',h:'35 dobles, 1 individual, 1 adaptada',o:'Admite: Oficiales, Suboficiales y MPTM.'},
 {n:'Almirante Miranda',l:'Mahón (Menorca)',e:'AR',k:'RMDA',c:'C/D',d:'C/ Moll Cos Nou s/n, 07701',t:'971157541',t2:'971157542',m:'rmdaalmirantemiranda@mde.es',i:'Cafetería, aparcamiento, gimnasio, parque infantil, piscina, instalaciones deportivas, playa',h:'25: 23 dobles, 2 individuales',o:'Admite: Oficiales y Suboficiales.'},
 {n:'Llaúd',l:'Mahón (Menorca)',e:'AR',k:'RMDA',c:'D',d:'C/ Moll Cos Nou s/n, 07701',t:'971157541',t2:'971157542',m:'rmdaalmirantemiranda@mde.es',i:'Cafetería, aparcamiento, gimnasio, parque infantil, piscina, instalaciones deportivas, playa',h:'6 dobles',o:'Admite: MTMP.'},
@@ -524,9 +526,35 @@ const FI={'Armilla':'ea-armilla','El Prat':'ea-el-prat','Navío':'ar-navio','Gal
 R.forEach(r=>{if(FI[r.n])r.f='fichas/'+FI[r.n]+'.pdf'});
 const TV={'La Cortina':['Oficiales','981 369 620'],'El Montón':['Suboficiales','981 373 032'],'Galatea':['Oficiales y suboficiales',''],'Cristóbal Colón':['Oficiales y suboficiales','933 040 971'],'San Carlos':['Oficiales y suboficiales','956 880 400'],'El Castillito':['Marinería y tropa','956 593 074'],'Almirante Miranda':['Oficiales y suboficiales','971 157 541'],'Llaúd':['Marinería y tropa','971 157 541'],'Tramontana':['Oficiales, suboficiales y marinería permanente','971 631 500'],'La Muralla':['Oficiales y suboficiales','968 509 342'],'Ícue':['Marinería y tropa',''],'C. García Romeral':['Suboficiales','986 884 300'],'Javier Quiroga':['Oficiales','986 884 111']};
 R.forEach(r=>{if(r.e==='AR'&&TV[r.n])r.tv=TV[r.n]});
-const GV={'Archena':'D','Castañón de Mena (núcleo A)':'D','Castañón de Mena (núcleo B, Reyes Católicos)':'N','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'N','El Baluarte':'D','Fernando Primo de Rivera':'D','Fuerte Santiago':'D','Coronel Gallegos':'D','Héroes de Filipinas (núcleo El Soto)':'D','Héroes de Filipinas (núcleo San Antonio)':'N','La Cortadura':'D|El desayuno no es obligatorio del 1 al 15 de junio ni del 16 al 30 de septiembre.','La Plana (núcleo La Plana)':'D','La Plana (núcleo Castalia)':'N|No dispone de restauración; se puede usar la del núcleo La Plana.','Mahón':'D','Es Fortí':'N','Navacerrada':'N','Paso Alto':'N','Santa Bárbara':'D','Rey Juan Carlos I':'N|Solo fines de semana y festivos hay restauración; el resto, sin restauración.','Virgen del Puerto':'N'};
-R.forEach(r=>{if(r.e==='ET'&&GV[r.n]){const[a,b]=GV[r.n].split('|');r.gv=(a==='D'?'desayuno obligatorio.':'sin alimentación obligatoria.')+(b?' '+b:'')}});
+const GV={'Archena':'D','Castañón de Mena (núcleo A)':'D','Castañón de Mena (núcleo B, Reyes Católicos)':'N','Castañón de Mena (núcleo C, N.ª Sra. de Luján)':'N','El Baluarte':'D','Fernando Primo de Rivera':'D','Fuerte Santiago':'D','Coronel Gallegos':'D','Héroes de Filipinas (núcleo El Soto)':'D','Héroes de Filipinas (núcleo San Antonio)':'N','La Cortadura':'M|Del 1 de octubre al 30 de mayo: desayuno y comida o cena. Del 1 al 15 de junio y del 16 al 30 de septiembre: solo desayuno obligatorio.','La Plana (núcleo La Plana)':'D','La Plana (núcleo Castalia)':'N|No dispone de restauración; se puede usar la del núcleo La Plana.','Mahón':'D','Es Fortí':'N','Navacerrada':'N','Paso Alto':'N','Santa Bárbara':'D','Rey Juan Carlos I':'N|Solo fines de semana y festivos hay restauración; el resto, sin restauración.','Virgen del Puerto':'N'};
+R.forEach(r=>{if(r.e==='ET'&&GV[r.n]){const[a,b]=GV[r.n].split('|');r.gv=(a==='D'?'desayuno obligatorio.':a==='M'?'media pensión obligatoria.':'sin alimentación obligatoria.')+(b?' '+b:'')}});
 R.forEach(r=>{if(r.e==='ET')r.o='Admite: todos los usuarios (oficiales, suboficiales, tropa permanente, tropa con C.L.D. y con C.I.). '+(r.o||'')});
+/* Calendario 2026 de DIAPER (web, 05/12/2026): C cierre, P cierre parcial, S sin restauración, A temporada alta. Fechas MMDD. */
+const CALY=2026,CALG=[['0327','0406','A','Semana Santa'],['0616','0915','A','Verano']];
+const CAL={'La Cortadura':[['0126','0212','C'],['0213','0222','A','Carnaval'],['0424','0426','A','GP de motos'],['0509','0517','A','Feria del Caballo']],
+'Fernando Primo de Rivera':[['0119','0201','C'],['0424','0426','A','GP de motos'],['0509','0517','A','Feria del Caballo']],
+'Coronel Gallegos':[['0112','0309','P'],['0213','0217','A','Carnaval']],
+'Navacerrada':[['0101','0228','A','Temporada de esquí'],['1201','1231','A','Temporada de esquí']],
+'Rey Juan Carlos I':[['0313','0320','A','Fallas'],['0407','0421','C']],
+'Paso Alto':[['0101','1231','A','Todo el año']],
+'Archena':[['0101','0106','C'],['0824','1124','S','Fechas que pueden ampliarse'],['1221','1231','C']],
+'Castañón de Mena (núcleo A)':[['1116','1127','C']],
+'Castañón de Mena (núcleo B, Reyes Católicos)':[['0107','0331','P','Obras: solo el 50 % de las habitaciones'],['1102','1113','C']],
+'Castañón de Mena (núcleo C, N.ª Sra. de Luján)':[['0101','0614','C','Cierre de temporada'],['0916','1231','C','Cierre de temporada']],
+'Virgen del Puerto':[['0101','0107','C'],['1221','1231','C']],
+'Mahón':[['0201','0228','P']],
+'Mahón (núcleo San Felipe)':[['0101','0514','C','Salvo fines de semana, según disponibilidad'],['1016','1231','C','Salvo fines de semana, según disponibilidad']],
+'La Plana (núcleo La Plana)':[['1001','1231','C','Se usa el núcleo Castalia']]};
+const CALT={C:'Cerrada',P:'Cierre parcial',S:'Sin restauración',A:'Temporada alta'};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmd=x=>+x.slice(2)+' '+MES[+x.slice(0,2)-1];
+function calr(r){if(r.e!=='ET'||!(GV[r.n]||CAL[r.n]))return '';const own=CAL[r.n]||[],all=own.some(x=>x[3]==='Todo el año')?own:CALG.concat(own);
+  all.sort((a,b)=>a[0].localeCompare(b[0]));const d=new Date(),y=d.getFullYear(),hoy=String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const ya=all.filter(x=>y===CALY&&hoy>=x[0]&&hoy<=x[1]),pr=['C','P','S','A'];ya.sort((a,b)=>pr.indexOf(a[2])-pr.indexOf(b[2]));
+  const bd=ya.length?`<p class="obs"><span class="tag ${ya[0][2]==='A'?'al':'cl'}">${CALT[ya[0][2]]} ahora</span> hasta el ${fmd(ya[0][1])}${ya[0][3]?' · '+esc(ya[0][3]):''}${ya.slice(1).map(x=>' · '+CALT[x[2]].toLowerCase()+' hasta el '+fmd(x[1])).join('')}</p>`:'';
+  return bd+`<details class="det"><summary>Calendario ${CALY}${y>CALY?' (a la espera del de '+y+')':''}</summary><ul class="obs">${all.map(x=>`<li><b>${CALT[x[2]]}:</b> ${x[0]===x[1]?fmd(x[0]):'del '+fmd(x[0])+' al '+fmd(x[1])}${x[3]?' · '+esc(x[3]):''}</li>`).join('')}</ul><p class="obs">Fuente: web de DIAPER. Fechas «ambas inclusive» y sujetas a cambios: confirma con la residencia.</p></details>`}
+const PRE=new Date().getFullYear()>2026?' · últimos publicados':'';
+if(PRE)$$('summary').forEach(x=>{if(/^Precios 2026 \(€/.test(x.textContent))x.textContent=x.textContent.replace('Precios 2026','Precios 2026'+PRE)});
 const fbtn=f=>`<a class="btn" target="_blank" rel="noopener" href="${f}">Ficha</a>`;
 const N=[
 ['OM 13/2009, de 26 de marzo','Clasifica las residencias militares (ET, Armada, Aire), sus usuarios y precios. Distingue residencias de acción social (descanso, estudiantes) y de apoyo a la movilidad (ALM y RLM). Permite usar plazas libres de descanso como logísticas. Incluye también las residencias de atención a mayores (RMAM). Beneficiarios: cónyuge o pareja de hecho, cónyuge viudo e hijos menores de 25 años (o con discapacidad igual o superior al 33 %) con rentas brutas de hasta 8.000 € al año. Estancia en descanso: 10 o 15 días según la convocatoria. Deroga la OM 346/1998 (BOD 61, 30/03/2009).'],
@@ -568,7 +596,7 @@ function preciosET(r){const k=ETC[r.c];if(!k)return '';const rs=ETB.slice(0,k===
   let h=t('Descanso, temporada alta (€/día, sin IVA)',k,(b,e)=>b*Math.max(e,.75))+t('Descanso, temporada baja (€/día, sin IVA)',k,(b,e)=>b*Math.max(.75*e,.65));
   const u=RLMET[r.n];
   if(u){const m=u[0]==='C'?1:.8,tx=`Uso logístico (${u[1]} habitaciones, categoría ${u[0]})`;h+=t(tx+': transeúnte',m,(b,e)=>b*e)+t(tx+': permanente (−50 %)',m,(b,e)=>b*e*.5)}
-  return `<details class="det"><summary>Precios 2026 (Ejército de Tierra)</summary>${h}<p class="obs">Anexo V de la NT 02/26. Precios por habitación y día; más 10 % de IVA. Reducciones: suboficiales 20 % y tropa y marinería 40 %, con un máximo total del 25 % en temporada alta, 35 % en baja y 70 % en uso logístico (ya aplicado en las tablas). Familia numerosa (15 % o 25 %) cuenta dentro de esos topes. Las habitaciones de mayor capacidad y los apartamentos solo están en las residencias que los tengan.</p></details>`}
+  return `<details class="det"><summary>Precios 2026${PRE} (Ejército de Tierra)</summary>${h}<p class="obs">Anexo V de la NT 02/26. Precios por habitación y día; más 10 % de IVA. Reducciones: suboficiales 20 % y tropa y marinería 40 %, con un máximo total del 25 % en temporada alta, 35 % en baja y 70 % en uso logístico (ya aplicado en las tablas). Familia numerosa (15 % o 25 %) cuenta dentro de esos topes. Las habitaciones de mayor capacidad y los apartamentos solo están en las residencias que los tengan.</p></details>`}
 const EAH=[['Habitación doble',[17.07,14.51,13.87],[13.87,13.87,13.87],13.87],['Doble uso individual',[13.66,11.61,11.10],[11.10,11.10,11.10],11.10],['Habitación sencilla',[11.94,10.15,9.70],[9.70,9.70,9.70],9.70],['Cama supletoria',[2.98,2.54,2.42],[2.42,2.42,2.42],2.42]];
 const EAV=[['Vivienda 2 o 3 dorm.',[25.61,21.77,19.21],[20.49,17.41,16.65],16.65],['Vivienda 4 o más dorm.',[32.01,27.21,24.01],[25.61,21.77,20.81],20.81]];
 const EAR=[['Vivienda 4 personas',[20.49,17.41,15.36],[16.39,13.93,13.32],13.32],['Vivienda 6 personas',[25.61,21.77,19.21],[20.49,17.41,16.65],16.65]];
@@ -587,7 +615,7 @@ function precios(r){
     h+=cs.map(c=>`<p class="obs"><b>Residencia logística, cat. ${c} (€/día por habitación, sin IVA)</b></p><table class="pt"><tr><th>Habitación</th><th>Of. transeúnte</th><th>Sub.</th><th>Tropa</th></tr>${PR[c].map(x=>`<tr><td>${x[0]}</td>${x[1].map(v=>`<td>${f2(v)}</td>`).join('')}</tr>`).join('')}</table><table class="pt"><tr><th>Habitación</th><th>Of. permanente</th><th>Sub.</th><th>Tropa</th></tr>${PR[c].map(x=>`<tr><td>${x[0]}</td>${x[2].map(v=>`<td>${f2(v)}</td>`).join('')}</tr>`).join('')}</table>`).join('')+'<p class="obs">Transeúnte: comisión indemnizable o cursos con IRE superior al 40 %. Permanente (−50 %): comisión no indemnizable, cursos con IRE igual o inferior al 40 % o destinado en la localidad sin plaza de alojamiento logístico. Reducciones acumuladas: máximo 70 %.</p>'}
   if(/^ALA/.test(r.k||'')){
     h+=cs.map(c=>`<p class="obs"><b>Alojamiento logístico, cat. ${c} (€/día):</b> oficiales ${f2(PL[c][0])} · suboficiales ${f2(PL[c][1])} · tropa ${f2(PL[c][2])}</p>`).join('')}
-  return h?`<details class="det"><summary>Precios 2026</summary>${h}${tsea(r)}<p class="obs">Más 10 % de IVA. Las temporadas de descanso se fijan cada año para cada residencia según su ocupación histórica (alta: 75 % o más, sin reducción; media: del 50 % al 75 %, −10 %; baja: menos del 50 %, −25 %). Las fechas están en la ficha individual de cada residencia en intranet o internet. Estancia en descanso: de 1 a 15 días.</p></details>`:''}
+  return h?`<details class="det"><summary>Precios 2026${PRE}</summary>${h}${tsea(r)}<p class="obs">Más 10 % de IVA. Las temporadas de descanso se fijan cada año para cada residencia según su ocupación histórica (alta: 75 % o más, sin reducción; media: del 50 % al 75 %, −10 %; baja: menos del 50 %, −25 %). Las fechas están en la ficha individual de cada residencia en intranet o internet. Estancia en descanso: de 1 a 15 días.</p></details>`:''}
 const pmin=r=>{const c=(r.c||'').split('/').filter(x=>PD[x]);return c.length&&r.e==='AR'?Math.min(...c.map(x=>PD[x][2][3][2])):1e9};
 const SO={n:(a,b)=>a.n.localeCompare(b.n,'es'),l:(a,b)=>a.l.localeCompare(b.l,'es')||a.n.localeCompare(b.n,'es'),p:(a,b)=>pmin(a)-pmin(b)||a.n.localeCompare(b.n,'es')};
 let fo='';
@@ -595,12 +623,13 @@ function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 const EO=['ET','AR','EA'];const opn={};let fa='';const fb={AR:'',EA:''};
 const chip=(k,f,items,cur)=>`<div class="chips">${items.map(x=>`<button type="button"${x[0]===cur?' class="on"':''} data-k="${k}" data-f="${f}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
 const DEST=[['','Todos'],['O','Oficiales'],['S','Suboficiales'],['T','Tropa y marinería']];
-const TIPO=[['','Todos'],['R','Residencia logística'],['A','Alojamiento logístico']];
 const card=r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
   <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p><div class="meta"><span class="tag">${EJ[r.e]}</span>${r.k?`<span class="tag">${r.k}</span>`:''}${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
+  ${r.av?`<p class="obs"><span class="tag cl">Aviso</span> ${esc(r.av)}</p>`:''}
   ${r.o?`<p class="obs">${esc(r.o)}</p>`:''}
   ${r.tv?`<p class="obs"><b>Convocatoria de verano 2026:</b> ${esc(r.tv[0])}${r.tv[1]?' · tel. '+esc(r.tv[1]):''}</p>`:''}
   ${r.gv?`<p class="obs"><b>Fuera del 16 jun–15 sep:</b> ${esc(r.gv)}</p>`:''}
+  ${calr(r)}
   ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
   ${precios(r)}
   ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">${r.t2?'Llamar '+r.t:'Llamar'}</a>`:''}${r.t2?`<a class="btn" href="tel:${r.t2}">Llamar ${r.t2}</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">${r.m2?(r.ml||['Correo 1','Correo 2'])[0]:'Correo'}</a>`:''}${r.m2?`<a class="btn" href="mailto:${esc(r.m2)}">${(r.ml||['Correo 1','Correo 2'])[1]}</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}</div>`;
