@@ -500,8 +500,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.77';$('#ver').textContent=VERSION;
-const CAMBIOS=['Contador de visitas anónimo (Cloudflare, sin cookies ni datos personales) para saber cuánta gente usa la app.','La leyenda del mapa vuelve, más pequeña y en una línea: en cada pestaña solo enseña los colores que salen en ese mapa (por ejemplo, en Tierra solo Tierra; en Extranjero, Extranjero).'];
+const VERSION='1.78';$('#ver').textContent=VERSION;
+const CAMBIOS=['Para que tus propias visitas no cuenten en las estadísticas: pulsa 5 veces seguidas el número de versión de arriba (o añade ?yo a la dirección). Se repite igual para volver a contar.','Contador de visitas anónimo (Cloudflare, sin cookies ni datos personales) para saber cuánta gente usa la app.','La leyenda del mapa vuelve, más pequeña y en una línea: en cada pestaña solo enseña los colores que salen en ese mapa (por ejemplo, en Tierra solo Tierra; en Extranjero, Extranjero).'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -1203,6 +1203,24 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "118d5580bcf44861b6791769446e8b6f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics (no cuenta los dispositivos del propietario) -->
+<script>
+(function(){
+  var K='noContar',ls=window.localStorage,off=function(){try{return ls.getItem(K)==='1'}catch(e){return false}};
+  function poner(v){try{v?ls.setItem(K,'1'):ls.removeItem(K)}catch(e){}}
+  var q=location.search;
+  if(/[?&]yo=no\b/.test(q)){poner(false);alert('Este dispositivo vuelve a contar en las estadísticas.')}
+  else if(/[?&]yo\b/.test(q)){poner(true);alert('Este dispositivo ya no cuenta en las estadísticas.')}
+  var v=document.getElementById('ver'),n=0,t;
+  if(v)v.addEventListener('click',function(){
+    clearTimeout(t);t=setTimeout(function(){n=0},1500);
+    if(++n>=5){n=0;var x=!off();poner(x);alert(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
+  });
+  if(off())return;
+  var e=document.createElement('script');e.type='module';e.src='https://static.cloudflareinsights.com/beacon.min.js';
+  e.setAttribute('data-cf-beacon','{"token": "118d5580bcf44861b6791769446e8b6f"}');document.body.appendChild(e);
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
