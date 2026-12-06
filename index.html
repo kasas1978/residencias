@@ -500,8 +500,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.75';$('#ver').textContent=VERSION;
-const CAMBIOS=['El mapa ya no lleva el cuadro de colores (leyenda): ahora se ve el mapa entero, solo con los puntos de las residencias.'];
+const VERSION='1.76';$('#ver').textContent=VERSION;
+const CAMBIOS=['La leyenda del mapa vuelve, más pequeña y en una línea: en cada pestaña solo enseña los colores que salen en ese mapa (por ejemplo, en Tierra solo Tierra; en Extranjero, Extranjero).'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -1074,7 +1074,12 @@ let MAP=null,MLR=null,MLL=null,MA=[],ML=[];
 /* en la pestaña de un ejército (o ISFAS) el mapa enseña solo sus residencias; en las demás, todas */
 function mfil(){if(!MAP)return;const p=document.body.dataset.p,ok=m=>p==='EXT'?m._e==='EXT':m._e!=='EXT'&&(['ET','AR','EA','IS'].includes(p)?m._e===p:true);
   MLR.clearLayers();MLL.clearLayers();MA.forEach(m=>ok(m)&&MLR.addLayer(m));ML.forEach(m=>ok(m)&&MLL.addLayer(m));const lb=$('#mapl');if(lb)lb.closest('label').style.display=p==='EXT'?'none':'flex';
+  mley();
   const ps=MA.filter(ok).map(m=>m.getLatLng());if(ps.length)MAP.fitBounds(ps,{padding:[20,20],maxZoom:p==='EXT'?5:9})}
+/* leyenda: solo lo que se ve en el mapa de cada pestaña */
+let MLG=null;function mley(){if(!MLG)return;const p=document.body.dataset.p,it=p==='EXT'?[['#a855f7','Extranjero']]:(['ET','AR','EA','IS'].includes(p)?[p]:['ET','AR','EA','IS']).map(e=>[MCOL[e],EJN[e]]);if(p!=='EXT'&&$('#mapl').checked)it.push([MCOL.L,'Logística']);
+  MLG.innerHTML=it.map(x=>`<span style="white-space:nowrap"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${x[0]};margin-right:4px"></span>${x[1]}</span>`).join(' ')}
+const EJN={ET:'Tierra',AR:'Armada',EA:'Aire',IS:'ISFAS'};
 const ldf=(t,a)=>new Promise((ok,ko)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
 const MCOL={ET:'#22c55e',AR:'#3b82f6',EA:'#38bdf8',IS:'#f97316',L:'#9ca3af'};
 async function mapr(){if(MAP)return;try{await ldf('link',{rel:'stylesheet',href:'lib/leaflet/leaflet.css'});await ldf('script',{src:'lib/leaflet/leaflet.js'})}catch(e){$('#map').innerHTML='<p class="note" style="padding:12px">No se ha podido cargar el mapa. Comprueba la conexión.</p>';return}
@@ -1087,13 +1092,14 @@ async function mapr(){if(MAP)return;try{await ldf('link',{rel:'stylesheet',href:
   X.forEach(x=>{const c=XC[x[1]];if(!c)return;const q=encodeURIComponent((x[3]&&!/°/.test(x[3])?x[3]:x[1])+' '+x[2]+' '+x[0]);const m=mk(c,'#a855f7',7,`<b>${esc(x[1])}</b><br>${esc(x[2])} · ${esc(x[0])}${x[3]?'<br>'+esc(x[3]):''}<br><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir en Google Maps</a><br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>{go('EXT');$('#xq').value=x[1];xdraw()});m._e='EXT';MA.push(m)});
   MLR.addTo(MAP);MLL=L_.layerGroup();L.forEach(x=>{const p=pos(x[2]);if(p){const m=mk(p,MCOL.L,5,`<b>${esc(x[3])}</b><br>${esc(x[2])} · logística (${EJ[lej(x)]})<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verL(x));m._e=lej(x);ML.push(m)}});
   if($('#mapl').checked)MLL.addTo(MAP);
+  const lg=L_.control({position:'bottomleft'});lg.onAdd=()=>{const d=MLG=document.createElement('div');d.style.cssText='background:rgba(31,41,55,.85);color:#f9fafb;padding:3px 7px;border-radius:7px;font-size:11px;line-height:1.5;display:flex;flex-wrap:wrap;gap:2px 8px;max-width:70vw';return d};lg.addTo(MAP);
   mfil();}
 async function showMap(){await mapr();if(MAP)setTimeout(()=>MAP.invalidateSize(),60)}
 showMap();
 $$('input[type=search]').forEach(i=>{const w=document.createElement('div');w.className='sbx';i.before(w);w.append(i);const b=document.createElement('button');b.type='button';b.textContent='🔍 Buscar';w.append(b);
   const ir=()=>{i.dispatchEvent(new Event('input'));i.blur();const t=i.id==='gq'?$('#gres'):(w.parentElement.nextElementSibling||w);setTimeout(()=>t.scrollIntoView({block:'start',behavior:'smooth'}),150)};
   b.onclick=ir;i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ir()}})});
-$('#mapl').addEventListener('change',()=>{if(!MAP)return;$('#mapl').checked?MLL.addTo(MAP):MAP.removeLayer(MLL)});
+$('#mapl').addEventListener('change',()=>{if(!MAP)return;$('#mapl').checked?MLL.addTo(MAP):MAP.removeLayer(MLL);mley()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
 <!-- instalar-app -->
