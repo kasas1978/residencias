@@ -500,8 +500,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.72';$('#ver').textContent=VERSION;
-const CAMBIOS=['En «Cómo solicitar plaza» del Ejército de Tierra, al principio, se indica cuánto tardan en contestar a tu solicitud (3 días hábiles) y a las quejas (20 días hábiles), contados desde que envías la petición.','El mapa ahora enseña solo las residencias de la pestaña en la que estás (Tierra, Armada, Aire o ISFAS). En las demás pestañas se ven todas.','En la pestaña «Extranjero» ya no aparece el mapa de residencias.','El mapa de residencias está ahora encima de todas las secciones, siempre a la vista. Los buscadores tienen botón «Buscar»: al pulsarlo (o dar a Intro) se esconde el teclado y se muestran los resultados.','Pestaña «Más»: buscador de toda la app, favoritas, calendario de próximas fechas (con botón para añadirlas al calendario del móvil), calculadora de precio, mapa de residencias y descarga sin conexión por partes.','Botones «Favorita» y «Compartir» en cada residencia, y «Más cercanas primero» en Tierra, Armada y Aire.','Tierra: cada residencia de descanso avisa si está cerrada o en temporada alta hoy, y puedes ocultar las cerradas.','Aire: convocatoria de invierno 2026-2027 (Armilla, Navacerrada y Los Cogorros) y contacto de su Dirección de Asistencia al Personal.','La Cortadura: media pensión obligatoria fuera del verano. San Hermenegildo: aviso de uso solo logístico.','Nuevo formulario CLIMS de DIAPER (03/12/2026) y fecha de revisión en cada pestaña.'];
+const VERSION='1.73';$('#ver').textContent=VERSION;
+const CAMBIOS=['En la residencia Don Quijote (Madrid) se explica cómo pedirla: por correo electrónico, con los datos del titular, las fechas y los datos de los acompañantes.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -817,6 +817,7 @@ const lcard=x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p
   ${(()=>{const d=LD[x[2]+'|'+x[3]];return d?(d[0]?`<p class="obs"><b>Habitaciones:</b> ${esc(d[0])}</p>`:'')+(d[1]?`<p class="obs"><b>${d[0]?'Instalaciones':'Dirección'}:</b> ${esc(d[1])}</p>`:''):''})()}
   ${(c=>c?`<p class="obs"><b>Categoría:</b> ${c[0]} en uso principal · ${c[1]} como descanso</p>`:'')(RLCAT[x[2]+'|'+x[3]])}
   ${x[3]==='Alcázar'?'<p class="obs">Reserva: no más de 2 meses antes; motivos particulares, con 7 días de antelación. Impreso en Adobe Acrobat, se envía a reservasrmalcazar@mde.es (más de 6 beneficiarios: otra solicitud). Garaje: altura máxima 1,85 m.</p>':''}
+  ${x[3]==='Don Quijote'?'<p class="obs">Cómo pedirla: por correo electrónico a reservas_rm_donquijote@oc.mde.es, indicando los datos del titular, las fechas de entrada y salida y los datos de los acompañantes.</p>':''}
   <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[3]==='Alcázar'?fbtn('fichas/alcazar-solicitud-reserva.pdf').replace('>Ficha<','>Impreso de reserva<'):''}${(t=>(x[4]?[x[4]]:[]).concat(t||[]).map(n=>`<a class="btn" href="tel:${n}">${t?'Llamar '+n:'Llamar'}</a>`).join(''))(RLT2[x[2]+'|'+x[3]])}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">${LM2[x[2]+'|'+x[3]]?'Correo 1':'Correo'}</a>`:''}${LM2[x[2]+'|'+x[3]]?`<a class="btn" href="mailto:${esc(LM2[x[2]+'|'+x[3]])}">Correo 2</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[2])}">Mapa</a></div>${kmt(x[2])}<div class="acts">${favb('L|'+x[2]+'|'+x[3])}${shb('L|'+x[2]+'|'+x[3])}</div></div>`;
 function ldraw(k){
   if(!lst[k])return;
