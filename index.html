@@ -50,7 +50,7 @@
   .obs{color:var(--muted);font-size:.85rem;margin:6px 0}
   .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;text-decoration:none;font-size:.9rem}
-  a.lnk{color:var(--purple);font-weight:700}button.lnk{color:var(--ac);background:none;border:0;padding:0;margin-top:8px;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+  a.lnk{color:var(--purple);font-weight:700}#idxl h4{margin:12px 0 4px;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}#idxl h4:first-child{margin-top:6px}.ix{display:inline-block;background:var(--input);border:1px solid #4b5563;color:var(--text);border-radius:999px;padding:6px 11px;margin:3px 4px 3px 0;font:inherit;font-size:.85rem;cursor:pointer}button.lnk{color:var(--ac);background:none;border:0;padding:0;margin-top:8px;font:inherit;font-weight:700;cursor:pointer;text-align:left}
   .note{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.4}
   p,li{line-height:1.45;font-size:.95rem}
   ul{padding-left:20px;margin:6px 0}
@@ -467,6 +467,7 @@
   <section id="p-MAS" hidden>
     <div class="card"><label for="gq">🔎 Buscar en toda la app</label>
       <input id="gq" type="search" placeholder="Residencia, localidad o tema (p. ej. plazos)" autocomplete="off"><div id="gres"></div></div>
+    <div class="card" id="idx"><span class="title">📑 Índice de ayuda</span><div id="idxl"></div></div>
     <details class="ej" id="faq"><summary>❓ Preguntas frecuentes</summary>
     <div class="card">
       <details class="det"><summary>¿Cuánto tardan en contestar?</summary><div class="note">El plazo se cuenta desde que envías la solicitud, no desde la fecha de entrada.<ul><li><b>Tierra, descanso:</b> si es posible, máximo 3 días hábiles.</li><li><b>Tierra, logística (RLM):</b> 5 días en uso principal; como descanso, si es posible, 15 días antes de la entrada.</li><li><b>Guardia Civil (temporada no veraniega):</b> las peticiones se evalúan cada martes hábil.</li><li><b>Quejas y sugerencias en Tierra:</b> 20 días hábiles.</li><li><b>Armada, Aire e ISFAS:</b> no hemos encontrado un plazo de respuesta publicado; si tarda, llama a la residencia.</li></ul><button type="button" class="lnk" data-ir="ET" data-s="Cómo solicitar plaza">Ver en Tierra › Cómo solicitar plaza</button></div></details>
@@ -512,8 +513,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.79';$('#ver').textContent=VERSION;
-const CAMBIOS=['El buscador de la pestaña Más ahora busca también en las explicaciones: escribe, por ejemplo, «contestar», «plazo», «renuncia» o «perro» y te lleva al punto exacto.','Nuevo apartado «❓ Preguntas frecuentes» en la pestaña Más: cuánto tardan en contestar, antelación, renuncias, días de estancia, acompañantes, animales y otros Ejércitos.'];
+const VERSION='1.80';$('#ver').textContent=VERSION;
+const CAMBIOS=['Nuevo «📑 Índice de ayuda» en la pestaña Más: botones para ir directo a las dudas frecuentes, cómo pedir plaza en cada Ejército, quién puede ir, herramientas y normativa.','El buscador de la pestaña Más ahora busca también en las explicaciones: escribe, por ejemplo, «contestar», «plazo», «renuncia» o «perro» y te lleva al punto exacto.','Nuevo apartado «❓ Preguntas frecuentes» en la pestaña Más: cuánto tardan en contestar, antelación, renuncias, días de estancia, acompañantes, animales y otros Ejércitos.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -1019,7 +1020,7 @@ toolsr();
 const lej=x=>larm(x)?'AR':/^Aire/.test(x[7]||'')?'EA':'ET';
 function verR(r){const k=r.e;go(k);sub[k]=(k!=='AR'||tipo(r)==='D'||/RMDA/.test(r.k||''))?'D':'L';$('#q-'+k).value=r.n;draw(k);ldraw(k)}
 function verL(x){const k=lej(x);go(k);sub[k]='L';lst[k].c='';lst[k].u='';$('#q-'+k).value=x[3];draw(k);ldraw(k)}
-function verEl(t,el){go(t);if(['ET','AR','EA'].includes(t)&&el.closest('#lg-'+t)){sub[t]='L';draw(t);ldraw(t)}let d=el.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}setTimeout(()=>{el.scrollIntoView({block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2500)},50)}
+function verEl(t,el){go(t);if(['ET','AR','EA'].includes(t)&&el.closest('#lg-'+t)){sub[t]='L';draw(t);ldraw(t)}let d=el.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}setTimeout(()=>{el.scrollIntoView({block:el.tagName==='DETAILS'?'start':'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2500)},50)}
 let GR=[];
 function gsearch(){const q=norm($('#gq').value.trim());GR=[];
   if(q.length>=2){
@@ -1044,6 +1045,14 @@ function tsearch(q){const ws=q.split(/\s+/).filter(w=>w.length>=2).map(w=>w.leng
     const i=Math.max(0,n.indexOf(ws[0])-50),sn=(i?'…':'')+tx.slice(i,i+130)+(tx.length>i+130?'…':'');
     GR.push([h,PGN[t]+(sm&&sm.textContent!==h?' › '+sm.textContent:'')+(el.matches('summary')?' · apartado':' · '+sn),()=>verEl(t,el)])}))}
 $('#gq').addEventListener('input',gsearch);
+/* índice de ayuda: [grupo, [[pestaña, título del desplegable, texto del botón]...]] */
+const IDX=[['Dudas frecuentes',[['MAS','¿Cuánto tardan en contestar?','⏱️ Cuánto tardan'],['MAS','¿Con cuánta antelación puedo pedir plaza?','📆 Antelación'],['MAS','¿Cómo renuncio y qué pasa si lo hago tarde?','↩️ Renuncias'],['MAS','¿Cuántos días puedo quedarme?','🛏️ Días de estancia'],['MAS','¿Quién puede venir conmigo?','👨‍👩‍👧 Acompañantes'],['MAS','¿Puedo llevar a mi perro?','🐕 Animales'],['MAS','¿Puedo ir a residencias de otro Ejército?','🔀 Otro Ejército'],['MAS','No me contestan o quiero quejarme: ¿qué hago?','📣 Quejas']]],
+ ['Cómo pedir plaza',[['ET','Cómo solicitar plaza','Tierra'],['ET','Cómo funcionan las residencias logísticas (RLM)','Tierra logísticas'],['AR','Cómo solicitar plaza','Armada'],['EA','Cómo solicitar plaza','Aire'],['GC','Plazos y adjudicación','G. Civil'],['IS','Cómo solicitar, pagar y anular','ISFAS'],['EXT','Cómo funciona y cómo solicitar','Extranjero']]],
+ ['Quién puede ir',[['MAS','Quién puede usarlas','General'],['ET','Prioridades en residencias de descanso (IT 04/26)','Prioridades Tierra'],['ET','Tarjeta de identidad para hijos (18 a 25 años)','Hijos sin el titular'],['GC','Beneficiarios y condiciones','G. Civil'],['IS','Quién puede usarlas y prioridad','ISFAS']]],
+ ['Herramientas',[['MAS','📅 Próximas fechas y convocatorias','📅 Fechas'],['MAS','🧮 Calculadora de precio','🧮 Calculadora'],['MAS','📥 Guardar fichas sin conexión','📥 Sin conexión'],['MAS','Enlaces y régimen de alimentación','🔗 Enlaces y comidas']]],
+ ['Normativa',[['MAS','Normativa general','General'],['ET','Normativa de Ejército de Tierra','Tierra'],['AR','Normativa de Armada','Armada'],['EA','Normativa de Ejército del Aire y del Espacio','Aire']]]];
+$('#idxl').innerHTML=IDX.map(([g,it])=>'<h4>'+g+'</h4>'+it.map(([t,s,l])=>`<button type="button" class="ix" data-ir="${t}" data-s="${esc(s)}">${l}</button>`).join('')).join('');
+$('#idxl').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;const sm=$$('#p-'+b.dataset.ir+' summary').find(x=>x.textContent===b.dataset.s);if(sm)verEl(b.dataset.ir,sm.parentElement)});
 $('#faq').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;const sm=$$('#p-'+b.dataset.ir+' summary').find(x=>x.textContent===b.dataset.s);if(sm)verEl(b.dataset.ir,sm.parentElement)});
 $('#gres').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)GR[+b.dataset.g][2]()});
 
