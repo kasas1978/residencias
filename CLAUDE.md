@@ -27,3 +27,6 @@ Cola de reenvío (versión 1.84): si no hay conexión o falla el envío, la preg
 - Mapa: Leaflet en `lib/leaflet/`, servido desde la propia web; el fondo del mapa viene de OpenStreetMap.
 - Descarga sin conexión por partes (`OFF`): cada grupo lleva su lista de PDF y su tamaño en MB.
 - Sin ALM de Tierra ni ALA de la Armada (decisión del propietario). Chereguini se quitó en la 1.68.
+
+## Estilo de respuesta
+- No narres lo que vas haciendo durante la tarea: da solo el resultado final.
