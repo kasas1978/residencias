@@ -31,3 +31,6 @@ Cola de reenvío (versión 1.84): si no hay conexión o falla el envío, la preg
 ## Arranque más rápido (versión 1.90)
 - `chk()` (comprobación de versión) ya no se lanza al abrir: solo al volver a la app (`focus`, `pageshow`) y cada 5 min, y como mucho una vez por minuto (`chkT`). Antes bajaba `index.html` tres veces al arrancar.
 - El mapa se prepara con `requestIdleCallback(showMap,{timeout:2500})` (o `setTimeout` si no existe); mientras tanto `#map:empty::before` muestra «Cargando mapa…». No vuelvas a llamar a `showMap()` directamente al arrancar.
+
+## Contador de instalaciones (versión 1.91)
+GoatCounter (`kasas1978.goatcounter.com`), evento `instalacion-residencias`: se envía una vez al abrir la app instalada (`localStorage` `gcInstalada`). No cuenta los dispositivos con `noContar`.
