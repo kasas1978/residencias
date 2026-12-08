@@ -35,3 +35,6 @@ Cola de reenvío (versión 1.84): si no hay conexión o falla el envío, la preg
 ## Contador de instalaciones (versión 1.91) y visitas (1.92)
 Visitas: página `/residencias` en GoatCounter en cada apertura (además de Cloudflare).
 GoatCounter (`kasas1978.goatcounter.com`), evento `instalacion-residencias`: se envía una vez al abrir la app instalada (`localStorage` `gcInstalada`). No cuenta los dispositivos con `noContar`.
+
+## Contadores visibles (1.93)
+Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia.
