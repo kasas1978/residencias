@@ -19,6 +19,7 @@ Envía por fetch no-cors al formulario de Google común a las apps (cuenta de Gm
 `https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
 con `entry.372053091` = «Residencias FAS», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
 `window.abrirBuzon(texto)` abre la ventana con la pregunta ya escrita.
+Cola de reenvío (versión 1.84): si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión (`online`, al abrir la app y al volver a ella).
 
 ## Revisión 05/12/2026 (versión 1.68)
 - Calendario de Tierra (`CALY`, `CALG`, `CAL`): cierres y temporadas altas de 2026 según DIAPER. Cada año hay que cambiar `CALY` y las fechas.
