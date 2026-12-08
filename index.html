@@ -4,7 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Guía no oficial de las residencias militares de descanso (Tierra, Armada, Aire e ISFAS): precios, fechas, teléfonos, prioridades y mapa.">
-<title>Residencias FAS</title>
+<title>Residencias FAS · Guía de residencias militares de descanso</title>
+<link rel="canonical" href="https://residencias.appsfas.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apps FAS (no oficial)">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://residencias.appsfas.com/">
+<meta property="og:title" content="Residencias FAS: guía de residencias militares de descanso">
+<meta property="og:description" content="Precios, fechas, teléfonos, prioridades y mapa de las residencias militares de descanso (no oficial).">
+<meta property="og:image" content="https://residencias.appsfas.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Residencias FAS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Residencias FAS: guía de residencias militares de descanso">
+<meta name="twitter:description" content="Precios, fechas, teléfonos, prioridades y mapa de las residencias militares de descanso (no oficial).">
+<meta name="twitter:image" content="https://residencias.appsfas.com/og.jpg">
+
 <meta name="theme-color" content="#7e22ce">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -105,6 +121,7 @@
   #lgx{width:100%;margin-top:12px;background:var(--orange);color:#111;border:0;border-radius:12px;padding:12px;min-height:44px;font-weight:800;font-size:1rem;font-family:inherit;cursor:pointer}
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.xapp a{display:block;min-height:44px;padding:10px 12px;margin-top:8px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);text-decoration:none}.xapp a b{display:block}.xapp a small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}.xapp button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--orange);color:#1b1330;border:0;font:inherit;font-weight:800;cursor:pointer}.xapp p{margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -511,7 +528,8 @@
       <p>Fuera de la temporada estival (16 jun–15 sep), las residencias de Tierra tienen un régimen obligatorio: desayuno o ninguno (está en cada ficha, según DIAPER). Sujeto al contrato del servicio de alimentación.</p><p>El régimen indica qué comidas incluye la estancia:</p><p><b>AD</b> alojamiento y desayuno · <b>MP</b> media pensión (desayuno y una comida) · <b>S/A</b> sin alimentación. Las residencias sin etiqueta no tienen el dato; consúltalo en la convocatoria o llamando a la residencia.</p></div>
     </details>
   </section>
-  <div class="card aviso" id="leg"><span class="title">Aviso legal</span><div class="note" style="margin-top:0">Información orientativa y no oficial. El autor no se hace responsable de errores, omisiones o cambios posteriores. Prevalece siempre lo que indiquen las residencias, la normativa vigente (OM 13/2009, OM 45/2022 y demás) y la web oficial de DIAPER. <a class="lnk" href="#" id="legm">Ver aviso completo</a></div></div>
+  <div class="card xapp" id="xapp"><span class="title">📲 Comparte la app</span><p class="note">Si te ha servido, mándasela a un compañero.</p><button type="button" data-share data-title="Residencias FAS" data-text="Residencias FAS: precios, fechas, teléfonos y mapa de las residencias militares de descanso. App no oficial." data-url="https://residencias.appsfas.com/">↗ Compartir app</button><span class="title" style="margin-top:16px">Más apps para militares</span><a href="https://conciliacion.appsfas.com/"><b>👪 Guía Conciliación</b><small>Permisos, reducciones, descansos y calculadoras</small></a><a href="https://desvinculacion.appsfas.com/"><b>📝 Guía Desvinculación</b><small>Pasos, plazos, dinero y papeles al terminar el compromiso</small></a><a href="https://compensacion.appsfas.com/"><b>💶 Compensación económica</b><small>Cuantía por cambio de destino (INVIED)</small></a><a href="https://appsfas.com/"><b>📱 Todas las apps</b><small>appsfas.com</small></a></div>
+<div class="card aviso" id="leg"><span class="title">Aviso legal</span><div class="note" style="margin-top:0">Información orientativa y no oficial. El autor no se hace responsable de errores, omisiones o cambios posteriores. Prevalece siempre lo que indiquen las residencias, la normativa vigente (OM 13/2009, OM 45/2022 y demás) y la web oficial de DIAPER. <a class="lnk" href="#" id="legm">Ver aviso completo</a></div></div>
 <p id="vis" class="note" hidden style="text-align:center;opacity:.8;margin:6px 0 0"></p>
 </main>
 <div id="lgo" hidden role="dialog" aria-modal="true" aria-label="Aviso legal"><div id="lgb"><h2>Aviso importante</h2>
@@ -521,8 +539,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.94';$('#ver').textContent=VERSION;
-const CAMBIOS=['El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Las visitas se cuentan también de forma anónima.','La app cuenta de forma anónima cuántos dispositivos la tienen instalada, sin datos personales.','La app abre más rápido: el mapa se prepara cuando la página ya está lista y se comprueban las actualizaciones una sola vez en lugar de tres.','Pequeños ajustes internos: la web ya lleva una descripción para que los buscadores la presenten mejor.','Los avisos cortos («Fichas guardadas sin conexión», «Recordatorio descargado», problemas con la ubicación) salen ahora arriba como un cartelito que se quita solo, en vez de una ventana que hay que cerrar.','En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
+const VERSION='1.95';$('#ver').textContent=VERSION;
+const CAMBIOS=['Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la página.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Las visitas se cuentan también de forma anónima.','La app cuenta de forma anónima cuántos dispositivos la tienen instalada, sin datos personales.','La app abre más rápido: el mapa se prepara cuando la página ya está lista y se comprueban las actualizaciones una sola vez en lugar de tres.','Pequeños ajustes internos: la web ya lleva una descripción para que los buscadores la presenten mejor.','Los avisos cortos («Fichas guardadas sin conexión», «Recordatorio descargado», problemas con la ubicación) salen ahora arriba como un cartelito que se quita solo, en vez de una ventana que hay que cerrar.','En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -1341,6 +1359,14 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
     if(!j||!j.count)return;D[k]=j.count;try{localStorage.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})}
   pinta();pide('%2Fresidencias','v','gcVisitas');pide('instalacion-residencias','i','gcInst');
 })();
+</script>
+<script>
+/* Compartir app: menú nativo del móvil; si no existe, copia el enlace */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-share]');if(!b)return;
+  var u=b.getAttribute('data-url'),t=b.getAttribute('data-text'),n=b.getAttribute('data-title');
+  if(navigator.share){navigator.share({title:n,text:t,url:u}).catch(function(){});return}
+  var ok=function(){if(window.toast)window.toast('Enlace copiado. Ya puedes pegarlo donde quieras.','success',0,alert);else alert('Enlace copiado: '+u)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('Copia el enlace:',u)})}else prompt('Copia el enlace:',u)});
 </script>
 </body>
 </html>
