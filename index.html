@@ -518,8 +518,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.87';$('#ver').textContent=VERSION;
-const CAMBIOS=['En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
+const VERSION='1.88';$('#ver').textContent=VERSION;
+const CAMBIOS=['Los avisos cortos («Fichas guardadas sin conexión», «Recordatorio descargado», problemas con la ubicación) salen ahora arriba como un cartelito que se quita solo, en vez de una ventana que hay que cerrar.','En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -992,7 +992,7 @@ async function offdl(ix){if(!('caches' in window))return;const gs=ix==='all'?OFF
   const u=gs.flatMap(g=>g[1]),c=await caches.open('residencias-v31'),m=$('#offm');let n=0,e=0;$$('#offw button').forEach(x=>x.disabled=true);
   for(const x of u){try{const r=await fetch(x);if(r.ok)await c.put(x,r);else e++}catch(_){e++}n++;m.textContent='Descargando '+n+'/'+u.length+'…'}
   if(!e){gs.forEach(g=>OFD[g[0]]=1);try{localStorage.setItem('resoff',JSON.stringify(OFD))}catch(_){}}
-  offr();$('#offm').textContent=e?('Guardadas con '+e+' errores. Vuelve a intentarlo.'):'✔ Fichas guardadas sin conexión.'}
+  offr();$('#offm').textContent='';if(e)toast('Guardadas con '+e+(e===1?' error':' errores')+'. Vuelve a intentarlo.','error',0,t=>$('#offm').textContent=t);else toast('Fichas guardadas sin conexión.','success',0,t=>$('#offm').textContent='✔ '+t)}
 offr();$('#offw').addEventListener('click',e=>{const b=e.target.closest('[data-off]');if(b)offdl(b.dataset.off)});
 
 /* ---------- favoritas y compartir ---------- */
@@ -1017,8 +1017,8 @@ EO.forEach(k=>$('#tl-'+k).addEventListener('click',e=>{
   if(e.target.closest('[data-abi]')){soloAb=!soloAb;redraw();return}
   if(!e.target.closest('[data-geo]'))return;
   if(geo){geo=null;redraw();return}
-  if(!navigator.geolocation){alert('Tu navegador no permite saber tu ubicación.');return}
-  navigator.geolocation.getCurrentPosition(p=>{geo=[p.coords.latitude,p.coords.longitude];redraw()},()=>alert('No se ha podido obtener tu ubicación. Revisa el permiso de ubicación del navegador.'),{maximumAge:600000,timeout:15000})}));
+  if(!navigator.geolocation){toast('Tu navegador no permite saber tu ubicación.','error',0,alert);return}
+  navigator.geolocation.getCurrentPosition(p=>{geo=[p.coords.latitude,p.coords.longitude];redraw()},()=>toast('No se ha podido obtener tu ubicación. Revisa el permiso de ubicación del navegador.','error',0,alert),{maximumAge:600000,timeout:15000})}));
 toolsr();
 
 /* ---------- buscador general ---------- */
@@ -1082,7 +1082,7 @@ function calvr(){const h=new Date().toISOString().slice(0,10),it=CV.filter(c=>c[
   `<div class="card aviso"><span class="title">Pendientes de publicar</span><ul>${CVP.map(c=>`<li><b>${esc(c[0])}:</b> ${esc(c[1])}</li>`).join('')}</ul><div class="note">Fechas tomadas de las convocatorias y webs oficiales. Confírmalas siempre antes de organizarte.</div></div>`}
 function ics(c){const d=x=>x.replace(/-/g,''),q=x=>x.replace(/[\\,;]/g,m=>'\\'+m),e=new Date(c[1]+'T12:00:00');e.setDate(e.getDate()+1);
   const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Residencias FAS//ES','BEGIN:VEVENT','UID:'+d(c[0])+'-'+c[2].replace(/[^A-Za-z0-9]/g,'')+'@residencias.appsfas.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+d(c[0]),'DTEND;VALUE=DATE:'+e.getFullYear()+String(e.getMonth()+1).padStart(2,'0')+String(e.getDate()).padStart(2,'0'),'SUMMARY:'+q(c[2]),'DESCRIPTION:'+q(c[3]),'END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='residencias-'+d(c[0])+'.ics';document.body.appendChild(a);a.click();a.remove()}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='residencias-'+d(c[0])+'.ics';document.body.appendChild(a);a.click();a.remove();toast('Recordatorio descargado. Ábrelo para añadirlo a tu calendario.','success',4500)}
 $('#calv').addEventListener('click',e=>{const b=e.target.closest('[data-ics]');if(b){ics(CV[+b.dataset.ics]);return}const v=e.target.closest('[data-cvt]');if(v)go(v.dataset.cvt)});
 calvr();
 
@@ -1272,18 +1272,45 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
+<!-- avisos breves (Notyf, MIT): se cargan la primera vez que hacen falta -->
+<script>
+(function(){
+  var P=null;
+  function carga(){
+    if(P)return P;
+    P=new Promise(function(ok,ko){
+      var st=document.createElement('style');
+      st.textContent='.notyf{padding-top:max(16px,env(safe-area-inset-top));font-family:inherit}.notyf__message{font-size:15px;font-weight:600;line-height:1.35}@media (prefers-reduced-motion:reduce){.notyf__toast,.notyf__ripple,.notyf__wrapper{animation:none!important;transition:none!important}}';
+      var l=document.createElement('link');l.rel='stylesheet';l.href='lib/notyf/notyf.min.css';
+      var s=document.createElement('script');s.src='lib/notyf/notyf.min.js';
+      s.onload=function(){try{ok(new Notyf({duration:3500,ripple:false,dismissible:true,position:{x:'center',y:'top'},types:[
+        {type:'success',background:'#166534',icon:false},
+        {type:'error',background:'#991b1b',icon:false,duration:6000},
+        {type:'info',background:'#1f2937',icon:false}]}))}catch(e){ko(e)}};
+      s.onerror=ko;document.head.appendChild(st);document.head.appendChild(l);document.head.appendChild(s);
+    });
+    P.catch(function(){P=null});
+    return P;
+  }
+  /* toast(texto, 'success'|'error'|'info', milisegundos, qué hacer si no cargan los avisos) */
+  window.toast=function(texto,tipo,ms,alt){
+    carga().then(function(n){var o={type:tipo||'success',message:texto};if(ms)o.duration=ms;n.open(o)},function(){if(alt)alt(texto)});
+  };
+  window.avisoApp=function(t){window.toast(t,'info',4000,function(x){alert(x)})};
+})();
+</script>
 <!-- Cloudflare Web Analytics (no cuenta los dispositivos del propietario) -->
 <script>
 (function(){
   var K='noContar',ls=window.localStorage,off=function(){try{return ls.getItem(K)==='1'}catch(e){return false}};
   function poner(v){try{v?ls.setItem(K,'1'):ls.removeItem(K)}catch(e){}}
   var q=location.search;
-  if(/[?&]yo=no\b/.test(q)){poner(false);alert('Este dispositivo vuelve a contar en las estadísticas.')}
-  else if(/[?&]yo\b/.test(q)){poner(true);alert('Este dispositivo ya no cuenta en las estadísticas.')}
+  if(/[?&]yo=no\b/.test(q)){poner(false);avisoApp('Este dispositivo vuelve a contar en las estadísticas.')}
+  else if(/[?&]yo\b/.test(q)){poner(true);avisoApp('Este dispositivo ya no cuenta en las estadísticas.')}
   var v=document.getElementById('ver'),n=0,t;
   if(v)v.addEventListener('click',function(){
     clearTimeout(t);t=setTimeout(function(){n=0},1500);
-    if(++n>=5){n=0;var x=!off();poner(x);alert(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
+    if(++n>=5){n=0;var x=!off();poner(x);avisoApp(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
   });
   if(off())return;
   var e=document.createElement('script');e.type='module';e.src='https://static.cloudflareinsights.com/beacon.min.js';
