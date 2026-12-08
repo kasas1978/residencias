@@ -27,3 +27,7 @@ Cola de reenvío (versión 1.84): si no hay conexión o falla el envío, la preg
 - Mapa: Leaflet en `lib/leaflet/`, servido desde la propia web; el fondo del mapa viene de OpenStreetMap.
 - Descarga sin conexión por partes (`OFF`): cada grupo lleva su lista de PDF y su tamaño en MB.
 - Sin ALM de Tierra ni ALA de la Armada (decisión del propietario). Chereguini se quitó en la 1.68.
+
+## Arranque más rápido (versión 1.90)
+- `chk()` (comprobación de versión) ya no se lanza al abrir: solo al volver a la app (`focus`, `pageshow`) y cada 5 min, y como mucho una vez por minuto (`chkT`). Antes bajaba `index.html` tres veces al arrancar.
+- El mapa se prepara con `requestIdleCallback(showMap,{timeout:2500})` (o `setTimeout` si no existe); mientras tanto `#map:empty::before` muestra «Cargando mapa…». No vuelvas a llamar a `showMap()` directamente al arrancar.
