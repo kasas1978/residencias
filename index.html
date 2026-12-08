@@ -518,8 +518,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.85';$('#ver').textContent=VERSION;
-const CAMBIOS=['Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
+const VERSION='1.86';$('#ver').textContent=VERSION;
+const CAMBIOS=['«Pregúntanos» avisa de que, sin correo, no podemos contestarte por email.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -1212,7 +1212,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
     '<div class="bzaj-hd"><h2 id="bzaj-t">💬 Pregúntanos</h2><button type="button" class="bzaj-x" aria-label="Cerrar">✕</button></div>'+
     '<p>¿No encuentras lo que buscas? Escríbenos tu duda y te responderemos lo antes posible. Las preguntas que se repitan las añadiremos a la app.</p>'+
     '<label class="bzaj-l">Tu pregunta<textarea id="bzaj-q" maxlength="1500" required placeholder="Escribe tu duda con tus palabras"></textarea></label>'+
-    '<label class="bzaj-l">Correo para contestarte (opcional)<input id="bzaj-m" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></label>'+
+    '<label class="bzaj-l">Correo para contestarte (opcional; sin correo no podremos responderte por email)<input id="bzaj-m" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></label>'+
     '<label class="bzaj-ck"><input type="checkbox" id="bzaj-ok"><span>He leído el aviso de abajo.</span></label>'+
     '<p class="bzaj-note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Tu pregunta se envía a un formulario de Google de los responsables de la app; si no hay cobertura, se guarda en tu móvil hasta poder enviarla. Es una app informativa y no oficial.</p>'+
     '<button type="submit" class="bzaj-send">Enviar pregunta</button><p class="bzaj-msg" role="status" aria-live="polite"></p></form>';
