@@ -518,8 +518,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.86';$('#ver').textContent=VERSION;
-const CAMBIOS=['«Pregúntanos» avisa de que, sin correo, no podemos contestarte por email.'];
+const VERSION='1.87';$('#ver').textContent=VERSION;
+const CAMBIOS=['En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -1123,15 +1123,18 @@ let MLG=null;function mley(){if(!MLG)return;const p=document.body.dataset.p,it=p
 const EJN={ET:'Tierra',AR:'Armada',EA:'Aire',IS:'ISFAS'};
 const ldf=(t,a)=>new Promise((ok,ko)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
 const MCOL={ET:'#22c55e',AR:'#3b82f6',EA:'#38bdf8',IS:'#f97316',L:'#9ca3af'};
-async function mapr(){if(MAP)return;try{await ldf('link',{rel:'stylesheet',href:'lib/leaflet/leaflet.css'});await ldf('script',{src:'lib/leaflet/leaflet.js'})}catch(e){$('#map').innerHTML='<p class="note" style="padding:12px">No se ha podido cargar el mapa. Comprueba la conexión.</p>';return}
+async function mapr(){if(MAP)return;try{await ldf('link',{rel:'stylesheet',href:'lib/leaflet/leaflet.css'});await ldf('script',{src:'lib/leaflet/leaflet.js'});await ldf('link',{rel:'stylesheet',href:'lib/markercluster/MarkerCluster.css'});await ldf('link',{rel:'stylesheet',href:'lib/markercluster/MarkerCluster.Default.css'});await ldf('script',{src:'lib/markercluster/leaflet.markercluster.js'})}catch(e){$('#map').innerHTML='<p class="note" style="padding:12px">No se ha podido cargar el mapa. Comprueba la conexión.</p>';return}
   const L_=window.L;MAP=L_.map('map');L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(MAP);
   const used={},pos=l=>{const c=COORD[l];if(!c)return null;const n=used[l]=(used[l]||0)+1;return [c[0]+(n-1)*.012,c[1]+(n-1)*.012]};
   const mk=(p,col,rad,html,f)=>{const m=L_.circleMarker(p,{radius:rad,color:'#111827',weight:1,fillColor:col,fillOpacity:.95}).bindPopup(html);m.on('popupopen',ev=>{const b=ev.popup.getElement().querySelector('button');if(b)b.onclick=f});return m};
-  MLR=L_.layerGroup();MA=[];ML=[];
-  R.forEach(r=>{const p=pos(r.l);if(!p)return;{const m=mk(p,MCOL[r.e],8,`<b>${esc(r.n)}</b><br>${esc(r.l)} · ${EJ[r.e]}<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verR(r));m._e=r.e;MA.push(m)}});
-  [['Residencia «Jorge Juan»','Alicante'],['Centro residencial «Gutiérrez Mellado»','Benidorm']].forEach(x=>{const p=pos(x[1]);const m=mk(p,MCOL.IS,8,`<b>${x[0]}</b><br>${x[1]} · ISFAS<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>go('IS'));m._e='IS';MA.push(m)});
+  const CG=()=>L_.markerClusterGroup({maxClusterRadius:35,showCoverageOnHover:false,spiderfyOnMaxZoom:true});
+  /* «Cómo llegar»: abre OpenStreetMap o Google Maps con las coordenadas de COORD (aproximadas, de la localidad) */
+  const cll=l=>{const c=COORD[l];if(!c)return'';const t=c[0]+','+c[1];return `<br><span style="font-size:12px">Cómo llegar (zona de ${esc(l)}): <a class="lnk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?route=%3B${t}">OpenStreetMap</a> · <a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${t}">Google Maps</a></span>`};
+  MLR=CG();MA=[];ML=[];
+  R.forEach(r=>{const p=pos(r.l);if(!p)return;{const m=mk(p,MCOL[r.e],8,`<b>${esc(r.n)}</b><br>${esc(r.l)} · ${EJ[r.e]}${cll(r.l)}<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verR(r));m._e=r.e;MA.push(m)}});
+  [['Residencia «Jorge Juan»','Alicante'],['Centro residencial «Gutiérrez Mellado»','Benidorm']].forEach(x=>{const p=pos(x[1]);const m=mk(p,MCOL.IS,8,`<b>${x[0]}</b><br>${x[1]} · ISFAS${cll(x[1])}<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>go('IS'));m._e='IS';MA.push(m)});
   X.forEach(x=>{const c=XC[x[1]];if(!c)return;const q=encodeURIComponent((x[3]&&!/°/.test(x[3])?x[3]:x[1])+' '+x[2]+' '+x[0]);const m=mk(c,'#a855f7',7,`<b>${esc(x[1])}</b><br>${esc(x[2])} · ${esc(x[0])}${x[3]?'<br>'+esc(x[3]):''}<br><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir en Google Maps</a><br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>{go('EXT');$('#xq').value=x[1];xdraw()});m._e='EXT';MA.push(m)});
-  MLR.addTo(MAP);MLL=L_.layerGroup();L.forEach(x=>{const p=pos(x[2]);if(p){const m=mk(p,MCOL.L,5,`<b>${esc(x[3])}</b><br>${esc(x[2])} · logística (${EJ[lej(x)]})<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verL(x));m._e=lej(x);ML.push(m)}});
+  MLR.addTo(MAP);MLL=CG();L.forEach(x=>{const p=pos(x[2]);if(p){const m=mk(p,MCOL.L,5,`<b>${esc(x[3])}</b><br>${esc(x[2])} · logística (${EJ[lej(x)]})${cll(x[2])}<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verL(x));m._e=lej(x);ML.push(m)}});
   if($('#mapl').checked)MLL.addTo(MAP);
   const lg=L_.control({position:'bottomleft'});lg.onAdd=()=>{const d=MLG=document.createElement('div');d.style.cssText='background:rgba(31,41,55,.85);color:#f9fafb;padding:3px 7px;border-radius:7px;font-size:11px;line-height:1.5;display:flex;flex-wrap:wrap;gap:2px 8px;max-width:70vw';return d};lg.addTo(MAP);
   mfil();}
