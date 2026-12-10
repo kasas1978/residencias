@@ -10,7 +10,7 @@ PWA estática en GitHub Pages: se publica sola al subir a `main`. No es oficial.
 
 ## En cada versión nueva
 1. Subir `const VERSION='1.xx'` en index.html y `const C='residencias-vNN'` en `sw.js`.
-2. Poner lo nuevo en `const CAMBIOS=[...]` (se enseña una vez al actualizar).
+2. Poner lo nuevo al principio de `const CAMBIOS=[...]`: tras actualizar solo se enseña `CAMBIOS[0]` (versión 1.103, para que el aviso sea corto).
 3. Probar y pedir confirmación antes de publicar.
 
 ## Buzón «Pregúntanos» (04/12/2026, versión 1.67)
