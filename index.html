@@ -114,6 +114,14 @@
   .seg button{flex:1;min-height:58px;border-radius:12px;border:2px solid #4b5563;background:var(--input);color:var(--text);font:800 1rem Inter,system-ui,sans-serif;line-height:1.25;cursor:pointer;padding:8px 6px}
   .seg button small{display:block;font-weight:700;color:var(--muted);font-size:.8rem}
   .seg button.on{background:var(--ac);border-color:var(--ac)}.seg button.on small{color:#fff}
+  #cpx[data-a=ET]{--ac:#15803d}#cpx[data-a=AR]{--ac:#2563eb}#cpx[data-a=EA]{--ac:#0284c7}
+  #cpx .cs{font-weight:800;font-size:1rem;margin:16px 0 4px;color:var(--text)}
+  #cpx .pas{counter-reset:p;list-style:none;padding:0;margin:8px 0}
+  #cpx .pas li{counter-increment:p;position:relative;padding:0 0 10px 38px;line-height:1.4}
+  #cpx .pas li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+  #cpx .pec{margin:6px 0 0;padding-left:20px;line-height:1.4}
+  #cpx .rr{border-top:1px solid #374151;padding:10px 0}#cpx .rr b{display:block}
+  .como{font-size:.85rem}
   body[data-p=EA] .chips button.on,body[data-p=EA] .tools button.on,body[data-p=EA] .seg button.on{background:#0369a1;border-color:#0369a1}
   #lgo{position:fixed;inset:0;z-index:10000;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
   #lgb{background:var(--card);border:2px solid var(--orange);border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto;padding:18px}
@@ -491,6 +499,11 @@
   <section id="p-MAS" hidden>
     <div class="card"><label for="gq">🔎 Buscar en toda la app</label>
       <input id="gq" type="search" placeholder="Residencia, localidad o tema (p. ej. plazos)" autocomplete="off"><div id="gres"></div></div>
+    <details class="ej" id="cpx" data-a="ET" open><summary>📝 Cómo se piden las residencias</summary>
+    <div class="card"><p class="note" style="margin:0 0 10px">Elige tu Ejército. Cada uno tiene sus pasos, sus peculiaridades y, al final, lo propio de cada residencia.</p>
+    <div class="seg" id="cpx-seg"><button type="button" data-a="ET" class="on">🪖 Tierra</button><button type="button" data-a="AR">⚓ Armada</button><button type="button" data-a="EA">✈️ Aire</button></div>
+    <div id="cpx-b"></div></div>
+    </details>
     <div class="card" id="idx"><span class="title">📑 Índice de ayuda</span><div id="idxl"></div></div>
     <details class="ej" id="faq"><summary>❓ Preguntas frecuentes</summary>
     <div class="card">
@@ -539,8 +552,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.97';$('#ver').textContent=VERSION;
-const CAMBIOS=['Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la página.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Las visitas se cuentan también de forma anónima.','La app cuenta de forma anónima cuántos dispositivos la tienen instalada, sin datos personales.','La app abre más rápido: el mapa se prepara cuando la página ya está lista y se comprueban las actualizaciones una sola vez en lugar de tres.','Pequeños ajustes internos: la web ya lleva una descripción para que los buscadores la presenten mejor.','Los avisos cortos («Fichas guardadas sin conexión», «Recordatorio descargado», problemas con la ubicación) salen ahora arriba como un cartelito que se quita solo, en vez de una ventana que hay que cerrar.','En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
+const VERSION='1.98';$('#ver').textContent=VERSION;
+const CAMBIOS=['Nuevo apartado «📝 Cómo se piden las residencias» en la pestaña Más: pasos, peculiaridades de cada Ejército (Tierra, Armada y Aire) y de cada residencia. Además, cada ficha tiene ahora su «Cómo pedirla».','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la página.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Las visitas se cuentan también de forma anónima.','La app cuenta de forma anónima cuántos dispositivos la tienen instalada, sin datos personales.','La app abre más rápido: el mapa se prepara cuando la página ya está lista y se comprueban las actualizaciones una sola vez en lugar de tres.','Pequeños ajustes internos: la web ya lleva una descripción para que los buscadores la presenten mejor.','Los avisos cortos («Fichas guardadas sin conexión», «Recordatorio descargado», problemas con la ubicación) salen ahora arriba como un cartelito que se quita solo, en vez de una ventana que hay que cerrar.','En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -706,6 +719,7 @@ function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 const EO=['ET','AR','EA'];const opn={};let fa='';const fb={AR:'',EA:''};
 const chip=(k,f,items,cur)=>`<div class="chips">${items.map(x=>`<button type="button"${x[0]===cur?' class="on"':''} data-k="${k}" data-f="${f}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
 const DEST=[['','Todos'],['O','Oficiales'],['S','Suboficiales'],['T','Tropa y marinería']];
+const COMO={ET:'Verano: sorteo o petición directa, según la convocatoria. Resto del año: por OLIMPO (con intranet) o por la app de DIAPER o correo a esta residencia con el Anexo III (sin intranet).',AR:'Verano: convocatoria estival de la Armada. Resto del año: impreso de la Armada, enviado al director de esta residencia entre 1 mes y 48 horas antes.',EA:'Directamente a esta residencia (teléfono o correo), por orden de llegada: hasta 1 mes antes (10 días si no eres de su categoría) y mínimo 48 horas. En invierno, convocatoria centralizada de la DAP.'};
 const card=r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>${r.c?`<span class="pts">Cat. ${r.c}</span>`:''}</div>
   <p class="loc">${esc(r.l)}${r.d?' · '+esc(r.d):''}</p>${kmt(r.l)}<div class="meta"><span class="tag">${EJ[r.e]}</span>${r.k?`<span class="tag">${r.k}</span>`:''}${r.g?`<span class="tag">${esc(RG[r.g]||r.g)}</span>`:''}</div>
   ${r.av?`<p class="obs"><span class="tag cl">Aviso</span> ${esc(r.av)}</p>`:''}
@@ -713,6 +727,7 @@ const card=r=>`<div class="card"><div class="row"><p class="nm">${esc(r.n)}</p>$
   ${r.tv?`<p class="obs"><b>Convocatoria de verano 2026:</b> ${esc(r.tv[0])}${r.tv[1]?' · tel. '+esc(r.tv[1]):''}</p>`:''}
   ${r.gv?`<p class="obs"><b>Fuera del 16 jun–15 sep:</b> ${esc(r.gv)}</p>`:''}
   ${calr(r)}
+  ${COMO[r.e]?`<details class="det"><summary>Cómo pedirla</summary><p class="obs como">${COMO[r.e]}</p><button type="button" class="ix" data-cp="${r.e}">📝 Ver los pasos de ${EJ[r.e]}</button></details>`:''}
   ${(r.i||r.h)?`<details class="det"><summary>Instalaciones y habitaciones</summary>${r.h?`<p class="obs"><b>Habitaciones:</b> ${esc(r.h)}</p>`:''}${r.i?`<p class="obs"><b>Instalaciones:</b> ${esc(r.i)}</p>`:''}</details>`:''}
   ${precios(r)}
   ${(r.t||r.m||r.d||r.f)?`<div class="acts">${r.f?fbtn(r.f):''}${r.t?`<a class="btn" href="tel:${r.t}">${r.t2?'Llamar '+r.t:'Llamar'}</a>`:''}${r.t2?`<a class="btn" href="tel:${r.t2}">Llamar ${r.t2}</a>`:''}${r.m?`<a class="btn" href="mailto:${esc(r.m)}">${r.m2?(r.ml||['Correo 1','Correo 2'])[0]:'Correo'}</a>`:''}${r.m2?`<a class="btn" href="mailto:${esc(r.m2)}">${(r.ml||['Correo 1','Correo 2'])[1]}</a>`:''}${r.d?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.d+' '+r.l)}">Mapa</a>`:''}</div>`:''}<div class="acts">${favb('R|'+r.n)}${shb('R|'+r.n)}</div></div>`;
@@ -1077,7 +1092,8 @@ function tsearch(q){const ws=q.split(/\s+/).filter(w=>w.length>=2).map(w=>w.leng
     GR.push([h,PGN[t]+(sm&&sm.textContent!==h?' › '+sm.textContent:'')+(el.matches('summary')?' · apartado':' · '+sn),()=>verEl(t,el)])}))}
 $('#gq').addEventListener('input',gsearch);
 /* índice de ayuda: [grupo, [[pestaña, título del desplegable, texto del botón]...]] */
-const IDX=[['Dudas frecuentes',[['MAS','¿Cuánto tardan en contestar?','⏱️ Cuánto tardan'],['MAS','¿Con cuánta antelación puedo pedir plaza?','📆 Antelación'],['MAS','¿Cómo renuncio y qué pasa si lo hago tarde?','↩️ Renuncias'],['MAS','¿Cuántos días puedo quedarme?','🛏️ Días de estancia'],['MAS','¿Quién puede venir conmigo?','👨‍👩‍👧 Acompañantes'],['MAS','¿Puedo llevar a mi perro?','🐕 Animales'],['MAS','¿Puedo ir a residencias de otro Ejército?','🔀 Otro Ejército'],['MAS','No me contestan o quiero quejarme: ¿qué hago?','📣 Quejas']]],
+const IDX=[['Lo primero',[['MAS','📝 Cómo se piden las residencias','📝 Pasos de cada Ejército']]],
+ ['Dudas frecuentes',[['MAS','¿Cuánto tardan en contestar?','⏱️ Cuánto tardan'],['MAS','¿Con cuánta antelación puedo pedir plaza?','📆 Antelación'],['MAS','¿Cómo renuncio y qué pasa si lo hago tarde?','↩️ Renuncias'],['MAS','¿Cuántos días puedo quedarme?','🛏️ Días de estancia'],['MAS','¿Quién puede venir conmigo?','👨‍👩‍👧 Acompañantes'],['MAS','¿Puedo llevar a mi perro?','🐕 Animales'],['MAS','¿Puedo ir a residencias de otro Ejército?','🔀 Otro Ejército'],['MAS','No me contestan o quiero quejarme: ¿qué hago?','📣 Quejas']]],
  ['Cómo pedir plaza',[['ET','Cómo solicitar plaza','Tierra'],['ET','Cómo funcionan las residencias logísticas (RLM)','Tierra logísticas'],['AR','Cómo solicitar plaza','Armada'],['EA','Cómo solicitar plaza','Aire'],['GC','Plazos y adjudicación','G. Civil'],['IS','Cómo solicitar, pagar y anular','ISFAS'],['EXT','Cómo funciona y cómo solicitar','Extranjero']]],
  ['Quién puede ir',[['MAS','Quién puede usarlas','General'],['ET','Prioridades en residencias de descanso (IT 04/26)','Prioridades Tierra'],['ET','Tarjeta de identidad para hijos (18 a 25 años)','Hijos sin el titular'],['GC','Beneficiarios y condiciones','G. Civil'],['IS','Quién puede usarlas y prioridad','ISFAS']]],
  ['Herramientas',[['MAS','📅 Próximas fechas y convocatorias','📅 Fechas'],['MAS','🧮 Calculadora de precio','🧮 Calculadora'],['MAS','📥 Guardar fichas sin conexión','📥 Sin conexión'],['MAS','Enlaces y régimen de alimentación','🔗 Enlaces y comidas']]],
@@ -1086,6 +1102,41 @@ $('#idxl').innerHTML=IDX.map(([g,it])=>'<h4>'+g+'</h4>'+it.map(([t,s,l])=>`<butt
 $('#idxl').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;const sm=$$('#p-'+b.dataset.ir+' summary').find(x=>x.textContent===b.dataset.s);if(sm)verEl(b.dataset.ir,sm.parentElement)});
 $('#faq').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;const sm=$$('#p-'+b.dataset.ir+' summary').find(x=>x.textContent===b.dataset.s);if(sm)verEl(b.dataset.ir,sm.parentElement)});
 $('#gres').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)GR[+b.dataset.g][2]()});
+
+/* ---------- cómo se piden las residencias (apartado de Más y «Cómo pedirla» de cada ficha) ---------- */
+const CPX={
+ET:{t:'Ejército de Tierra',cas:[
+ ['☀️ En verano (16 jun–15 sep)',['Espera la convocatoria estival del año: la publica DIAPER (web, intranet y app). La de 2026 ya pasó; falta la de 2027.','Hay dos vías: <b>sorteo</b> (Apéndice A) para las plazas de la temporada, y <b>petición directa</b> (Apéndice B) para las plazas que sobran, que se piden a la propia residencia.','Mira el plazo y las fechas en la convocatoria: no hay una fecha fija cada año.','Si te adjudican plaza, confirma y paga según indique la convocatoria.']],
+ ['🗓️ Resto del año (descanso)',['Con intranet: pídela por <b>OLIMPO</b>. Sin intranet (reserva sin destino, retirados): por la <b>app de DIAPER</b> o por correo a la residencia con el Anexo III.','Respeta la antelación máxima: 3 meses (1.ª prioridad), 2 meses (2.ª y 3.ª) o 30 días el resto (45 en Baleares y Canarias).','La residencia acusa recibo y confirma en 3 días hábiles (1.ª prioridad) o 5 (resto).','Si no vas, renuncia al menos 2 días hábiles antes; si no, te cobran 24 horas.']],
+ ['🏢 Residencias logísticas (RLM)',['Pídela hasta 2 meses antes por <b>SIGERES</b> (intranet) o por correo Outlook.','Si no puedes: teléfono, correo, en persona o app de la residencia, con el Anexo III de la IT 05/26.','Contestan en 5 días en uso principal; como descanso, si es posible, 15 días antes de la entrada.','Cancela al menos 24 horas antes.']]],
+ pec:['Máximo 15 días; en temporada baja, prorrogable hasta 30.','El Ejército de Tierra tiene prioridad en sus residencias; en descanso se aplica el orden de prioridades de la IT 04/26 (no en verano).','Acompañantes que no son beneficiarios: solo en temporada baja y si hay plazas, con el titular alojado.','Hijos de 18 a 25 años sin el titular: con la tarjeta de identidad para hijos.','No se admiten animales, salvo perros de asistencia.','Quejas: Anexo X, respuesta en 20 días hábiles.'],
+ ir:[['ET','Cómo solicitar plaza','Todo el detalle de Tierra'],['ET','Cómo funcionan las residencias logísticas (RLM)','Residencias logísticas']]},
+AR:{t:'Armada',cas:[
+ ['☀️ En verano (convocatoria estival)',['Espera la convocatoria estival de la Armada (residencias, apartamentos gestionados por DIASPER y habitaciones de hotel). La de 2026 ya pasó; falta la de 2027.','Presenta la solicitud con el modelo de la convocatoria en el plazo que fije: en 2026 fueron 14 días naturales desde su publicación.','Si hay defectos, tienes 7 días para corregirlos.','Sale la lista de adjudicatarios. Si tú y tu pareja sois titulares y os dan plaza a los dos, elegís una en 3 días naturales.','Para renunciar: 7 días naturales, solo con el impreso del apéndice F, a accionsocialestival@mde.es. Después, solo con causa justificada; si no, 2 años de penalización.','Se paga en la residencia adjudicada. Llama antes: en algunas la conserjería tiene horario restringido.','Después de la adjudicación, las vacantes se piden directamente a cada residencia.']],
+ ['🗓️ Resto del año (RMDA, RL y ALA)',['Rellena el impreso de la Armada (lo tienes abajo en PDF).','Envíalo al director de la residencia entre 1 mes y 48 horas antes de la entrada (en Canarias y Baleares, hasta 3 meses antes).','La residencia te confirma la plaza.']]],
+ pec:['En la convocatoria estival, la puntuación baja según las plazas que te hayan dado en los tres años anteriores.','También pueden pedir militares de Tierra, Aire y Cuerpos Comunes no adscritos, pero solo en residencias de la Armada.','Hijos beneficiarios: menores de 25 años a 31/12/2026, o con discapacidad del 33 % o más que convivan y dependan del titular.'],
+ ir:[['AR','Cómo solicitar plaza','Todo el detalle de la Armada']]},
+EA:{t:'Ejército del Aire y del Espacio',cas:[
+ ['🗓️ Durante el año (cada residencia)',['Pide la plaza directamente a la residencia (teléfono o correo de su ficha): se adjudica por orden de llegada.','Antelación: hasta 1 mes si eres de las categorías a las que va destinada, o 10 días si no. Mínimo 48 horas.','Estancia general de 15 días, ampliable por la dirección de la residencia.']],
+ ['❄️ Invierno (Armilla, Navacerrada y Los Cogorros)',['Se pide en la convocatoria centralizada de invierno, que gestiona la Dirección de Asistencia al Personal (DAP) del Aire.','La de 2026-2027 cerró el 12 de noviembre de 2026 y la lista de adjudicatarios salió el 27/11/2026.','Si te dan plaza y renuncias, avisa cuanto antes a la DAP: tu plaza pasa a la lista de espera.']]],
+ pec:['Armilla está destinada a la tropa del Aire; oficiales y suboficiales, si quedan plazas. En la convocatoria de invierno, Navacerrada admite también a la tropa si quedan plazas.','En invierno, prioridad: personal del Aire y Cuerpos Comunes adscritos; después Tierra y Armada; después Guardia Civil. Se prefiere a quien no la haya disfrutado en los tres últimos años.','Hay que valerse por sí mismo (o ir acompañado) y no tener enfermedades infectocontagiosas.'],
+ ir:[['EA','Cómo solicitar plaza','Todo el detalle del Aire']]}
+};
+function cpxDraw(k){
+  const c=CPX[k],x=$('#cpx');x.dataset.a=k;
+  $$('#cpx-seg button').forEach(b=>b.classList.toggle('on',b.dataset.a===k));
+  const rs=R.filter(r=>r.e===k).sort(SO.n);
+  $('#cpx-b').innerHTML=`<p class="cs">${c.t}</p>`+c.cas.map(([h,st])=>`<p class="cs" style="font-size:.95rem">${h}</p><ol class="pas">${st.map(z=>`<li>${z}</li>`).join('')}</ol>`).join('')
+   +`<p class="cs">⭐ Peculiaridades de este Ejército</p><ul class="pec">${c.pec.map(z=>`<li>${z}</li>`).join('')}</ul>`
+   +`<div class="acts">${c.ir.map(([t,s,l])=>`<button type="button" class="ix" data-ir="${t}" data-s="${esc(s)}">${l}</button>`).join('')}</div>`
+   +`<details class="det"><summary>🏨 Peculiaridades de cada residencia (${rs.length})</summary>${rs.map(r=>`<div class="rr"><b>${esc(r.n)}</b><span class="note" style="margin:0">${esc(r.l)}</span>${r.av?`<p class="obs"><span class="tag cl">Aviso</span> ${esc(r.av)}</p>`:''}<p class="obs">${r.o?esc(r.o.replace(/\.+$/,''))+'. ':''}Pídela a: ${[r.m?`<a class="lnk" href="mailto:${esc(r.m)}">${esc(r.m)}</a>`:'',r.t?`<a class="lnk" href="tel:${r.t}">${r.t}</a>`:''].filter(Boolean).join(' · ')||'consulta la ficha'}</p><button type="button" class="ix" data-fr="${k}|${esc(r.n)}">Ver ficha</button></div>`).join('')}<p class="note">Aquí sale lo que la app sabe de cada una. Si falta algo, mira su ficha o llama.</p></details>`;
+}
+$('#cpx-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cpxDraw(b.dataset.a)});
+$('#cpx-b').addEventListener('click',e=>{
+  const i=e.target.closest('[data-ir]');if(i){const sm=$$('#p-'+i.dataset.ir+' summary').find(x=>x.textContent===i.dataset.s);if(sm)verEl(i.dataset.ir,sm.parentElement);return}
+  const f=e.target.closest('[data-fr]');if(f){const [k,n]=f.dataset.fr.split('|');go(k);sub[k]='D';const q=$('#q-'+k);q.value=n;draw(k);$('#list-'+k).scrollIntoView({block:'start'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;go('MAS');cpxDraw(b.dataset.cp);const x=$('#cpx');x.open=true;setTimeout(()=>x.scrollIntoView({block:'start'}),50)});
+cpxDraw('ET');
 
 /* ---------- próximas fechas ---------- */
 const CV=[
