@@ -38,3 +38,9 @@ GoatCounter (`kasas1978.goatcounter.com`), evento `instalacion-residencias`: se 
 
 ## Contadores visibles (1.93)
 Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia.
+
+## Preparación para Google Play (versión 1.110, 16/12/2026)
+- `privacidad.html`: política de privacidad (la pide Play), enlazada desde el aviso legal. Si cambia qué datos recoge la app (ubicación, mapa, contadores, buzón), actualízala.
+- `.well-known/assetlinks.json`: paquete `com.residenciasfas.app`, con **`sha256_cert_fingerprints` vacío**: hay que pegar las huellas SHA-256 (PWABuilder y «Integridad de la app» de Play Console). No inventarlas.
+- `.nojekyll`: necesario para que GitHub Pages sirva la carpeta `.well-known`.
+- `play/`: icono 512, gráfico de función 1024×500 y 3 capturas 780×1560 (proporción máx. 2:1).
