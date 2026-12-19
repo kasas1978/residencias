@@ -4,7 +4,9 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.residenciasfas.app",
-      "sha256_cert_fingerprints": []
+      "sha256_cert_fingerprints": [
+        "27:4F:66:AD:A3:D3:B5:FE:9F:BF:DB:B1:18:C6:16:09:F9:E2:56:B2:26:D7:7B:C5:0D:5C:24:B2:2B:81:00:55"
+      ]
     }
   }
 ]
