@@ -41,6 +41,12 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 
 ## Preparación para Google Play (versión 1.110, 16/12/2026)
 - `privacidad.html`: política de privacidad (la pide Play), enlazada desde el aviso legal. Si cambia qué datos recoge la app (ubicación, mapa, contadores, buzón), actualízala.
-- `.well-known/assetlinks.json`: paquete `com.residenciasfas.app`, con **`sha256_cert_fingerprints` vacío**: hay que pegar las huellas SHA-256 (PWABuilder y «Integridad de la app» de Play Console). No inventarlas.
+- `.well-known/assetlinks.json`: paquete `com.residenciasfas.app`, con la huella SHA-256 `27:4F:66:AD:…:81:00:55`, que coincide con la «Clave de firma de aplicación» en uso de Play Console (Protegida con Play → Gestiona la firma de aplicaciones). No inventar huellas.
 - `.nojekyll`: necesario para que GitHub Pages sirva la carpeta `.well-known`.
 - `play/`: icono 512, gráfico de función 1024×500 y 3 capturas 780×1560 (proporción máx. 2:1).
+
+## Verificación de la app de Play (19/12/2026)
+- Comprobado: `assetlinks.json` se sirve bien (200, JSON, sin redirecciones) y la API de Google (`digitalassetlinks.googleapis.com/v1/assetlinks:check`) responde `linked: true` con esa huella. No hay que tocar la web ni el archivo.
+- Síntoma: la app instalada desde la prueba interna de Play se abre con barra de navegador (pestaña personalizada) en vez de pantalla completa. Instalada directamente desde Chrome («Instalar aplicación») se ve bien, así que el fallo está solo en el paquete de Play.
+- Ya descartado: caché y datos de Chrome, reinstalar, Chrome actualizado (159), Brave solo era una prueba. Android 17.
+- Pendiente: con portátil y cable, `adb logcat -d | findstr /i "TWA assetlinks Verification DigitalAssetLinks"` tras abrir la app, para ver el motivo exacto. Si hace falta, regenerar el paquete en PWABuilder (host `residencias.appsfas.com`, sin crear clave nueva) y subirlo como versión nueva. Volver a probar antes de pedir producción.
