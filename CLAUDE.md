@@ -41,6 +41,6 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 
 ## Preparación para Google Play (versión 1.110, 16/12/2026)
 - `privacidad.html`: política de privacidad (la pide Play), enlazada desde el aviso legal. Si cambia qué datos recoge la app (ubicación, mapa, contadores, buzón), actualízala.
-- `.well-known/assetlinks.json`: paquete `com.residenciasfas.app`, con **`sha256_cert_fingerprints` vacío**: hay que pegar las huellas SHA-256 (PWABuilder y «Integridad de la app» de Play Console). No inventarlas.
+- `.well-known/assetlinks.json`: paquete `com.residenciasfas.app`, con dos huellas SHA-256 de la clave de firma de la app de Play Console (20/12/2026): la clásica (`27:4F:…:00:55`, la que usan hoy los móviles) y la poscuántica (`A3:4B:…:15:CB`, en beta). Si Play cambia la clave, actualízalas. No inventarlas.
 - `.nojekyll`: necesario para que GitHub Pages sirva la carpeta `.well-known`.
 - `play/`: icono 512, gráfico de función 1024×500 y 3 capturas 780×1560 (proporción máx. 2:1).
