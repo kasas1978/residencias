@@ -44,3 +44,8 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - `.well-known/assetlinks.json`: paquete `com.residenciasfas.app`, con dos huellas SHA-256 de la clave de firma de la app de Play Console (20/12/2026): la clásica (`27:4F:…:00:55`, la que usan hoy los móviles) y la poscuántica (`A3:4B:…:15:CB`, en beta). Si Play cambia la clave, actualízalas. No inventarlas.
 - `.nojekyll`: necesario para que GitHub Pages sirva la carpeta `.well-known`.
 - `play/`: icono 512, gráfico de función 1024×500 y 3 capturas 780×1560 (proporción máx. 2:1).
+
+## Texto de las normas (versión 1.122, 23/12/2026)
+- `leyes.json`: texto literal de 7 normas (OM 13/2009 con el cambio de la OM 45/2022, OM 45/2022, OM 25/2026, DEF/1459/2015, INT/126/2021 con su corrección, DEF/2096/2015 y Ley 26/1999). Formato: `{id, g (grupo), t (título), s (de qué va), f (id del BOE), v, todo, pdf, a: [[ancla, título, html, capítulo]]}`. Los PDF del BOD están en `docs/`.
+- `normas.js`: visor en ventana (`<dialog id="ajn">`). `data-ley="om13/a5"` abre ese apartado; `data-ley=""` abre la lista; `verNorma(ref, busqueda)` hace lo mismo desde código. El tercer elemento de cada norma de `N` es su id en `leyes.json`.
+- Regla del propietario: no resumir quitando cosas; texto literal aparte y avisar de lo que no se incluya. Las normas internas (IT 04/26, IT 05/26, NT 02/26, NT 06/22, normas RMD del Aire, Instrucción 26/2024) no están copiadas enteras.
