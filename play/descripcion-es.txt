@@ -9,7 +9,7 @@ Residencias FAS reúne información sobre las residencias militares de descanso 
 FUENTES OFICIALES DE LA INFORMACIÓN
 Ejército de Tierra (DIAPER): https://ejercito.defensa.gob.es/diaper/
 Armada: https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/personalasistencia/prefLang-es/
-Ejército del Aire y del Espacio: https://ejercitodelaireydelespacio.defensa.gob.es/EA/eae/sap/
+Ejército del Aire y del Espacio: https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es/Personal/Asistencia-al-personal/
 ISFAS: https://www.defensa.gob.es/isfas/
 INVIED: https://www.defensa.gob.es/invied/
 Ley 26/1999: https://www.boe.es/buscar/act.php?id=BOE-A-1999-15227
