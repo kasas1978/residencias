@@ -2,8 +2,11 @@
 <html lang="es">
 <head>
 <script src="lib/minisearch.min.js" defer></script>
+<script src="normas.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Seguridad: solo se carga lo de la propia web, el mapa (OpenStreetMap), los contadores (GoatCounter y Cloudflare) y el buzón (Google Forms) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://kasas1978.goatcounter.com; connect-src 'self' https://docs.google.com https://cloudflareinsights.com https://kasas1978.goatcounter.com; font-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="description" content="Guía no oficial de las residencias militares de descanso (Tierra, Armada, Aire e ISFAS): precios, fechas, teléfonos, prioridades y mapa.">
 <title>Residencias FAS · Guía de residencias militares de descanso</title>
 <link rel="canonical" href="https://residencias.appsfas.com/">
@@ -68,7 +71,7 @@
   .obs{color:var(--muted);font-size:.85rem;margin:6px 0}
   .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);font-weight:800;text-decoration:none;font-size:.9rem}
-  a.lnk{color:var(--purple);font-weight:700}#idxl h4{margin:12px 0 4px;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}#idxl h4:first-child{margin-top:6px}.ix{display:inline-block;background:var(--input);border:1px solid #4b5563;color:var(--text);border-radius:999px;padding:6px 11px;margin:3px 4px 3px 0;font:inherit;font-size:.85rem;cursor:pointer}button.lnk{color:var(--ac);background:none;border:0;padding:0;margin-top:8px;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+  a.lnk,.note a:not([class]),.obs a:not([class]){color:var(--purple);font-weight:700}#idxl h4{margin:12px 0 4px;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}#idxl h4:first-child{margin-top:6px}.ix{display:inline-flex;align-items:center;min-height:44px;background:var(--input);border:1px solid #4b5563;color:var(--text);border-radius:999px;padding:6px 13px;margin:3px 4px 3px 0;font:inherit;font-size:.85rem;cursor:pointer}button.lnk{color:var(--ac);background:none;border:0;padding:0;margin-top:8px;font:inherit;font-weight:700;cursor:pointer;text-align:left}
   .note{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.4}
   p,li{line-height:1.45;font-size:.95rem}
   ul{padding-left:20px;margin:6px 0}
@@ -100,9 +103,13 @@
   .tag.al{background:#78350f;color:#fde68a}
   .tag.r{background:#7c2d12;color:#fed7aa}
   .pt{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0}.pt th,.pt td{padding:4px 6px;text-align:right;border-bottom:1px solid #0003}.pt th:first-child,.pt td:first-child{text-align:left}
+  @media (max-width:359px){.pt th,.pt td{padding:4px 4px}.pt{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
   .ej{margin:0 0 14px}.ej>summary{display:block;cursor:pointer;list-style:none;background:var(--card);border-left:5px solid var(--ac);border-radius:14px;padding:16px;font-weight:800;font-size:1.1rem}.ej>summary::after{content:"▾";float:right}.ej[open]>summary{margin-bottom:12px}.ej>.note{margin:4px 2px 6px}.ej>.chips{margin:0 0 10px}.ej>select{margin-bottom:12px}
   .det summary::after{content:"▾";margin-left:8px}
-  .det summary{background:none;padding:0;margin:8px 0 0;min-height:36px;font-size:.8rem}
+  .nd>.det{border-bottom:1px solid #ffffff1f}.nd>.det:last-child{border:0}.nd>.det>ul{margin:4px 0 14px}
+  .det summary{background:none;padding:0;margin:8px 0 0;min-height:44px;font-size:.8rem}
+  .nd>.det>summary{font-size:.95rem;margin:4px 0}
+  input[type=search],input[type=number]{min-height:44px}
   body[data-p=ET]{--ac:#15803d}body[data-p=AR]{--ac:#2563eb}body[data-p=EA]{--ac:#0284c7}body[data-p=EXT]{--ac:#9333ea}body[data-p=IS]{--ac:#b45309}body[data-p=GC]{--ac:#0f766e}
   .bnav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;background:#0b1220;border-top:1px solid #374151;padding-bottom:env(safe-area-inset-bottom)}
   .bnav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font:800 .72rem Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0 2px}
@@ -202,6 +209,273 @@
       <details class="det"><summary>Prioridades en residencias de descanso (IT 04/26)</summary><ol class="note"><li>ET y Cuerpos Comunes adscritos: activo, reserva destinado o en comisión, y violencia de género (2 primeros meses). También sus beneficiarios cuando el titular está desplegado en zona de operaciones, y los capellanes castrenses en unidades del ET.</li><li>Carrera del ET y CC adscritos en reserva no destinado, segunda reserva o retirado; tropa no permanente retirada por inutilidad en acto de servicio.</li><li>Personal de carrera de Armada, Aire y CC no adscritos (activo, reserva, segunda reserva, retirado o violencia de género los 2 primeros meses) y su tropa retirada por inutilidad en acto de servicio. La tropa temporal de Armada y Aire va en la 8.ª.</li><li>Reservistas voluntarios activados en unidades del ET y alumnos.</li><li>Beneficiarios, sin el titular, del militar del ET y CC adscritos en activo o reserva, del retirado de carrera y de la tropa retirada por inutilidad en acto de servicio.</li><li>Civiles de la Administración Militar en unidades del ET.</li><li>Militares extranjeros en unidades del ET.</li><li>Resto de militares en otras situaciones.</li><li>Guardia Civil, según convenio.</li><li>Beneficiarios de Armada, Aire y CC no adscritos sin el titular.</li><li>Militares extranjeros en organizaciones de defensa o acreditados en España.</li><li>Países del CLIMS y con acuerdo de reciprocidad.</li><li>Reservistas de especial disponibilidad (RED): solo pueden usar las residencias durante 2 años desde que accedieron a esa situación.</li><li>Civiles de la Administración Militar fuera del ET.</li><li>Otras Administraciones, según convenio.</li><li>Casos excepcionales autorizados por el General Jefe del MAPER.</li></ol><p class="note">No se aplican en la convocatoria de verano. Fuente: IT 04/26 y NT 02/26.</p></details>
       <div class="acts"><a class="btn" href="fichas/tierra-anexo-iii-solicitud.pdf" target="_blank" rel="noopener">Anexo III: solicitud (PDF)</a><a class="btn" href="fichas/tierra-anexo-x-quejas.pdf" target="_blank" rel="noopener">Anexo X: quejas (PDF)</a></div></div>
     </details>
+    <details class="ej"><summary>Residencias de descanso de Tierra: normas al detalle</summary>
+    <div class="card nd"><p class="note" style="margin:0 0 4px">Toca un tema para abrirlo.</p>
+    <details class="det"><summary>Quién tiene derecho</summary>
+      <ul><li>Militares de las FAS y guardias civiles en servicio activo, reserva, segunda reserva o excedencia por violencia de género, y capellanes castrenses.</li>
+      <li>Militares de carrera retirados.</li>
+      <li>Militares temporales retirados por inutilidad física en acto de servicio.</li>
+      <li>Alumnos de los centros docentes militares de formación.</li>
+      <li>Reservistas voluntarios, solo mientras están activados.</li>
+      <li>Reservistas de especial disponibilidad (RED), solo los dos años siguientes a obtener esa condición.</li>
+      <li>Personal civil de la Administración Militar: funcionario, laboral o estatutario permanente.</li>
+      <li>Militares extranjeros y personal de otras administraciones públicas, según convenio. Mientras no lo haya, las condiciones las fija el General Director de DIAPER.</li></ul></details>
+    <details class="det"><summary>Familia: quién cuenta como beneficiario</summary>
+      <ul><li><b>Cónyuge o pareja de hecho</b>, no separado ni divorciado. No cuenta el de quien está en excedencia por violencia de género.</li>
+      <li><b>Viudo o viuda</b> con pensión de clases pasivas o del régimen general de la Seguridad Social, mientras no tenga un nuevo vínculo.</li>
+      <li><b>Hijos y huérfanos</b> menores de 25 años, o mayores con discapacidad del 33 % o más, que ganen como mucho 8.000 € brutos al año (o la cifra del IRPF para la deducción por hijos) y convivan contigo.</li>
+      <li>La pensión o prestación pública de orfandad <b>no suma</b> para el límite de 8.000 €.</li>
+      <li>La discapacidad tiene que estar reconocida <b>antes de cumplir los 25 años</b> para seguir siendo beneficiario.</li>
+      <li>Si estás separado o divorciado y no tienes la custodia, no se exige que el hijo conviva contigo.</li>
+      <li>Los hijos de tu cónyuge también cuentan si conviven contigo.</li>
+      <li>Se demuestra con la tarjeta de identidad correspondiente, el DNI, el Libro de Familia, el certificado de matrimonio o de pareja, o la tarjeta del ISFAS. Te lo pueden pedir en cualquier momento de la estancia.</li></ul></details>
+    <details class="det"><summary>Quién puede firmar la solicitud</summary>
+      <ul><li>El titular del derecho.</li>
+      <li>Si el titular está fuera por servicio, ha fallecido o ha desaparecido: su cónyuge, viudo o pareja de hecho.</li>
+      <li>Si han fallecido los dos: el huérfano con pensión que sea beneficiario, o quien lo represente legalmente.</li>
+      <li>Separados o divorciados: quien tenga la custodia de los hijos; si es compartida, cualquiera de los dos.</li>
+      <li>Si el titular es viudo y está fuera por servicio: un beneficiario mayor de edad.</li>
+      <li>Otras personas, solo si DIAPER lo autoriza de forma excepcional.</li></ul></details>
+    <details class="det"><summary>Cómo reparten las plazas fuera del verano</summary>
+      <ul><li>Primero cuenta la prioridad y, dentro de ella, el orden de llegada de la solicitud.</li>
+      <li>La residencia siempre tiene que confirmarte que ha recibido la solicitud y decirte en qué plazo te contesta.</li>
+      <li><b>Plazas en reserva:</b> pueden guardarse hasta un 30 % en temporada alta y fines de semana, y hasta un 25 % en temporada baja, para resolver imprevistos. Se confirman 15 días naturales antes de la entrada (30 en Baleares y Canarias). Por eso puede salir plaza a última hora.</li>
+      <li><b>Actividades oficiales de unidades:</b> se piden hasta 3 meses antes y en temporada alta no pueden ocupar más del 40 % de las plazas.</li>
+      <li>La antelación máxima también se aplica si pides para acompañantes que no son beneficiarios: 30 días naturales (45 en Baleares y Canarias), sea cual sea tu prioridad.</li></ul></details>
+    <details class="det"><summary>Días de estancia</summary>
+      <ul><li>Máximo 15 días. En temporada baja, prorrogables hasta 30 si hay sitio, pidiéndolo al director.</li>
+      <li>Pasados los 30 días, el director puede dar nuevos periodos de forma excepcional: asistencia médica, comisión de servicio…</li>
+      <li><b>Larga estancia:</b> entre el 1 de octubre y el 1 de junio, si pasas de 30 días seguidos en la misma residencia, DIAPER puede concederte este trato en casos justificados. Solo sirve para el precio: a partir de entonces pueden aplicarte la rebaja de temporada baja.</li>
+      <li>En verano, lo que diga la convocatoria: normalmente turnos de 7, 10 o 15 días, y nunca más de 15.</li></ul></details>
+    <details class="det"><summary>Temporadas</summary>
+      <ul><li><b>Verano y temporada alta:</b> con carácter general, del 16 de junio al 15 de septiembre.</li>
+      <li>Cada residencia puede tener otras fechas de temporada alta (Semana Santa, carnavales, fiestas…). Se aprueban en diciembre y valen desde el 1 de enero.</li>
+      <li>El resto del año es temporada baja. En ella pueden cerrar algunos servicios: míralo antes de reservar.</li>
+      <li>El calendario se publica cada enero en la web y la app de DIAPER, en la intranet y en la propia residencia.</li></ul></details>
+    <details class="det"><summary>Si renuncias o acortas la estancia</summary>
+      <ul><li>Avisa por correo al menos 2 días hábiles antes de la entrada.</li>
+      <li><b>También si te vas antes de tiempo:</b> avisa 2 días hábiles antes de la nueva salida. Si no, te cobran las 24 horas siguientes a tu última noche.</li>
+      <li>Si no avisas a tiempo de que no vas, pagas las primeras 24 horas. Se libra la fuerza mayor justificada, avisando cuanto antes.</li></ul></details>
+    <details class="det"><summary>Familias de heridos y fallecidos, y casos excepcionales</summary>
+      <ul><li>Los familiares de heridos y fallecidos, según lo que vea necesario la Unidad de Heridos y Fallecidos de DIAPER, tienen la <b>1.ª prioridad</b>.</li>
+      <li>Puede haber habitaciones guardadas para ellos, para víctimas de violencia de género sin otro sitio donde vivir y para realojar a gente por averías.</li>
+      <li>Si tienes una situación excepcional y justificada que no encaja en las prioridades, presenta la solicitud en la residencia. Va con un informe del director a DIAPER y decide el Mando de Personal. Se concede por el tiempo imprescindible y se revisa cada cierto tiempo.</li>
+      <li>En las autorizaciones excepcionales se mira primero la necesidad de asistencia médica justificada.</li></ul></details>
+    <details class="det"><summary>Vienes de una misión en el extranjero</summary>
+      <ul><li>Los 5 días gratis exigen un certificado original de tu jefe de contingente o de unidad con tus datos y la fecha de regreso. En el asunto tiene que poner que es para disfrutar de las medidas de DIAPER del módulo de descompresión.</li>
+      <li>Se usan de una sola vez, seguidos y en una sola residencia, en el año siguiente al regreso. Comidas y aparcamiento se pagan aparte.</li>
+      <li>La convocatoria de verano reserva además un porcentaje de plazas para este personal.</li></ul></details>
+    <details class="det"><summary>Entrar sin estar alojado</summary>
+      <ul><li>Pueden usar cafetería, instalaciones y otros servicios: el personal de las prioridades 1.ª, 2.ª y 13.ª con sus acompañantes; los reservistas voluntarios activados y los alumnos, con sus beneficiarios; y los beneficiarios de la 5.ª prioridad.</li>
+      <li>Solo el titular puede pedir el acceso de familiares o acompañantes. Hay que identificarse al entrar.</li>
+      <li>Quien está alojado tiene preferencia. El director puede limitar la entrada si hay mucha ocupación, sobre todo en verano.</li>
+      <li>Si la residencia está dentro de un centro deportivo, los alojados usan las instalaciones en las mismas condiciones que los socios, que tienen preferencia. No vale para quien está alojado como logístico o estudiante.</li>
+      <li><b>Celebraciones:</b> el salón lo pide el titular; si está fuera por servicio, cualquiera de sus beneficiarios. No se admiten reuniones reivindicativas, políticas ni sindicales.</li></ul></details>
+    <details class="det"><summary>Comidas, camas y otros servicios</summary>
+      <ul><li>Según la residencia, pueden exigirte un régimen de comidas. Tienen que avisártelo al darte la plaza.</li>
+      <li>A los menores de 3 años nunca se les puede exigir. Si usan cuna, no pagan alojamiento.</li>
+      <li>Cama supletoria y cuna, según disponibilidad. La cuna es gratis y puedes llevar la tuya.</li>
+      <li>Wifi, lavandería, peluquería, gimnasio o biblioteca dependen de cada residencia.</li></ul></details>
+    <details class="det"><summary>Precios: a quién se le aplica qué</summary>
+      <ul><li>El precio, la categoría y los descuentos tienen que estar expuestos en la habitación.</li>
+      <li><b>Familia numerosa:</b> hay que enseñar el título en vigor.</li>
+      <li><b>Tope de descuentos:</b> 25 % en temporada alta y 35 % en temporada baja, según el cuadro de precios. El texto de la norma habla solo del 25 %; la app usa los precios del cuadro.</li>
+      <li><b>Funcionarios civiles:</b> A1 paga como oficial; A2 y B, como suboficial; C1 y C2, como tropa.</li>
+      <li><b>Laborales:</b> M3 y M2 pagan como oficial; M1, como suboficial; E2, E1 y E0, como tropa.</li>
+      <li><b>Otras administraciones y acompañantes que no son beneficiarios:</b> precio base según la categoría de la residencia, sin descuentos; solo el de familia numerosa.</li>
+      <li><b>Militares extranjeros:</b> precio según la categoría de la residencia, sin descuentos por empleo.</li>
+      <li>Si pagas con dietas o indemnización por residencia eventual, se te considera transeúnte aunque pases de 15 días.</li></ul></details>
+    <details class="det"><summary>Usarla como logística o de estudiantes</summary>
+      <ul><li><b>Como logística:</b> solo en las autorizadas y con un número de habitaciones guardado, sobre todo donde no hay residencia logística ni alojamiento militar. Se aplican las normas y los precios de las logísticas, dos categorías por debajo cuando es posible. Los usuarios cuentan como permanentes desde el primer día.</li>
+      <li><b>Como estudiante:</b> es excepcional, solo para hijos de militares de Tierra. Hay que haber pedido plaza en una residencia de estudiantes de la misma provincia o localidad y que la hayan denegado. Lo aprueba DIAPER.</li>
+      <li>El curso va del 16 de septiembre al 15 de junio. Las dos quincenas de alrededor (1-15 de septiembre y 15-30 de junio) dependen de que haya sitio.</li>
+      <li>Entre los dos usos, tiene preferencia el logístico.</li></ul></details>
+    <details class="det"><summary>Normas de convivencia</summary>
+      <ul><li>Respondes de los daños y de la conducta de tu familia y tus acompañantes.</li>
+      <li>No puedes alojar a más personas ni a otras distintas de las que pusiste en la solicitud.</li>
+      <li>No se cambia de habitación sin permiso, ni se mueven los muebles o la decoración.</li>
+      <li>Vestuario correcto, según el reglamento de cada residencia.</li>
+      <li>Tienes que poder valerte por ti mismo o ir con un beneficiario que se haga cargo. Indícalo en la solicitud.</li>
+      <li>Nada de bicicletas, patinetes ni vehículos eléctricos en la zona de habitaciones, ni aparatos eléctricos sin permiso.</li>
+      <li>Prohibido fumar y vapear en las habitaciones.</li>
+      <li>Nada de productos químicos ni explosivos. Como norma general, tampoco armas; hay una excepción limitada para armas particulares de 1.ª categoría en uso logístico, según el reglamento de la residencia.</li>
+      <li>Sin animales, salvo perros de asistencia.</li>
+      <li>Hay que identificarse siempre que lo pida el personal, que no está para encargos particulares.</li></ul></details>
+    <details class="det"><summary>Si incumples las normas</summary>
+      <ul><li><b>Se considera incumplimiento, entre otras cosas:</b> no respetar el reglamento o al personal, fuera de horario o en zonas prohibidas, dejar entrar a otros con engaño, no pagar, dañar o llevarse cosas, molestar, emborracharse, tener o consumir drogas, tocar los sistemas contra incendios, fumar donde no se puede, no controlar a tus acompañantes o no comunicar cambios de empleo, destino, estado civil o domicilio.</li>
+      <li><b>Si estás alojado:</b> aviso previo (apercibimiento) o perder la plaza y ser expulsado, con hasta 2 años sin poder usar ninguna residencia.</li>
+      <li><b>Si no estás alojado:</b> aviso previo o expulsión, con hasta 1 año sin acceso.</li>
+      <li><b>A la segunda expulsión</b> se pierde el derecho para siempre.</li>
+      <li>Hay que pagar igualmente lo consumido.</li>
+      <li><b>Tus garantías:</b> tiene que haber expediente, con instructor y máximo 3 meses de instrucción. Puedes ir asesorado y recusar al instructor. Tienes hasta 15 días para contestar al pliego de cargos y otros 15 para la propuesta de resolución. Los casos leves pueden ir por un trámite más corto, pero siempre tienen que oírte.</li>
+      <li>En casos urgentes y graves pueden retirarte la plaza de forma provisional; tiene efecto en 24 horas y debe ir por escrito y motivado.</li>
+      <li>Si te expulsan, la salida es al día siguiente de la notificación. Se envía copia a tu jefe de unidad o a la Delegación de Defensa.</li>
+      <li>Los incumplimientos prescriben a los 6 meses.</li></ul></details>
+    <details class="det"><summary>Quejas y recursos</summary>
+      <ul><li>La hoja de quejas está en recepción (Anexo X). Te dan una copia y el director contesta en 20 días hábiles como máximo.</li>
+      <li>La queja <b>no es un recurso</b> ni para los plazos para recurrir.</li>
+      <li>Las quejas no se dirigen al personal civil que te atiende.</li>
+      <li>Contra lo que decida el director: recurso de alzada ante el General Director de DIAPER en 1 mes desde el día siguiente a la notificación. Contra lo que decida DIAPER, ante el General Jefe del Mando de Personal.</li>
+      <li>Recurrir no paraliza la decisión, salvo las excepciones de la ley. Agotada esa vía, queda la contencioso-administrativa.</li></ul></details>
+    <details class="det"><summary>Militares extranjeros</summary>
+      <ul><li><b>Destinados o acreditados en España:</b> piden plaza directamente a la residencia, como los españoles, con un documento que acredite su destino.</li>
+      <li><b>Países del CLIMS</b> (Alemania, Bélgica, Bulgaria, Francia, Grecia, Hungría, Italia, Polonia, Portugal, República Checa y Rumanía): a través del organismo de su país, hasta 3 meses antes. Fuera del verano tienen como máximo el 5 % de las plazas; lo que no se pida queda libre 15 días antes.</li>
+      <li><b>Otros países:</b> a través de su agregado de defensa, que escribe a diaper-centrosdedescanso@et.mde.es.</li>
+      <li>La solicitud necesita sello oficial o firma digital. Si no, no se atiende.</li>
+      <li>Para anular, al menos 3 días hábiles antes; si no, se cobran 24 horas.</li></ul></details>
+    </div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuentes: NT 02/26 de DIAPER (24/04/2026) e IT 04/26 del Mando de Personal (12/02/2026). Las 16 prioridades, los plazos para pedir y contestar y los acompañantes que no son beneficiarios están en «Cómo solicitar plaza». Explicado con nuestras palabras: es una norma interna y no copiamos el documento. Si tienes un caso dudoso, pide a la residencia que te enseñe el apartado. Quedan fuera las partes de organización interna, contabilidad y capacidad de las salas de reuniones.</div></div>
+    </details>
+    <details class="ej"><summary>Residencias logísticas de Tierra: normas al detalle</summary>
+    <div class="card nd"><p class="note" style="margin:0 0 4px">Toca un tema para abrirlo.</p>
+    <details class="det"><summary>Qué te corresponde: alojamiento o residencia</summary>
+      <ul><li><b>Alojamiento logístico (ALM):</b> normalmente dentro de una base. Todo militar de Tierra tiene uno de referencia. Quien está destinado en una unidad debe pedir primero ahí.</li>
+      <li><b>Residencia logística (RLM):</b> normalmente fuera de las bases. Es la opción si no hay sitio en tu alojamiento.</li>
+      <li>Las RLM admiten oficiales, suboficiales y tropa permanente, según cada una. La tropa temporal va al alojamiento de su base.</li>
+      <li>Las residencias San Fernando y La Inmaculada, en Madrid, son del Patronato de Huérfanos. Admiten a tropa permanente que sea socia del Patronato al pedirla (La Inmaculada, como complemento de la otra). En San Fernando se guardan plazas para huérfanos protegidos que estudian, que deben pedirlas antes del 1 de octubre.</li></ul></details>
+    <details class="det"><summary>Alojamiento logístico (ALM): quién va primero</summary>
+      <ul><li><b>1.ª:</b> militares de Tierra en activo destinados en Tierra; los de Armada, Aire, Cuerpos Comunes y Guardia Civil destinados o en comisión sin dietas en unidades de Tierra; reserva con destino; excedencia por violencia de género los dos primeros meses; alumnos en prácticas en unidades de Tierra.</li>
+      <li><b>2.ª:</b> reservistas voluntarios activados; excedencia por violencia de género desde el tercer mes; quien tenga que dejar el domicilio familiar por sentencia, si la causa no es violencia de género.</li>
+      <li><b>3.ª:</b> militares extranjeros en unidades de Tierra, según acuerdo; alumnos sin plaza en su centro.</li>
+      <li>Dentro de la 1.ª va antes el personal destinado en puestos de especial interés que no tenga pabellón de cargo.</li>
+      <li>La familia no puede alojarse, salvo en los pocos alojamientos autorizados para ello. Pregunta en el tuyo.</li>
+      <li>No se admite al personal pendiente de asignación de destino.</li></ul></details>
+    <details class="det"><summary>Cómo se deshacen los empates</summary>
+      <ul><li>Con la misma prioridad, pasa antes quien tenga esa residencia o alojamiento como referencia.</li>
+      <li>Después, la fecha de solicitud, que no puede ser anterior a la publicación del destino en el BOD o a la comunicación oficial de la comisión.</li>
+      <li>Si siguen empatados: mayor empleo, después más antigüedad y después más edad.</li>
+      <li>En las RLM también va antes, dentro de la 1.ª prioridad, el personal en puestos de especial interés sin pabellón de cargo.</li></ul></details>
+    <details class="det"><summary>Documentos según tu caso</summary>
+      <ul><li><b>De Armada, Aire, Cuerpos Comunes o Guardia Civil</b> (prioridades 4.ª, 5.ª y 6.ª): acreditar el destino, la comisión o el curso y presentar <b>cada mes</b> un certificado de que no tienes alojamiento de tu Ejército o cuerpo en la zona.</li>
+      <li><b>Sin convenio</b> (Guardia Civil, otros organismos o militares extranjeros): además de acreditarlo, se paga como transeúnte, dure lo que dure la estancia.</li>
+      <li><b>Campeonatos militares:</b> certificado de la Junta Central de Educación Física y Deportes con las fechas y los nombres. Se paga como permanente. La tropa temporal necesita una autorización especial, que se pide con antelación a la Inspección General del Ejército.</li>
+      <li><b>Grupos</b> (cursos, jornadas, reuniones): lo pide la unidad por mensajería oficial, no cada uno por su cuenta. Después, cada participante confirma en SIGERES.</li>
+      <li>Tu familia conserva tu prioridad aunque tú estés fuera un tiempo por servicio.</li></ul></details>
+    <details class="det"><summary>Residencia de una localidad próxima</summary>
+      <ul><li>Si no hay sitio en la tuya, puedes pedir plaza en otra cercana de las autorizadas, con precio de permanente.</li>
+      <li>Condiciones: estar destinado, en comisión sin dietas o de curso; no tener plaza en tu residencia o alojamiento de referencia; llevar al menos <b>40 días en su lista de espera</b>; y que la estancia sea de 15 días naturales o más.</li>
+      <li>Va antes el personal destinado en esa otra localidad.</li>
+      <li>Ejemplo recogido en la norma: Los Alijares (Toledo) puede alojar a personal de Madrid cuando allí no queda sitio.</li>
+      <li>Si en tu plaza hay varias residencias, la lista de espera es única y se lleva por SIGERES.</li></ul></details>
+    <details class="det"><summary>Cuánto tiempo puedes quedarte</summary>
+      <ul><li><b>En el alojamiento (ALM):</b> mientras tengas derecho. Con lista de espera, máximo <b>3 años</b> oficiales y suboficiales y <b>6 años</b> la tropa.</li>
+      <li><b>En la residencia (RLM):</b> mientras dure el destino, la comisión o el curso. Máximo <b>3 años</b> si hay lista de espera y la demanda supera la capacidad durante 30 días.</li>
+      <li>Cumplido el máximo puedes volver a pedirla, pero pasas al final de la lista.</li>
+      <li><b>No cuentan</b> las salidas por misiones internacionales ni las comisiones de servicio forzosas.</li>
+      <li>Si en la plaza hay varias, los tiempos se suman. Solo se empieza de cero si pasa más de un año entre una estancia y otra.</li>
+      <li>Alojamiento usado como residencia: 15 días prorrogables. Residencia usada como alojamiento: 6 meses prorrogables. Residencia usada como descanso: 15 días prorrogables.</li>
+      <li>En todos los casos puedes perder la plaza si llega alguien con más prioridad y no queda sitio.</li></ul></details>
+    <details class="det"><summary>Desalojo: si te piden que dejes la plaza</summary>
+      <ul><li><b>Por tiempo cumplido:</b> te avisan al menos 2 meses antes, solo como información. Si hay solicitantes y no queda sitio, abren expediente: 10 días para alegar y, si se confirma, 30 días para salir.</li>
+      <li><b>Porque llega alguien con más prioridad:</b> también con expediente, 10 días hábiles para alegar y 30 días naturales para salir.</li>
+      <li><b>Quién sale primero:</b> el de menor prioridad y, después, el que más tiempo lleve. En caso de empate, el de menor empleo, el más moderno y el más joven.</li>
+      <li><b>Por expulsión:</b> 10 días naturales para salir.</li>
+      <li>Contra la decisión: recurso de alzada en 1 mes ante el Subinspector General del Ejército de la zona. Recurrir no la paraliza.</li></ul></details>
+    <details class="det"><summary>Precios</summary>
+      <ul><li><b>Alojamiento (ALM):</b> la tropa no paga. Oficiales y suboficiales, 2 € al día con IVA por servicios. En los de tipo «bungaló» que admiten familia, 2 € al día por bungaló.</li>
+      <li><b>Residencia (RLM):</b> depende de su categoría, que en uso principal nunca pasa de la C. Casi todas son D o E; Infante Don Juan (Madrid) es C. Lo pone en la ficha de cada una.</li>
+      <li><b>Permanente</b> (destinado o en comisión sin dietas): 50 % menos. <b>Transeúnte</b> (con dietas): sin esa rebaja.</li>
+      <li>Suboficiales, 20 % menos; tropa, 40 % menos; familia numerosa, 15 % la general y 25 % la especial. Tope sumando todo: 70 % en uso logístico y 25 % en descanso.</li>
+      <li>No hay temporadas: cuesta lo mismo todo el año, también como descanso.</li>
+      <li>Aparcamiento, 1,03 € al día. Salón para actos sociales, 1,66 € por persona.</li>
+      <li>Si no anulas al menos 24 horas antes, te pueden cobrar la primera noche.</li></ul><p class="note">Euros por día, sin IVA.</p><p class="obs"><b>Categoría C, permanente</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>10,39</td><td>8,31</td><td>6,23</td></tr><tr><td>Doble uso individual</td><td>8,31</td><td>6,65</td><td>4,99</td></tr><tr><td>Sencilla</td><td>7,27</td><td>5,82</td><td>4,36</td></tr><tr><td>Cama supletoria</td><td>1,82</td><td>1,46</td><td>1,09</td></tr></table><p class="obs"><b>Categoría C, transeúnte</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>20,77</td><td>16,62</td><td>12,46</td></tr><tr><td>Doble uso individual</td><td>16,61</td><td>13,29</td><td>9,97</td></tr><tr><td>Sencilla</td><td>14,54</td><td>11,63</td><td>8,72</td></tr><tr><td>Cama supletoria</td><td>3,64</td><td>2,91</td><td>2,18</td></tr></table><p class="obs"><b>Categoría D, permanente</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>8,31</td><td>6,65</td><td>4,99</td></tr><tr><td>Doble uso individual</td><td>6,65</td><td>5,32</td><td>3,99</td></tr><tr><td>Sencilla</td><td>5,82</td><td>4,65</td><td>3,49</td></tr><tr><td>Cama supletoria</td><td>1,46</td><td>1,17</td><td>0,88</td></tr></table><p class="obs"><b>Categoría D, transeúnte</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>16,61</td><td>13,29</td><td>9,97</td></tr><tr><td>Doble uso individual</td><td>13,30</td><td>10,64</td><td>7,98</td></tr><tr><td>Sencilla</td><td>11,63</td><td>9,30</td><td>6,98</td></tr><tr><td>Cama supletoria</td><td>2,91</td><td>2,33</td><td>1,75</td></tr></table><p class="obs"><b>Categoría E, permanente</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>7,27</td><td>5,82</td><td>4,36</td></tr><tr><td>Doble uso individual</td><td>5,82</td><td>4,65</td><td>3,49</td></tr><tr><td>Sencilla</td><td>5,09</td><td>4,07</td><td>3,06</td></tr><tr><td>Cama supletoria</td><td>1,28</td><td>1,02</td><td>0,77</td></tr></table><p class="obs"><b>Categoría E, transeúnte</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>14,54</td><td>11,63</td><td>8,72</td></tr><tr><td>Doble uso individual</td><td>11,63</td><td>9,30</td><td>6,98</td></tr><tr><td>Sencilla</td><td>10,18</td><td>8,14</td><td>6,11</td></tr><tr><td>Cama supletoria</td><td>2,55</td><td>2,04</td><td>1,53</td></tr></table><p class="note">Si la usas para descansar, se paga según su categoría de descanso:</p><p class="obs"><b>Como descanso, categoría A</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>29,09</td><td>23,27</td><td>21,82</td></tr><tr><td>Doble uso individual</td><td>23,26</td><td>18,61</td><td>17,45</td></tr><tr><td>Sencilla</td><td>20,36</td><td>16,29</td><td>15,27</td></tr><tr><td>Cama supletoria</td><td>5,09</td><td>4,07</td><td>3,82</td></tr></table><p class="obs"><b>Como descanso, categoría B</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>24,93</td><td>19,94</td><td>18,70</td></tr><tr><td>Doble uso individual</td><td>19,94</td><td>15,95</td><td>14,96</td></tr><tr><td>Sencilla</td><td>17,44</td><td>13,95</td><td>13,08</td></tr><tr><td>Cama supletoria</td><td>4,36</td><td>3,49</td><td>3,27</td></tr></table><p class="obs"><b>Como descanso, categoría C</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>20,77</td><td>16,62</td><td>15,58</td></tr><tr><td>Doble uso individual</td><td>16,61</td><td>13,29</td><td>12,46</td></tr><tr><td>Sencilla</td><td>14,54</td><td>11,63</td><td>10,91</td></tr><tr><td>Cama supletoria</td><td>3,64</td><td>2,91</td><td>2,73</td></tr></table><p class="obs"><b>Como descanso, categoría D</b></p><table class="pt"><tr><th>Habitación</th><th>Oficiales</th><th>Subof.</th><th>Tropa</th></tr><tr><td>Doble</td><td>16,61</td><td>13,29</td><td>12,46</td></tr><tr><td>Doble uso individual</td><td>13,30</td><td>10,64</td><td>9,98</td></tr><tr><td>Sencilla</td><td>11,63</td><td>9,30</td><td>8,72</td></tr><tr><td>Cama supletoria</td><td>2,91</td><td>2,33</td><td>2,18</td></tr></table></details>
+    <details class="det"><summary>Comidas y servicios</summary>
+      <ul><li>En las logísticas <b>nunca pueden obligarte</b> a media pensión ni a pensión completa, tampoco si la usas de descanso.</li>
+      <li>En los alojamientos, la comida es la de la base y tampoco es obligatoria.</li>
+      <li>Si la residencia está dentro de una base, en general no puedes usar los servicios de la base.</li></ul></details>
+    <details class="det"><summary>Usarla para descansar</summary>
+      <ul><li>Solo si sobran plazas. Se aplican las prioridades de las residencias de descanso.</li>
+      <li>También pueden ir contigo: familiares de edad avanzada que convivan contigo, hijos mayores de 25 años que convivan contigo y te acompañen, hijos mayores de 25 que acompañen a un titular o beneficiario de edad avanzada por razones médicas o de asistencia, y menores que tengas en acogida.</li></ul></details>
+    <details class="det"><summary>Casos excepcionales</summary>
+      <ul><li>Si tienes una situación justificada que no encaja en las prioridades, preséntala en la residencia. El director hace un informe y decide la Inspección General del Ejército. Se concede solo el tiempo necesario y se revisa.</li>
+      <li>Puede haber habitaciones guardadas para familiares de heridos o fallecidos, víctimas de violencia de género sin otra vivienda y realojos por averías.</li></ul></details>
+    <details class="det"><summary>Convivencia</summary>
+      <ul><li>El reglamento tiene que estar en cada habitación, junto con la categoría y los precios.</li>
+      <li>Hay que valerse por uno mismo o ir con un beneficiario que ayude. El personal no puede hacerse cargo.</li>
+      <li>Tienes que tener siempre cubierta tu asistencia sanitaria.</li>
+      <li>Sin animales, salvo perros de asistencia acreditados.</li>
+      <li>Las quejas van al libro de recepción, no al personal que te atiende.</li>
+      <li><b>Avisa en 15 días hábiles</b> si cambia tu situación (destino, fin de curso o comisión) y eso afecta a tu prioridad. No hacerlo es un incumplimiento grave.</li></ul></details>
+    <details class="det"><summary>Incumplimientos y consecuencias</summary>
+      <ul><li><b>Leves:</b> no respetar el reglamento; falta de higiene o no dejar limpiar; aparatos eléctricos o de gas no autorizados; ruidos; malgastar agua o luz; retrasarse más de un mes en el pago; malos modos; descuidar las instalaciones; fumar donde no se puede; meter en la habitación a personas no autorizadas; no hacer caso al personal.</li>
+      <li><b>Consecuencia:</b> aviso (apercibimiento) o expulsión de 1 día a 3 meses.</li>
+      <li><b>Graves:</b> tres leves en un año; drogas; emborracharse si afecta a la convivencia; agresiones, acoso o insultos; entrar en zonas prohibidas; causar daños; robar; poner en peligro la seguridad; ceder la habitación a otra persona; no comunicar cambios; no pagar; usar la plaza para otra cosa.</li>
+      <li><b>Consecuencia:</b> expulsión de 3 meses y 1 día a 1 año, sin poder usar ninguna residencia ni alojamiento logístico de Tierra.</li>
+      <li><b>A la segunda expulsión</b> se pierde el derecho para siempre.</li>
+      <li><b>Tus garantías:</b> siempre tienen que oírte. En los graves hay expediente por escrito, puedes pedir pruebas y tienes 10 días hábiles para alegar contra la propuesta.</li>
+      <li><b>Plazos:</b> tienen 3 meses para empezar por un hecho leve y 6 por uno grave, y 6 meses como máximo para resolver y notificar. Recurso de alzada en 1 mes; recurrir no paraliza la decisión.</li></ul></details>
+    </div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: IT 05/26 de la Inspección General del Ejército (febrero de 2026). Las prioridades de las residencias logísticas y cómo pedirlas están en «Cómo funcionan las residencias logísticas (RLM)». Explicado con nuestras palabras: es una norma interna y no copiamos el documento. Si tienes un caso dudoso, pide a la residencia que te enseñe el apartado. No se incluyen la lista de alojamientos dentro de las bases, las unidades a las que sirven ni los datos de ocupación.</div></div>
+    </details>
+    <details class="ej"><summary>Residencias de estudiantes de Tierra: normas al detalle</summary>
+    <div class="card nd"><p class="note" style="margin:0 0 4px">Toca un tema para abrirlo.</p>
+    <details class="det"><summary>Para quién son</summary>
+      <ul><li><b>De estudiantes universitarios:</b> hijos y huérfanos menores de 25 años que estudian en un municipio distinto al del domicilio familiar. La convocatoria puede ampliar la edad según los estudios.</li>
+      <li>Si sobran plazas, también familiares de segundo grado en línea recta (nietos), con las mismas condiciones.</li>
+      <li><b>De preparación:</b> militares de tropa que preparan el ascenso a suboficial u oficial.</li>
+      <li>La gestionada por Tierra para universitarios es San Hermenegildo (Sevilla). Para preparación, Virgen del Puerto (Santoña) y Virgen de la Paz (Ronda).</li>
+      <li>Las que gestionan empresas tienen sus propias normas. En 2022 eran Vallehermoso (Madrid), Mateo Calabro (Barcelona) y María Cristina (Guadalajara).</li></ul></details>
+    <details class="det"><summary>Qué militares dan derecho a la plaza</summary>
+      <ul><li>De carrera de Tierra: activo, servicios especiales en programas de interés para la defensa, excedencia por cuidado de hijos o por violencia de género, suspenso de funciones sin cese en el destino, reserva, segunda reserva y retirado.</li>
+      <li>De complemento y tropa temporal de Tierra: activo, esas dos excedencias y suspenso de funciones sin cese.</li>
+      <li>Cuerpos Comunes, Armada y Aire, en las mismas situaciones. Guardia Civil, según convenio.</li>
+      <li>La plaza la pide el titular. Si está de comisión, ha fallecido o ha desaparecido, su cónyuge o pareja. En separaciones, quien tenga la custodia. Si han fallecido los dos, el huérfano con pensión o su representante. Si el titular es viudo y está de comisión, un familiar de primer grado o un beneficiario, mayores de edad.</li></ul></details>
+    <details class="det"><summary>Orden de prioridad</summary>
+      <ul><li><b>1.ª</b> Hijos y huérfanos de personal de Tierra y Cuerpos Comunes adscritos en activo, reserva con destino o excedencia por violencia de género.</li>
+      <li><b>2.ª</b> Los de ese personal en el resto de situaciones, segunda reserva o retirado.</li>
+      <li><b>3.ª</b> Los de Armada, Aire y Cuerpos Comunes no adscritos en activo, reserva con destino o excedencia por violencia de género.</li>
+      <li><b>4.ª</b> Los de ese personal en el resto de situaciones.</li>
+      <li><b>5.ª</b> Los de la Guardia Civil, si lo recoge el convenio.</li>
+      <li><b>6.ª</b> Otros casos excepcionales que autorice el Mando de Personal.</li>
+      <li><b>A igual prioridad:</b> cuenta la renta por persona de la familia y, si hay empate, el expediente académico.</li>
+      <li><b>Quien ya vive en la residencia va antes</b> para el curso siguiente, salvo informe desfavorable del director, haber agotado el tiempo, no aprovechar los estudios o fuerza mayor de un nuevo solicitante.</li></ul></details>
+    <details class="det"><summary>Cuántos años se puede estar</summary>
+      <ul><li><b>Grado:</b> los cursos de la carrera más 1 (más 2 si es de 360 créditos).</li>
+      <li><b>Máster:</b> 1 año si es de 60 créditos y 2 si es de 120.</li>
+      <li><b>Doctorado:</b> lo que dure el programa, sin pasar de la edad máxima.</li>
+      <li><b>Ciclo formativo de grado superior:</b> 2 años.</li>
+      <li><b>Preparar el ingreso en centros militares:</b> 3 cursos como máximo. Si no apruebas y sigues con una carrera, esos años cuentan como uno.</li>
+      <li>Si amplías estudios, te amplían el tiempo, descontando lo que llevas. Si cambias a otros de menos nivel y ya has superado su tiempo, causas baja.</li>
+      <li>Si entras con la carrera empezada, cuenta el curso en el que estás.</li>
+      <li>Un curso perdido por una causa grave e imprevista puede no contar: hay que pedirlo y justificarlo. En casos excepcionales, DIAPER puede dar un año más.</li></ul></details>
+    <details class="det"><summary>Aprovechar los estudios</summary>
+      <ul><li>Al empezar el tercer año no puedes tener pendiente más del 15 % de los créditos de primero. Después, igual con cada curso siguiente.</li>
+      <li>Hay que matricularse de 50 créditos como mínimo, si no es del curso completo.</li>
+      <li>Hay que entregar a tiempo la matrícula y las notas de cada curso.</li></ul></details>
+    <details class="det"><summary>Pensión, precio y fechas</summary>
+      <ul><li>De octubre a junio, pensión completa.</li>
+      <li>En julio y septiembre, solo alojamiento y solo si acreditas que lo necesitas por los estudios. Se paga por días. Si dan comidas esos meses, son obligatorias los días que estés.</li>
+      <li>El precio lo fija la convocatoria de cada año.</li>
+      <li>La tropa que se prepara paga alojamiento, manutención y los gastos de la enseñanza.</li></ul></details>
+    <details class="det"><summary>Horarios y vida diaria</summary>
+      <ul><li>Horario general: desayuno de 07:30 a 09:30, comida de 13:00 a 15:30 y cena de 21:00 a 22:30. Entrada controlada desde la 01:00. Visitas de 10:00 a 22:00. En fin de semana y festivos puede cambiar.</li>
+      <li>A las habitaciones solo pueden subir familiares de primer grado (o de segundo, si no hay de primero), con permiso del director. Las reuniones, en zonas comunes.</li>
+      <li>Prohibido el alcohol, los productos peligrosos, las armas y los animales, salvo perros guía.</li>
+      <li>En las mixtas, los dormitorios están separados por sexos.</li>
+      <li>Los residentes eligen decanos y pueden proponer mejoras al director. Si no están de acuerdo con una decisión, pueden pedir, de uno en uno, que la vea DIAPER.</li></ul></details>
+    <details class="det"><summary>Faltas</summary>
+      <ul><li><b>Leves:</b> desaseo, malos modos, mal uso de instalaciones, ausentarse menos de 24 horas sin avisar, descuidar las normas de seguridad.</li>
+      <li><b>Menos graves:</b> riñas sin agresión, tercera falta leve, ausentarse de 24 a 48 horas, desobedecer, no entregar documentos a tiempo, intentar engañar al personal, reunirse en habitaciones.</li>
+      <li><b>Graves:</b> riñas con agresión, faltar al respeto al personal, alcohol en la residencia, protestar de malas formas, tercera falta menos grave, ausentarse de 48 a 72 horas, negarse a cumplir normas, reuniones con ruido o molestias, difamar a residentes, entrar en la zona del otro sexo, poner en riesgo la seguridad.</li>
+      <li><b>Muy graves:</b> riñas con objetos peligrosos, emborracharse, romper material, ausentarse más de 72 horas, tercera falta grave, difamar o vejar al personal, apropiarse de cosas ajenas, difundir imágenes que atenten contra la dignidad de alguien, promover reclamaciones colectivas dentro de la residencia o protestas contra ella fuera o en redes sociales.</li>
+      <li><b>De especial gravedad:</b> drogas dentro o fuera, novatadas y acoso (también encubrirlos), repetir falta muy grave y mantener relaciones sexuales en la residencia.</li></ul></details>
+    <details class="det"><summary>Sanciones y recursos</summary>
+      <ul><li>Leves: amonestación verbal o reprensión escrita. Menos graves: reprensión escrita.</li>
+      <li>Graves: aviso de expulsión o expulsión de hasta 10 días.</li>
+      <li>Muy graves: expulsión de 10 días a 2 meses, o definitiva. De especial gravedad: expulsión definitiva.</li>
+      <li>Con expulsión definitiva no se puede entrar el curso siguiente en ninguna residencia de estudiantes de DIAPER.</li>
+      <li>Hasta las graves decide el director; el resto, el General Director de DIAPER. Siempre tienen que oír al residente.</li>
+      <li>Las leves y menos graves se borran al acabar el curso.</li>
+      <li>Recurso de alzada en 1 mes: contra el director, ante DIAPER; contra DIAPER, ante el Mando de Personal. <b>La sanción no se cumple</b> hasta que se resuelva el recurso o pase el plazo para recurrir.</li></ul></details>
+    <details class="det"><summary>Usarla como residencia logística</summary>
+      <ul><li>Es excepcional: solo si sobran plazas y no hay sitio en las logísticas ni en los alojamientos de la zona.</li>
+      <li>Primero, el personal destinado, en comisión o de curso en el municipio; después, el de otros municipios de la provincia; y después, transeúntes o pendientes de destino.</li>
+      <li>Hay que seguir teniendo pedida plaza en tu alojamiento y en tu residencia de referencia. Si te la dan, dejas la de estudiantes.</li>
+      <li>Periodos de 15 días renovables. Si hace falta para estudiantes, tienes que irte en 15 días como máximo.</li>
+      <li>La pensión completa es voluntaria y el precio es el de permanente desde el primer día.</li></ul></details>
+    </div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuentes: NT 06/22 de DIAPER (27/12/2022) e IT 04/26 (12/02/2026). La NT 06/22 es anterior a la IT 04/26: si no coinciden, pregunta a DIAPER. Y manda siempre la convocatoria de cada año. Explicado con nuestras palabras: es una norma interna y no copiamos el documento. Si tienes un caso dudoso, pide a la residencia que te enseñe el apartado.</div></div>
+    </details>
     <details class="ej"><summary>Tarjeta de identidad para hijos (18 a 25 años)</summary>
     <div class="card"><span class="title">Residencias de descanso sin ir acompañados</span>
       <ul><li>Para hijos no emancipados, mayores de 18 y menores de 25 años: permite usar las residencias militares de descanso del Ejército de Tierra sin ir acompañados por el titular.</li>
@@ -281,6 +555,81 @@
       <p style="margin:0">Gestiona las convocatorias centralizadas de las residencias de descanso del Aire.</p>
       <div class="acts"><a class="btn" href="mailto:docsera@mde.es">docsera@mde.es</a><a class="btn" href="tel:915032191">Llamar 91 503 21 91</a><a class="btn" href="tel:915032604">91 503 26 04</a><a class="btn" href="tel:915032598">91 503 25 98</a></div></div>
     </details>
+    <details class="ej"><summary>Residencias de descanso del Aire: normas al detalle</summary>
+    <div class="card nd"><p class="note" style="margin:0 0 4px">Toca un tema para abrirlo.</p>
+    <details class="det"><summary>Para quién es cada una</summary>
+      <ul><li><b>Oficiales y suboficiales:</b> El Prat, Málaga y Pollensa.</li>
+      <li><b>Oficiales:</b> Los Cogorros.</li>
+      <li><b>Suboficiales:</b> Navacerrada y Riu Clar.</li>
+      <li><b>Tropa:</b> Armilla y Los Alcázares.</li>
+      <li>Si no eres de la categoría a la que va destinada, también puedes pedirla, pero con 10 días de antelación como máximo en vez de un mes.</li></ul></details>
+    <details class="det"><summary>Quién tiene derecho</summary>
+      <ul><li>Militares profesionales, salvo los que tengan suspendida la condición de militar.</li>
+      <li>Retirados.</li>
+      <li>Viudos de los anteriores, mientras no cambie su estado civil.</li>
+      <li>Huérfanos que cobren pensión de clases pasivas por ellos.</li>
+      <li>Servicios especiales, solo en los casos de las letras b) e i) del artículo 18.1 del Real Decreto 1111/2015.</li>
+      <li>Excedencia por violencia de género.</li>
+      <li>Reservistas voluntarios que estén activados <b>al pedir la plaza y al usarla</b>.</li>
+      <li>Militares extranjeros destinados en España, según convenio.</li></ul></details>
+    <details class="det"><summary>Familia e invitados</summary>
+      <ul><li><b>Cónyuge</b> no separado, o pareja con al menos un año de convivencia estable, inscrita como pareja de hecho o demostrada por otro medio legal.</li>
+      <li><b>Hijos</b> tuyos o de tu cónyuge menores de 25 años, o mayores con discapacidad del 33 % o más. También los adoptados, tutelados o acogidos. Tienen que convivir contigo y depender de ti.</li>
+      <li><b>Convivir</b> es estar empadronado en el domicilio familiar. No se rompe por estudios, trabajo o tratamiento médico, ni cuando el hijo vive con el otro progenitor que tiene la custodia.</li>
+      <li><b>Depender</b> es no tener ingresos o que sean inferiores al IPREM. Es distinto de Tierra, donde el límite son 8.000 € brutos al año.</li>
+      <li><b>Invitados:</b> puedes llevarlos si caben en el alojamiento. Los pide el titular.</li></ul></details>
+    <details class="det"><summary>Cómo se pide</summary>
+      <ul><li>La solicitud la firma el titular, en el impreso, con los datos de familiares e invitados. Se envía a la residencia.</li>
+      <li>Mientras hay una convocatoria centralizada <b>no se puede pedir directamente</b> a la residencia: se sigue lo que diga la convocatoria.</li>
+      <li>Fuera de ella, se adjudica por orden de llegada. La residencia tiene que decirte si hay sitio o no.</li>
+      <li>Con menos de 48 horas no están obligados a atenderte.</li>
+      <li>Máximo 15 días; el director puede autorizar más.</li></ul></details>
+    <details class="det"><summary>Precio y pago</summary>
+      <ul><li>Se paga al final de la estancia, salvo que la convocatoria diga otra cosa. Tienen que darte factura.</li>
+      <li>El precio incluye el alojamiento, los muebles, la ropa, los utensilios, la luz, el agua, el gas y el material de limpieza.</li>
+      <li>El precio es por alojamiento y día, para el titular y su familia. Cada invitado suma 4,44 € al día; los menores de 12 años, y quien los cumpla ese año, no pagan.</li>
+      <li>Los precios de cada residencia están en su ficha. No incluyen el IVA.</li></ul></details>
+    <details class="det"><summary>Durante la estancia</summary>
+      <ul><li>Tienes que poder valerte por ti mismo o ir con alguien que se haga cargo. Indícalo en la solicitud.</li>
+      <li>No se puede ir con una enfermedad infectocontagiosa ni si tu estado de salud supone un peligro para los demás.</li>
+      <li><b>Mascotas:</b> decide cada residencia y puede cobrar un suplemento. Pregunta antes. Los perros guía se admiten siempre.</li>
+      <li>Al recoger las llaves firmas cuántas personas van. No se puede pasar de la capacidad.</li>
+      <li>Revisa el inventario al entrar y avisa si falta algo.</li>
+      <li>Hay ropa de cama y toallas, con cambio cada semana. Las viviendas llevan también mantelería y menaje de cocina.</li>
+      <li>Las viviendas hay que dejarlas limpias y ordenadas.</li>
+      <li>Respondes de tus familiares e invitados. Hay que identificarse si te lo piden.</li>
+      <li>Las quejas y sugerencias se presentan en la oficina de la residencia.</li></ul></details>
+    <details class="det"><summary>Penalizaciones</summary>
+      <ul><li>Se aplican por afectar a la convivencia, al material o a la gestión de la residencia, y por incumplir las normas o las convocatorias.</li>
+      <li><b>Leve:</b> 2 años sin poder pedir plaza. <b>Grave:</b> 4 años. <b>Muy grave:</b> 5 años.</li>
+      <li>Las decide el Subdirector de Asistencia al Personal. La norma no detalla qué conducta es leve, grave o muy grave.</li>
+      <li>También se aplican si incumples las normas en una residencia extranjera del CLIMS o de la Fuerza Aérea Portuguesa.</li></ul></details>
+    <details class="det"><summary>Residencias en el extranjero</summary>
+      <ul><li>A través del Aire puedes pedir residencias de países del CLIMS (Alemania, Bélgica, Bulgaria, Francia, Grecia, Hungría, Italia, Polonia, Portugal, República Checa y Rumanía) y de la Fuerza Aérea Portuguesa.</li>
+      <li>Normalmente se paga allí. Pueden pedirte un pago previo o los datos de una tarjeta por si anulas.</li>
+      <li>El viaje corre de tu cuenta.</li>
+      <li>Si las autoridades imponen restricciones, los gastos son tuyos y no dan derecho a compensación.</li></ul></details>
+    </div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: normas de las residencias de descanso del Ejército del Aire y del Espacio (05/03/2024). Explicado con nuestras palabras: es una norma interna y no copiamos el documento. Si tienes un caso dudoso, pide a la residencia que te enseñe el apartado.</div></div>
+    </details>
+    <details class="ej"><summary>Residencias logísticas del Aire: normas al detalle</summary>
+    <div class="card nd"><p class="note" style="margin:0 0 4px">Toca un tema para abrirlo.</p>
+    <details class="det"><summary>Cómo están clasificadas</summary>
+      <ul><li>Cada alojamiento va destinado a oficiales, suboficiales o tropa y marinería, y tiene una categoría de precio de la C a la E. Lo verás en su ficha.</li>
+      <li>Casi todos sirven a la vez de alojamiento logístico (ALM) y de residencia logística (RLM).</li>
+      <li>La mayoría dan desayuno, que sirve para justificar el gasto en las comisiones de servicio con dietas. Van marcadas con un asterisco (*).</li>
+      <li>Los alojamientos de los escuadrones de vigilancia aérea tienen pocas plazas y solo atienden al personal de 1.ª prioridad. Motril tiene además una residencia logística para oficiales y suboficiales.</li></ul></details>
+    <details class="det"><summary>Residencias de descanso usadas como logísticas</summary>
+      <ul><li><b>El Prat y Málaga</b> (oficiales y suboficiales) y la logística de <b>Motril:</b> también tropa que sea militar de carrera.</li>
+      <li><b>Navacerrada y Riu Clar</b> (suboficiales): también oficiales y tropa que sea militar de carrera.</li>
+      <li><b>Armilla y Los Alcázares</b> (tropa): también oficiales y suboficiales.</li>
+      <li><b>Los Cogorros</b> (oficiales): también suboficiales, solo si Navacerrada está completa.</li>
+      <li><b>Pollensa:</b> solo oficiales y suboficiales.</li>
+      <li>En todos los casos, únicamente si quedan plazas libres y no las pide nadie de la categoría a la que van destinadas.</li>
+      <li>Categoría de precio en este uso: C, salvo Riu Clar, que es D.</li></ul></details>
+    </div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: Instrucción 26/2024 del Jefe de Estado Mayor del Ejército del Aire y del Espacio, que cambia el anexo I de la Instrucción 21/2016. No tenemos el texto de la 21/2016: las prioridades, los plazos y los precios generales son los de la <a data-ley="om13/a9" href="#">OM 13/2009</a>. No se incluye la lista de los alojamientos que no son residencia.</div></div>
+    </details>
     <details class="ej"><summary>Normativa de Ejército del Aire y del Espacio</summary><div id="nor-EA"></div></details>
     <div class="card aviso"><span class="title">Aviso</span>
       <div class="note" style="margin-top:0">Datos tomados de las fichas de DIAPER, de las normas de cada Ejército y de las convocatorias estivales de 2026 de Tierra, Armada y Aire, a la espera de las de 2027. Plazas, categorías y contactos pueden haber cambiado: confirma siempre en la convocatoria vigente. Guía informativa no oficial.</div>
@@ -305,6 +654,22 @@
       <li><b>Antigüedad en fechas señaladas:</b> la de ingreso en las Fuerzas Armadas (régimen de reciprocidad).</li>
       <li><b>Renuncia en fechas señaladas:</b> Anexo V al Servicio de Acción Social.</li>
       <li>La resolución no te incluye en la posibilidad de llevar otros familiares o cuidadores (apartados 2.4 y 2.5).</li></ul></div>
+    <details class="ej"><summary>Quién puede usarlas (Orden INT/126/2021)</summary>
+    <div class="card"><span class="title">Titulares</span>
+      <ul><li>Guardias civiles en activo o reserva, y en excedencia si siguen sujetos al régimen general de derechos y obligaciones del Cuerpo. También retirados y en servicios especiales.</li>
+      <li>Alumnos de acceso directo a la Escala de Cabos y Guardias y a la de Oficiales, desde su nombramiento.</li>
+      <li>Militares, funcionarios y personal laboral de la Administración General del Estado que trabajen en el ámbito de la Guardia Civil y cobren por su Servicio de Retribuciones.</li>
+      <li>El cónyuge viudo o pareja de hecho. La pareja tiene que estar inscrita o en documento público al menos 2 años antes del fallecimiento, o tener hijos en común. Se pierde al casarse o formar otra pareja.</li>
+      <li>Los huérfanos de padre y madre, menores de 26 años o mayores con discapacidad del 33 % o más, si sus rentas no superan el IPREM. También pasan a ser titulares si el progenitor que vive pierde el derecho.</li>
+      <li>El resto de militares y los cuerpos militares o policiales extranjeros, si hay acuerdo de reciprocidad.</li></ul></div>
+    <div class="card"><span class="title">Beneficiarios y otros casos</span>
+      <ul><li><b>Beneficiarios:</b> el cónyuge no separado ni divorciado o pareja, y los hijos con las condiciones de edad y rentas anteriores que convivan con el titular. No se exige convivir si el titular no tiene la custodia.</li>
+      <li><b>En casos excepcionales y justificados:</b> otros familiares hasta segundo grado, y quien cuide a un usuario enfermo, con discapacidad o limitación, siempre que acompañe al titular.</li>
+      <li><b>Solo el titular puede pedir la residencia.</b> Incumplir las normas puede costarte la plaza y quedar fuera de próximas convocatorias.</li>
+      <li><b>De Unidad:</b> para destino o comisión de servicio; si sobran plazas, también para otros motivos, pero te la pueden quitar si hace falta.</li>
+      <li><b>De Estudiantes:</b> hijos y huérfanos en enseñanza superior, que no vivan en la localidad de la residencia. Si no acreditas dónde vives, quedas excluido.</li></ul>
+      <div class="note">Texto literal: <a data-ley="int126/a4" href="#">artículo 4</a>, <a data-ley="int126/a5" href="#">5</a>, <a data-ley="int126/a7" href="#">7</a>, <a data-ley="int126/a8" href="#">8</a> y <a data-ley="int126/an" href="#">anexo de precios</a>.</div></div>
+    </details>
     <details class="ej"><summary>Beneficiarios y condiciones</summary>
     <div class="card"><ul><li><b>Hijos:</b> menores de 26 años (sin cumplirlos en 2026 a la fecha de inicio) o mayores con discapacidad igual o superior al 33 %, con convivencia y dependencia económica (rentas de 2025 inferiores a 8.400 €). Hay excepciones a la convivencia en casos de custodia.</li>
       <li>La concesión es personal e intransferible: el titular debe hacerse cargo del apartamento.</li>
@@ -402,7 +767,7 @@
 </ul><div class="note">Tal como figuran en el Anexo VII.</div></div></details>
     <div class="card"><span class="title">Impresos y resolución</span>
       <div class="acts"><a class="btn" href="fichas/gc-anexo-iii-no-veraniega.pdf" target="_blank" rel="noopener">Anexo III: no veraniega</a><a class="btn" href="fichas/gc-anexo-iv-fechas-senaladas.pdf" target="_blank" rel="noopener">Anexo IV: Navidad y S. Santa</a><a class="btn" href="fichas/gc-anexo-v-renuncia.pdf" target="_blank" rel="noopener">Anexo V: renuncia</a><a class="btn" href="fichas/gc-anexo-vi-consentimiento.pdf" target="_blank" rel="noopener">Anexo VI: consentimiento</a><a class="btn" href="fichas/gc-anexo-vii-directorio.pdf" target="_blank" rel="noopener">Anexo VII: directorio</a><a class="btn" href="fichas/gc-resolucion-2026-27.pdf" target="_blank" rel="noopener">Resolución completa</a></div></div>
-    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: Resolución de 25 de agosto de 2026 (BOGC n.º 71, 01/09/2026), que remite a la Orden INT/126/2021 y a la Orden General 38/2021. No incluye la temporada de verano.</div></div>
+    <div class="card aviso"><div class="note" style="margin-top:0">Fuente: Resolución de 25 de agosto de 2026 (BOGC n.º 71, 01/09/2026), que remite a la <a data-ley="int126" href="#">Orden INT/126/2021</a> y a la Orden General 38/2021. No incluye la temporada de verano.</div></div>
   </section>
   <section id="p-IS" hidden>
     <div class="rev">✔ Datos revisados con las fuentes oficiales el 11/12/2026.</div>
@@ -512,14 +877,14 @@
     <div class="card" id="idx"><span class="title">📑 Índice de ayuda</span><div id="idxl"></div></div>
     <details class="ej" id="faq"><summary>❓ Preguntas frecuentes</summary>
     <div class="card">
-      <details class="det"><summary>¿Cuánto tardan en contestar?</summary><div class="note">El plazo se cuenta desde que envías la solicitud, no desde la fecha de entrada.<ul><li><b>Tierra, descanso (fuera del verano):</b> máximo 3 días hábiles si eres de 1.ª prioridad y 5 días hábiles en el resto; con acompañantes que no son beneficiarios, 30 días naturales antes de la entrada.</li><li><b>Tierra, descanso (verano):</b> lo que diga la convocatoria estival, tanto en el sorteo como en la petición directa.</li><li><b>Tierra, logística (RLM):</b> 5 días en uso principal; como descanso, si es posible, 15 días antes de la entrada.</li><li><b>Guardia Civil (temporada no veraniega):</b> las peticiones se evalúan cada martes hábil.</li><li><b>Quejas y sugerencias en Tierra:</b> 20 días hábiles.</li><li><b>Armada, Aire e ISFAS:</b> no hemos encontrado un plazo de respuesta publicado; si tarda, llama a la residencia.</li></ul><button type="button" class="lnk" data-ir="ET" data-s="Cómo solicitar plaza">Ver en Tierra › Cómo solicitar plaza</button></div></details>
+      <details class="det"><summary>¿Cuánto tardan en contestar?</summary><div class="note">El plazo se cuenta desde que envías la solicitud, no desde la fecha de entrada.<ul><li><b>Tierra, descanso (fuera del verano):</b> máximo 3 días hábiles si eres de 1.ª prioridad y 5 días hábiles en el resto; con acompañantes que no son beneficiarios, 30 días naturales antes de la entrada.</li><li><b>Tierra, descanso (verano):</b> lo que diga la convocatoria estival, tanto en el sorteo como en la petición directa.</li><li><b>Tierra, logística (RLM):</b> 5 días en uso principal; como descanso, si es posible, 15 días antes de la entrada.</li><li><b>Guardia Civil (temporada no veraniega):</b> las peticiones se evalúan cada martes hábil.</li><li><b>Quejas y sugerencias en Tierra:</b> 20 días hábiles.</li><li><b>Armada y Aire:</b> fuera de las convocatorias, 72 horas como máximo desde la solicitud (<a data-ley="om13/a17" href="#">OM 13/2009, apartado decimoséptimo</a>). Si tarda, llama a la residencia.</li><li><b>ISFAS:</b> no hemos encontrado un plazo de respuesta publicado; si tarda, llama.</li></ul><button type="button" class="lnk" data-ir="ET" data-s="Cómo solicitar plaza">Ver en Tierra › Cómo solicitar plaza</button></div></details>
       <details class="det"><summary>¿Con cuánta antelación puedo pedir plaza?</summary><div class="note"><ul><li><b>Tierra, descanso (fuera del verano):</b> 3 meses (activo, reserva destinado y demás de 1.ª prioridad), 2 meses (2.ª y 3.ª prioridad) y 30 días el resto (45 en Baleares y Canarias).</li><li><b>Tierra, logística (RLM):</b> hasta dos meses antes.</li><li><b>Armada (fuera de la convocatoria):</b> entre un mes y 48 horas antes; en Canarias y Baleares, hasta 3 meses.</li><li><b>Aire:</b> hasta 1 mes (categorías a las que va destinada) o 10 días (resto); mínimo 48 h.</li><li><b>ISFAS:</b> temporada alta, del 1 de febrero al 31 de marzo; resto del año, entre 2 meses y 48 h (Jorge Juan) o 72 h (Gutiérrez Mellado).</li><li><b>Guardia Civil:</b> la petición debe llegar como mucho 30 días naturales antes del inicio.</li><li><b>Extranjero (CLIMS):</b> entre tres meses y quince días antes.</li></ul></div></details>
-      <details class="det"><summary>¿Cómo renuncio y qué pasa si lo hago tarde?</summary><div class="note"><ul><li><b>Tierra, descanso (fuera del verano):</b> al menos 2 días hábiles antes; si no, se cobran 24 horas, salvo fuerza mayor.</li><li><b>Tierra, logística (RLM):</b> al menos 24 horas antes; si no, pueden facturar la primera noche.</li><li><b>Armada (convocatoria estival):</b> 7 días naturales desde la publicación, con el apéndice F, a accionsocialestival@mde.es. Después, solo justificadas; si no, 2 años de penalización.</li><li><b>Aire (convocatoria de invierno):</b> avisa cuanto antes a la DAP.</li><li><b>Guardia Civil:</b> máximo 5 días naturales desde la notificación o la publicación de adjudicatarios.</li><li><b>ISFAS:</b> por escrito y cuanto antes; con menos de 15 días cuenta como estancia disfrutada.</li><li><b>Extranjero:</b> sin penalización hasta 30 días antes; después, 30 % (100 % si no te presentas), salvo fuerza mayor.</li></ul></div></details>
-      <details class="det"><summary>¿Cuántos días puedo quedarme?</summary><div class="note"><ul><li><b>Tierra, descanso:</b> 15 días; en temporada baja, prorrogable hasta 30.</li><li><b>Tierra, logística (RLM):</b> como descanso, 15 días prorrogables; como alojamiento logístico, 6 meses prorrogables.</li><li><b>Aire:</b> 15 días, ampliable por la dirección.</li><li><b>Guardia Civil:</b> máximo 10 días seguidos, prorrogables si nadie más pide esas fechas.</li><li><b>ISFAS:</b> por quincenas en temporada alta; prórrogas si hay plazas libres.</li></ul></div></details>
+      <details class="det"><summary>¿Cómo renuncio y qué pasa si lo hago tarde?</summary><div class="note"><ul><li><b>Tierra, descanso (fuera del verano):</b> al menos 2 días hábiles antes; si no, se cobran 24 horas, salvo fuerza mayor. Si te vas antes de lo previsto, avisa también con 2 días hábiles.</li><li><b>Tierra, logística (RLM):</b> al menos 24 horas antes; si no, pueden facturar la primera noche.</li><li><b>Armada (convocatoria estival):</b> 7 días naturales desde la publicación, con el apéndice F, a accionsocialestival@mde.es. Después, solo justificadas; si no, 2 años de penalización.</li><li><b>Aire (convocatoria de invierno):</b> avisa cuanto antes a la DAP.</li><li><b>Guardia Civil:</b> máximo 5 días naturales desde la notificación o la publicación de adjudicatarios.</li><li><b>ISFAS:</b> por escrito y cuanto antes; con menos de 15 días cuenta como estancia disfrutada.</li><li><b>Extranjero:</b> sin penalización hasta 30 días antes; después, 30 % (100 % si no te presentas), salvo fuerza mayor.</li></ul></div></details>
+      <details class="det"><summary>¿Cuántos días puedo quedarme?</summary><div class="note"><ul><li><b>Tierra, descanso:</b> 15 días; en temporada baja, prorrogable hasta 30.</li><li><b>Tierra, logística (RLM):</b> mientras dure el destino, la comisión o el curso, con un máximo de 3 años si hay lista de espera y falta sitio; como descanso, 15 días prorrogables; como alojamiento logístico, 6 meses prorrogables.</li><li><b>Aire:</b> 15 días, ampliable por la dirección.</li><li><b>Guardia Civil:</b> máximo 10 días seguidos, prorrogables si nadie más pide esas fechas.</li><li><b>ISFAS:</b> por quincenas en temporada alta; prórrogas si hay plazas libres.</li></ul></div></details>
       <details class="det"><summary>¿Quién puede venir conmigo?</summary><div class="note"><ul><li>Cónyuge o pareja de hecho, e hijos menores de 25 años (o mayores con discapacidad igual o superior al 33 %) que convivan y dependan del titular. En la Guardia Civil, hijos menores de 26.</li><li>En Tierra, los hijos de 18 a 25 años pueden ir sin el titular con la tarjeta de identidad para hijos.</li><li>En Tierra, en temporada baja y si hay plazas, también otros acompañantes que no son beneficiarios: familiares de 1.º y 2.º grado (15 días, prorrogables otros 15) u otras personas (7 días, prorrogables otros 7), con el titular alojado. Pagan sin descuento por empleo; sí se aplica el de familia numerosa.</li></ul><button type="button" class="lnk" data-ir="MAS" data-s="Quién puede usarlas">Ver en Ayuda › Quién puede usarlas</button></div></details>
-      <details class="det"><summary>¿Puedo llevar a mi perro?</summary><div class="note">En las residencias de Tierra (descanso y logísticas) no se admiten animales, salvo perros de asistencia. Tampoco en la Guardia Civil ni en Gutiérrez Mellado (ISFAS). En las demás, pregunta a la residencia.</div></details>
+      <details class="det"><summary>¿Puedo llevar a mi perro?</summary><div class="note">En las residencias de Tierra (descanso y logísticas) no se admiten animales, salvo perros de asistencia. Tampoco en la Guardia Civil ni en Gutiérrez Mellado (ISFAS). En el Aire lo decide cada residencia, que puede cobrar un suplemento (Riu Clar no los admite); los perros guía entran siempre. En las demás, pregunta a la residencia.</div></details>
       <details class="det"><summary>¿Puedo ir a residencias de otro Ejército?</summary><div class="note"><ul><li><b>Tierra:</b> el personal de carrera de Armada, Aire y Cuerpos Comunes no adscritos tiene la 3.ª prioridad en descanso; la tropa temporal, la 8.ª.</li><li><b>Armada:</b> en su convocatoria estival pueden pedir militares de Tierra, Aire y Cuerpos Comunes no adscritos, solo en residencias de la Armada.</li><li><b>Aire (convocatoria de invierno):</b> primero Aire y Cuerpos Comunes adscritos; después Tierra y Armada.</li><li><b>Guardia Civil:</b> los militares no destinados en ella tienen la 8.ª prioridad, si hay reciprocidad.</li><li><b>ISFAS:</b> sus centros son comunes a los tres Ejércitos.</li></ul></div></details>
-      <details class="det"><summary>No me contestan o quiero quejarme: ¿qué hago?</summary><div class="note">Primero llama o escribe a la residencia (teléfono y correo en su ficha). En Tierra, las quejas y sugerencias van con el Anexo X y se responden en 20 días hábiles; si no, escribe a diaper-centrosdedescanso@et.mde.es.</div></details>
+      <details class="det"><summary>No me contestan o quiero quejarme: ¿qué hago?</summary><div class="note">Primero llama o escribe a la residencia (teléfono y correo en su ficha). En Tierra, las quejas y sugerencias van con el Anexo X y se responden en 20 días hábiles; si no, escribe a diaper-centrosdedescanso@et.mde.es. En el Aire se presentan en la oficina de la residencia.</div></details>
       <div class="note">Respuestas resumidas de la propia app. Si tu duda no está, usa «💬 Pregúntanos».</div>
     </div></details>
     <details class="ej" id="favd"><summary>⭐ Mis favoritas</summary><div id="favl"></div></details>
@@ -527,6 +892,7 @@
     <details class="ej"><summary>🧮 Calculadora de precio</summary><div class="card calc" id="calc"></div></details>
     <details class="ej"><summary>📥 Guardar fichas sin conexión</summary><div class="card" id="offw"></div></details>
     <details class="ej"><summary>Normativa general</summary><div id="nor"></div></details>
+    <button type="button" class="btn" data-ley="" style="display:flex;width:100%;margin:0 0 14px;font:inherit;font-weight:800">📖 Texto de las normas, artículo por artículo</button>
     <details class="ej"><summary>Quién puede usarlas</summary>
     <div class="card"><span class="title">Quién puede usarlas (descanso)</span>
       <ul><li><b>👩 Viudas y viudos de militares:</b> también pueden usar las residencias (como cónyuge viudo, con pensión de clases pasivas o, en Tierra, también del régimen general de la Seguridad Social, mientras no contraigan nuevo vínculo). Los huérfanos también, con las condiciones de abajo.</li>
@@ -534,7 +900,92 @@
       <li><b>Beneficiarios:</b> cónyuge no separado ni divorciado o pareja de hecho; cónyuge viudo (o pareja) con pensión de clases pasivas o, en Tierra, también del régimen general de la Seguridad Social, mientras no contraiga nuevo vínculo; hijos o huérfanos menores de 25 años, o mayores con discapacidad igual o superior al 33 %, con rentas brutas anuales de hasta 8.000 € (o la cifra del IRPF para la deducción por hijos) y que convivan con el titular. No se exige convivencia si el titular no tiene la guarda y custodia. Cuentan también los hijos del cónyuge que convivan con el titular. En Tierra, no cuenta como beneficiario el cónyuge o pareja de quien está en excedencia por violencia de género.</li>
       <li>En las convocatorias de máxima afluencia tiene siempre prioridad el militar en servicio activo, reserva destinado o excedencia por violencia de género.</li>
       <li>Cada Ejército puede añadir requisitos. En el Aire: valerse por sí mismo (o ir acompañado) y no padecer enfermedades infectocontagiosas.</li></ul>
-      <div class="note">Fuente: OM 13/2009, apartados octavo y décimo (común a Tierra, Armada y Aire), desarrollada por las normas de cada Ejército. Para Tierra, mira «Cómo solicitar plaza › Prioridades en residencias de descanso (IT 04/26)» en su pestaña.</div></div>
+      <div class="note">Fuente: OM 13/2009, <a data-ley="om13/a8" href="#">apartados octavo</a> y <a data-ley="om13/a10" href="#">décimo</a> (común a Tierra, Armada y Aire), desarrollada por las normas de cada Ejército. Para Tierra, mira «Cómo solicitar plaza › Prioridades en residencias de descanso (IT 04/26)» en su pestaña.</div></div>
+    </details>
+    <details class="ej"><summary>Normas comunes de Tierra, Armada y Aire (OM 13/2009)</summary>
+    <div class="card"><span class="title">Tipos de residencia</span>
+      <ul><li><b>Alojamiento logístico (ALM):</b> dentro o al lado de una base. Para militares destinados, en comisión sin dietas o haciendo cursos en esa instalación. Si sobran plazas, también para los de otras unidades del municipio o de municipios próximos que no tengan alojamiento. Familiares, solo si sobran plazas y lo permiten las normas de cada Ejército.</li>
+      <li><b>Residencia logística (RLM):</b> normalmente fuera de las bases. Para quien no tiene plaza en su alojamiento y está destinado, de curso o en comisión en el municipio o en otros próximos. Primero, el personal de ese Ejército y el que está destinado en sus unidades; si quedan plazas, el de otros Ejércitos y cuerpos comunes.</li>
+      <li><b>Familia en una RLM:</b> tus beneficiarios pueden alojarse contigo, aunque tú estés fuera por el servicio, si no perjudica a la función principal.</li>
+      <li><b>RLM como descanso:</b> solo si sobran plazas. La necesidad logística manda siempre, <b>aunque ya tengas la reserva confirmada</b>.</li>
+      <li><b>Descanso (RMD):</b> para el militar y su familia, 10 o 15 días como máximo cada vez, según la convocatoria. Fuera de la temporada de convocatoria pueden autorizar más de 15 días, al mismo precio.</li>
+      <li><b>Plazas libres en descanso:</b> pueden usarse como logísticas o de estudiantes, con las condiciones y los precios de ese uso (cambio de la OM 45/2022).</li>
+      <li><b>Estudiantes (RME):</b> para hijos de militares que estudian fuera de la localidad del domicilio familiar, y para tropa y marinería que prepara la promoción interna. Algunas, si sobran plazas y no hay sitio en las RLM, pueden usarse como logísticas.</li>
+      <li><b>Atención a mayores (RMAM):</b> para el militar retirado y su cónyuge o cónyuge viudo que lo necesiten. Se entra por baremo: cuentan sobre todo las situaciones graves de necesidad, la renta, no tener familiares que puedan hacerse cargo y la necesidad de atención médica. Pueden tener servicio para personas que no se valen por sí mismas.</li></ul>
+      <div class="note">Texto literal: <a data-ley="om13/a4" href="#">apartado cuarto</a>, <a data-ley="om13/a5" href="#">quinto</a> y <a data-ley="om45" href="#">OM 45/2022</a>.</div></div>
+    <div class="card"><span class="title">Quién puede ir a cada una</span>
+      <ul><li><b>Alojamientos y residencias logísticas:</b> en servicio activo, reserva destinado o excedencia por violencia de género (los dos primeros meses). En las RLM, militares de carrera y de complemento.</li>
+      <li><b>También, después de los anteriores:</b> alumnos de la enseñanza militar, reservistas voluntarios mientras están activados, beneficiarios que acompañen al titular, el resto de militares como descanso si hay vacantes y quien añada cada Ejército.</li>
+      <li><b>Estudiantes:</b> hijos o huérfanos que cumplan las condiciones de beneficiario y con el domicilio familiar en otra localidad. Cada Ejército puede ampliar la edad según los estudios.</li>
+      <li><b>Mayores:</b> militares retirados con 65 años cumplidos y militares en segunda reserva, de ese Ejército o de los cuerpos comunes adscritos a su acción social, y su cónyuge, viudo o pareja de hecho.</li>
+      <li><b>Si te suspenden de funciones, o sigues en excedencia por violencia de género pasados los dos meses</b> (mientras te cuente como tiempo de servicios): puedes quedarte en el alojamiento o residencia logística donde ya estabas.</li>
+      <li>Las prioridades que marca la orden las tienen que respetar las normas de cada Ejército y las convocatorias.</li></ul>
+      <div class="note">Texto literal: <a data-ley="om13/a8" href="#">apartado octavo</a>, <a data-ley="om13/a9" href="#">noveno</a>, <a data-ley="om13/a10" href="#">décimo</a> y <a data-ley="om13/d1" href="#">disposición adicional</a>.</div></div>
+    <div class="card"><span class="title">Cómo se pide y cuándo contestan</span>
+      <ul><li>En los alojamientos, las RLM y las de descanso fuera de la temporada de convocatoria, se pide a la dirección de la residencia por cualquier medio: correo, teléfono, aplicación… En persona, cuando haga falta.</li>
+      <li><b>Tienen que contestar con tiempo suficiente y, como máximo, en 72 horas</b> desde la solicitud. Las normas de Tierra ponen sus propios plazos, que están en su pestaña.</li>
+      <li>Si pides una RLM para descanso, el «sí» siempre queda condicionado a que no haga falta para uso logístico.</li></ul>
+      <div class="note">Texto literal: <a data-ley="om13/a17" href="#">apartado decimoséptimo</a>.</div></div>
+    <div class="card"><span class="title">Precios y descuentos</span>
+      <ul><li><b>Alojamiento logístico (ALM):</b> al militar no se le cobra el alojamiento; el resto de servicios, sí.</li>
+      <li><b>RLM y descanso, precio base de 2009 por día:</b> doble 20 €, doble de uso individual 16 €, sencilla 14 €, cama supletoria 3,50 €, aparcamiento 1 €. Salones para actos, 1,60 € por persona.</li>
+      <li><b>Según la categoría de la residencia:</b> A, +40 %; B, +20 %; C, igual; D, −20 %; E, −30 %.</li>
+      <li><b>Por empleo:</b> oficiales, sin descuento; suboficiales, 20 %; tropa y marinería, 40 %.</li>
+      <li><b>Por familia numerosa:</b> 15 % la general y 25 % la especial. Hay que acreditarlo.</li>
+      <li><b>Personal permanente, 50 % menos</b> (solo en uso logístico): destinado, de curso o en comisión sin dietas, si te alojas 15 días o más.</li>
+      <li><b>Transeúnte, sin ese descuento:</b> estancias de menos de 15 días, y quien cobra dietas o indemnización por residencia eventual aunque esté más tiempo.</li>
+      <li><b>Tope de descuentos sumados:</b> 70 % en RLM, 25 % en descanso (35 % si hay rebaja de temporada baja) y 40 % en estudiantes.</li>
+      <li><b>Estudiantes:</b> 180 € al mes en régimen de internado (precio de 2009).</li>
+      <li><b>Mayores válidos:</b> el 75 % de los ingresos netos mensuales, sin contar las pagas extra. <b>Asistidos:</b> el 90 %. En un matrimonio, si ingresan los dos, ese porcentaje de lo de ambos; si ingresa uno, ese porcentaje de la mitad de lo que ganan entre los dos. Aquí no hay descuentos.</li>
+      <li><b>Suben solos cada año</b> con el IPC de hoteles, cafés y restaurantes, y hay que sumar el IVA. Para saber lo que se paga hoy, mira la calculadora y la ficha de cada residencia.</li>
+      <li>En cada habitación tiene que haber a la vista un documento con la categoría, los precios y los descuentos.</li></ul>
+      <div class="note">Texto literal: <a data-ley="om13/an" href="#">anexo de precios</a> y <a data-ley="om13/a15" href="#">apartado decimoquinto</a>.</div></div>
+    </details>
+    <details class="ej"><summary>«Coliving» del INVIED en Madrid (OM 25/2026)</summary>
+    <div class="card"><span class="title">Quién puede pedirlo</span>
+      <ul><li>Militares profesionales en servicio activo o reserva, con destino en la zona o en comisión de servicio (también cursos) que obligue a desplazarse allí.</li>
+      <li>En servicio activo pendientes de destino en la zona.</li>
+      <li>En excedencia por violencia de género.</li>
+      <li>Reservistas voluntarios activados más de 15 días, si les supone cambiar de localidad.</li>
+      <li><b>No puedes tenerlo si</b> usas una vivienda militar o un pabellón de cargo en la zona, o si tienes allí una vivienda en propiedad. Excepción: en comisión de servicio, si esa vivienda no cuenta como tu residencia.</li></ul>
+      <div class="note">Texto literal: <a data-ley="om25/a5" href="#">artículo 5</a> y <a data-ley="om25/a17" href="#">artículo 17</a>.</div></div>
+    <div class="card"><span class="title">Cómo se pide</span>
+      <ul><li>Por la sede electrónica de Defensa (ACCEDA), con su formulario, dirigido a la Dirección Gerencia del INVIED. Si falta algo, tienes 10 días para corregirlo; si no, te dan por desistido.</li>
+      <li>Contestan en 3 meses como máximo. <b>Si no contestan, se entiende concedido.</b></li>
+      <li><b>Primero:</b> los que ocupan destino, en activo o reserva, y después quien está en excedencia por violencia de género. <b>Luego:</b> los que van en comisión con dietas y, después, en comisión sin dietas.</li>
+      <li>Si no entras el día que dice la resolución, pierdes la plaza.</li></ul>
+      <div class="note">Texto literal: <a data-ley="om25/a8" href="#">artículos 8</a>, <a data-ley="om25/a10" href="#">10</a> y <a data-ley="om25/a12" href="#">12</a>.</div></div>
+    <div class="card"><span class="title">Cuánto cuesta (sin IVA)</span>
+      <ul><li><b>Al mes:</b> individual, 415 €; doble compartida, 345 € por persona. Suboficiales, 10 % menos; tropa y marinería, 15 % menos.</li>
+      <li><b>Si cobras la compensación por cambio de destino:</b> +50 %, y sobre eso el descuento de tu empleo. En cuanto dejas de cobrarla, el recargo se quita solo.</li>
+      <li><b>Menos de un mes, en comisión con dietas:</b> 55 € al día oficiales y suboficiales, y 40 € tropa y marinería. <b>Sin dietas:</b> 30 € y 15 €.</li>
+      <li><b>Familiares que se alojen un tiempo:</b> 25 € por persona y día.</li>
+      <li>Pueden actualizarlo cada año.</li></ul>
+      <div class="note">Texto literal: <a data-ley="om25/d1" href="#">disposición adicional única</a> y <a data-ley="om25/a14" href="#">artículo 14</a>.</div></div>
+    <div class="card"><span class="title">Cuánto dura y cuándo se pierde</span>
+      <ul><li>24 meses, prorrogables hasta un máximo de 4 años, mientras sigas cumpliendo las condiciones.</li>
+      <li>Se pierde por cesar en el destino de la zona (salvo que te den otro allí), por acabar el tiempo máximo, por incumplir las obligaciones, por acabarse el contrato del edificio o por renunciar (avisando 15 días hábiles antes).</li>
+      <li>Si es por incumplir, no puedes volver a pedirlo en 1 año.</li>
+      <li>Al perderlo tienes 15 días hábiles para irte. También pueden cambiarte la plaza o acabar antes por necesidades del servicio, avisando 30 días naturales antes.</li>
+      <li><b>Prohibido:</b> subarrendar o ceder la plaza, usarla para un negocio y darle un uso que no sea vivir en ella. Hay que cuidar el edificio y respetar las normas de convivencia.</li></ul>
+      <div class="note">Texto literal: <a data-ley="om25/a11" href="#">artículos 11</a>, <a data-ley="om25/a16" href="#">16</a>, <a data-ley="om25/a18" href="#">18</a> y <a data-ley="om25/a6" href="#">6</a>.</div></div>
+    </details>
+    <details class="ej"><summary>Vivir en otro municipio, distinto al de tu destino</summary>
+    <div class="card"><span class="title">Qué te piden (Orden DEF/2096/2015)</span>
+      <ul><li>Que el municipio esté en España.</li>
+      <li>Que puedas cumplir bien todas tus obligaciones, y en buen estado físico y mental: jornada, guardias, servicios y horarios especiales.</li>
+      <li>Que puedas incorporarte en <b>2 horas como máximo</b> desde que te llamen. En algunas unidades el plazo puede ser menor.</li>
+      <li>Si tienes pabellón de cargo, tu residencia es ese pabellón.</li>
+      <li>Que te lo autoricen no te libra de cumplir horarios, guardias y servicios.</li></ul>
+      <div class="note">Texto literal: <a data-ley="def2096/a4" href="#">artículo 4</a>.</div></div>
+    <div class="card"><span class="title">Cómo se pide</span>
+      <ul><li>Por conducto reglamentario, con el modelo del anexo de la orden. Decide el jefe de tu unidad, buque, centro o establecimiento, por escrito, explicando el motivo y después de oírte.</li>
+      <li>Tiene <b>15 días hábiles</b> desde el día siguiente a presentarla a tu superior inmediato. <b>Si no contesta, se entiende concedida.</b></li>
+      <li><b>Por motivos familiares, personales o de seguridad</b>, extraordinarios y justificados, pueden autorizarte aunque no cumplas las condiciones anteriores.</li>
+      <li>Pueden negarla o retirarla por causas sobrevenidas y necesidades del servicio, durante un tiempo concreto y explicándolo por escrito.</li>
+      <li>Tienes que comunicar a tu unidad tu dirección, tus teléfonos y tu correo, y tenerlos al día.</li>
+      <li>Pendiente de destino o en reserva sin destino: puedes vivir en cualquier municipio de España; solo tienes que dar tus datos de contacto.</li></ul>
+      <div class="note">Texto literal: <a data-ley="def2096/a5" href="#">artículos 5</a>, <a data-ley="def2096/a6" href="#">6</a>, <a data-ley="def2096/a7" href="#">7</a> y <a data-ley="def2096/d3" href="#">disposición adicional tercera</a>.</div></div>
     </details>
     <details class="ej"><summary>Enlaces y régimen de alimentación</summary>
     <div class="card"><span class="title">Enlaces oficiales</span>
@@ -548,8 +999,8 @@
     </details>
   </section>
   <div class="card xapp" id="xapp"><span class="title">📲 Comparte la app</span><p class="note">Si te ha servido, mándasela a un compañero.</p><button type="button" data-share data-title="Residencias FAS" data-text="Residencias FAS: precios, fechas, teléfonos y mapa de las residencias militares de descanso. App no oficial." data-url="https://residencias.appsfas.com/">↗ Compartir app</button><a href="https://t.me/+3g32uR4gTRBhN2U0" target="_blank" rel="noopener"><b>💬 Grupo de Telegram</b><small>Novedades, dudas y sugerencias de las apps FAS</small></a><span class="title" style="margin-top:16px">Más apps para militares</span><a href="https://conciliacion.appsfas.com/"><b>👪 Guía Conciliación</b><small>Permisos, reducciones, descansos y calculadoras</small></a><a href="https://desvinculacion.appsfas.com/"><b>📝 Guía Desvinculación</b><small>Pasos, plazos, dinero y papeles al terminar el compromiso</small></a><a href="https://compensacion.appsfas.com/"><b>💶 Compensación económica</b><small>Cuantía por cambio de destino (INVIED)</small></a><a href="https://tgcf.appsfas.com/"><b>🏃 Calculadora TGCF</b><small>Puntuación de las pruebas físicas</small></a><a href="https://baremo.appsfas.com/"><b>📊 Baremo permanencia</b><small>Calcula tu puntuación</small></a><a href="https://fisicas.appsfas.com/"><b>⏱️ Pruebas de permanencia</b><small>Calculadora de pruebas físicas</small></a><a href="https://appsfas.com/"><b>📱 Todas las apps</b><small>appsfas.com</small></a></div>
-<div class="card aviso" id="leg"><span class="title">Aviso legal</span><div class="note" style="margin-top:0">Información orientativa y no oficial. El autor no se hace responsable de errores, omisiones o cambios posteriores. Prevalece siempre lo que indiquen las residencias, la normativa vigente (OM 13/2009, OM 45/2022 y demás) y la web oficial de DIAPER. Hecho por yorch. <a class="lnk" href="#" id="legm">Ver aviso completo</a> · <a class="lnk" href="privacidad.html" target="_blank" rel="noopener noreferrer">Privacidad</a></div></div>
-<p id="vis" class="note" hidden style="text-align:center;opacity:.8;margin:6px 0 0"></p><span class="yj" aria-hidden="true" style="display:block;text-align:center;font-size:9px;opacity:.25;letter-spacing:.06em;margin:2px 0 8px;user-select:none">yorch</span>
+<div class="card aviso" id="leg"><span class="title">Aviso legal</span><div class="note" style="margin-top:0">Información orientativa y no oficial. El autor no se hace responsable de errores, omisiones o cambios posteriores. Prevalece siempre lo que indiquen las residencias, la normativa vigente (OM 13/2009, OM 45/2022, OM 25/2026, Orden DEF/1459/2015 y demás) y la web oficial de DIAPER. Hecho por yorch. <a class="lnk" href="#" id="legm">Ver aviso completo</a> · <a class="lnk" href="privacidad.html" target="_blank" rel="noopener noreferrer">Privacidad</a></div></div>
+<p id="vis" class="note" hidden style="text-align:center;opacity:.8;margin:6px 0 0"></p><span class="yj" aria-hidden="true" style="display:block;text-align:center;font-size:9px;opacity:.25;letter-spacing:.06em;margin:2px 0 72px;user-select:none">yorch</span>
 </main>
 <div id="lgo" hidden role="dialog" aria-modal="true" aria-label="Aviso legal"><div id="lgb"><h2>Aviso importante</h2>
 <p>Los datos de esta app son <b>solo informativos</b> y no tienen carácter oficial. Se han recopilado de fuentes públicas y pueden contener errores, omisiones o haber cambiado.</p>
@@ -558,8 +1009,8 @@
 <button id="lgx" type="button">Entendido</button></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION='1.116';$('#ver').textContent=VERSION;
-const CAMBIOS=['Normativa: quitada la cita del boletín (BOD) de la OM 13/2009, que no se había podido comprobar.','Se indica, en «Quién puede usarlas», que las viudas y viudos de militares pueden usar las residencias.','Tierra: se indica que los reservistas de especial disponibilidad (RED) solo pueden usar las residencias durante 2 años desde que accedieron a esa situación.','El botón del grupo de Telegram de las apps FAS ahora está arriba, mucho más visible.','Actualizado el enlace del grupo de Telegram de las apps FAS.','Nuevo grupo de Telegram de las apps FAS: lo tienes en «Comparte la app», al final.','Nueva página de privacidad, enlazada en el aviso legal.','Armada: botón «Formulario de solicitud» en cada residencia de descanso, y corregidos teléfonos y habitaciones de varias residencias.','Aire: cada residencia tiene ahora, a la vista en su ficha, los botones para descargar su solicitud de alojamiento.','Aire: ahora puedes descargar las solicitudes de alojamiento (personal de las FAS, Guardia Civil, viudas y huérfanos, y Los Cogorros y Navacerrada) desde «Cómo solicitar plaza».','Residencia Don Quijote (Madrid): ahora la ficha lista todos los datos que hay que enviar para pedirla.','Pequeños ajustes.','ISFAS: nuevos precios y convocatorias de 2027 de Jorge Juan (Alicante) y Gutiérrez Mellado (Benidorm), en vigor desde el 1 de enero de 2027.','El aviso de actualización es ahora más corto: solo enseña la novedad más reciente.','Los buscadores también aceptan alguna falta de ortografía al escribir.','Los buscadores aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera.','Las residencias logísticas también tienen su «Cómo pedirla», con enlace a los pasos de su Ejército. En Tierra se indica que se puede pedir por la app de DIAPER, tanto en descanso como en logísticas, con botón a Google Play.','La pestaña «Más» ahora se llama «Ayuda».','Nuevo apartado «📝 Cómo se piden las residencias» en la pestaña Ayuda: pasos, peculiaridades de cada Ejército (Tierra, Armada y Aire) y de cada residencia. Además, cada ficha tiene ahora su «Cómo pedirla».','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la página.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Las visitas se cuentan también de forma anónima.','La app cuenta de forma anónima cuántos dispositivos la tienen instalada, sin datos personales.','La app abre más rápido: el mapa se prepara cuando la página ya está lista y se comprueban las actualizaciones una sola vez en lugar de tres.','Pequeños ajustes internos: la web ya lleva una descripción para que los buscadores la presenten mejor.','Los avisos cortos («Fichas guardadas sin conexión», «Recordatorio descargado», problemas con la ubicación) salen ahora arriba como un cartelito que se quita solo, en vez de una ventana que hay que cerrar.','En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
+const VERSION='1.124';$('#ver').textContent=VERSION;
+const CAMBIOS=['Se indica, en «Quién puede usarlas», que las viudas y viudos de militares pueden usar las residencias.','Nuevo en Tierra y Aire: las normas internas de las residencias explicadas punto por punto (quién puede ir, familia, plazos, prioridades, precios, estancia máxima, lista de espera, convivencia, sanciones y recursos). Están en «Normas al detalle» de cada pestaña y en el índice de Ayuda.','Nuevo en Ayuda: el texto completo de siete normas, artículo por artículo y sin conexión, y explicaciones punto por punto de las normas comunes, el «coliving» de Madrid, vivir en otro municipio y quién puede usar las residencias de la Guardia Civil.','Don Quijote (Madrid): ahora la ficha dice que solo se pide por correo directo a la residencia, no por SIGERES ni por la app de DIAPER.','Mejoras de seguridad y pequeños retoques: un enlace de Extranjero que se leía mal, el botón «Pregúntanos» ya no tapa el final de la pantalla y el aviso legal cita las mismas normas en todas partes.','Botones y desplegables más grandes, más fáciles de tocar con el dedo. En móviles estrechos, las tablas de precios de Guardia Civil e ISFAS ya no mueven la pantalla de lado: se deslizan dentro de su recuadro.','El buscador ahora también encuentra lo que tiene cada residencia (playa, piscina, gimnasio, wifi, habitaciones accesibles…) y entiende preguntas como «¿Puedo llevar a mi mascota?». Además, las fichas PDF pesan menos: guardarlas todas sin conexión ocupa unos 82 MB en vez de 103.','Algunas letras pequeñas se han agrandado para que se lean mejor.','Al abrir la app ya no se te enseñan varias ventanas a la vez: primero el aviso importante y, cuando quieras instalarla, toca la franja de arriba.','Tierra: se indica que los reservistas de especial disponibilidad (RED) solo pueden usar las residencias durante 2 años desde que accedieron a esa situación.','El botón del grupo de Telegram de las apps FAS ahora está arriba, mucho más visible.','Actualizado el enlace del grupo de Telegram de las apps FAS.','Nuevo grupo de Telegram de las apps FAS: lo tienes en «Comparte la app», al final.','Nueva página de privacidad, enlazada en el aviso legal.','Armada: botón «Formulario de solicitud» en cada residencia de descanso, y corregidos teléfonos y habitaciones de varias residencias.','Aire: cada residencia tiene ahora, a la vista en su ficha, los botones para descargar su solicitud de alojamiento.','Aire: ahora puedes descargar las solicitudes de alojamiento (personal de las FAS, Guardia Civil, viudas y huérfanos, y Los Cogorros y Navacerrada) desde «Cómo solicitar plaza».','Residencia Don Quijote (Madrid): ahora la ficha lista todos los datos que hay que enviar para pedirla.','Pequeños ajustes.','ISFAS: nuevos precios y convocatorias de 2027 de Jorge Juan (Alicante) y Gutiérrez Mellado (Benidorm), en vigor desde el 1 de enero de 2027.','El aviso de actualización es ahora más corto: solo enseña la novedad más reciente.','Los buscadores también aceptan alguna falta de ortografía al escribir.','Los buscadores aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera.','Las residencias logísticas también tienen su «Cómo pedirla», con enlace a los pasos de su Ejército. En Tierra se indica que se puede pedir por la app de DIAPER, tanto en descanso como en logísticas, con botón a Google Play.','La pestaña «Más» ahora se llama «Ayuda».','Nuevo apartado «📝 Cómo se piden las residencias» en la pestaña Ayuda: pasos, peculiaridades de cada Ejército (Tierra, Armada y Aire) y de cada residencia. Además, cada ficha tiene ahora su «Cómo pedirla».','Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla.','Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».','Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final de la página.','El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.','Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.','Las visitas se cuentan también de forma anónima.','La app cuenta de forma anónima cuántos dispositivos la tienen instalada, sin datos personales.','La app abre más rápido: el mapa se prepara cuando la página ya está lista y se comprueban las actualizaciones una sola vez en lugar de tres.','Pequeños ajustes internos: la web ya lleva una descripción para que los buscadores la presenten mejor.','Los avisos cortos («Fichas guardadas sin conexión», «Recordatorio descargado», problemas con la ubicación) salen ahora arriba como un cartelito que se quita solo, en vez de una ventana que hay que cerrar.','En el mapa, cada residencia tiene enlaces «Cómo llegar» a OpenStreetMap y Google Maps (la ubicación es la de la localidad, aproximada).','En el mapa, las residencias de una misma zona se agrupan en un círculo con un número; púlsalo o acércate para verlas por separado.','Los botones azules de Aire se leen mejor (más contraste).','«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.','Revisados los datos con la normativa: precios de Tierra (NT 02/26) y del Aire, categorías, prioridades, plazos y Guardia Civil.','Corregidos los teléfonos de las residencias logísticas San Fernando y La Inmaculada (Madrid), que estaban cambiados, y el teléfono principal de Gravelinas, Félix de Azara, General Galera y Virgen de África (IT 05/26).','Riu Clar (Aire): prioridad para suboficiales, según las normas del Aire y la Instrucción 26/2024.','Coliving: precios de estancias de menos de un mes y de familiares.'];
 const EJ={ET:'Tierra',AR:'Armada',EA:'Aire'};
 const RG={AD:'Alojamiento y desayuno (AD)',MP:'Media pensión (MP)','S/A':'Sin alimentación (S/A)'};
 const R=[
@@ -659,20 +1110,20 @@ const favb=k=>`<button type="button" class="sb" data-fav="${esc(k)}" aria-presse
 const shb=k=>`<button type="button" class="sb" data-sh="${esc(k)}">↗ Compartir</button>`;
 const fbtn=f=>`<a class="btn" target="_blank" rel="noopener" href="${f}">Ficha</a>`;
 const N=[
-['OM 13/2009, de 26 de marzo','Clasifica las residencias militares (ET, Armada, Aire), sus usuarios y precios. Distingue residencias de acción social (descanso, estudiantes) y de apoyo a la movilidad (ALM y RLM). Permite usar plazas libres de descanso como logísticas. Incluye también las residencias de atención a mayores (RMAM). Beneficiarios: cónyuge o pareja de hecho, cónyuge viudo e hijos menores de 25 años (o con discapacidad igual o superior al 33 %) con rentas brutas de hasta 8.000 € al año. Estancia en descanso: 10 o 15 días según la convocatoria. Deroga la OM 346/1998.'],
-['OM 45/2022, de 22 de julio','Modifica la OM 13/2009 (BOD 145, 26/07/2022): las residencias de descanso con plazas libres pueden usarse también como residencias de estudiantes (RME), además de como logísticas (RLM), en los términos que fije cada Ejército. No cambia precios ni usuarios.'],
-['Orden DEF/1459/2015, de 13 de julio','Plan de Acción Social del Personal Militar (BOE 172, 20/07/2015; deroga la OM 81/2010). Incluye entre las prestaciones de asistencia las residencias y alojamientos militares, los centros deportivos socioculturales y las residencias suscritas por acuerdos internacionales (CLIMS). Las residencias se rigen por su propia normativa. Titulares: militar profesional, retirado, cónyuge viudo y huérfanos con pensión de clases pasivas. Beneficiarios: también el cónyuge no separado y los hijos menores de 25 años (o con discapacidad igual o superior al 33 %) que convivan y dependan económicamente del titular.'],
+['OM 13/2009, de 26 de marzo','Clasifica las residencias militares (ET, Armada, Aire), sus usuarios y precios. Distingue residencias de acción social (descanso, estudiantes) y de apoyo a la movilidad (ALM y RLM). Permite usar plazas libres de descanso como logísticas. Incluye también las residencias de atención a mayores (RMAM). Beneficiarios: cónyuge o pareja de hecho, cónyuge viudo e hijos menores de 25 años (o con discapacidad igual o superior al 33 %) con rentas brutas de hasta 8.000 € al año. Estancia en descanso: 10 o 15 días según la convocatoria. Deroga la OM 346/1998 (BOD 61, 30/03/2009).','om13'],
+['OM 45/2022, de 22 de julio','Modifica la OM 13/2009 (BOD 145, 26/07/2022): las residencias de descanso con plazas libres pueden usarse también como residencias de estudiantes (RME), además de como logísticas (RLM), en los términos que fije cada Ejército. No cambia precios ni usuarios.','om45'],
+['Orden DEF/1459/2015, de 13 de julio','Plan de Acción Social del Personal Militar (BOE 172, 20/07/2015; deroga la OM 81/2010). Incluye entre las prestaciones de asistencia las residencias y alojamientos militares, los centros deportivos socioculturales y las residencias suscritas por acuerdos internacionales (CLIMS). Las residencias se rigen por su propia normativa. Titulares: militar profesional, retirado, cónyuge viudo y huérfanos con pensión de clases pasivas. Beneficiarios: también el cónyuge no separado y los hijos menores de 25 años (o con discapacidad igual o superior al 33 %) que convivan y dependan económicamente del titular.','def1459'],
 ['NT 06/22 (ET)','Uso y funcionamiento de las residencias militares de acción social de estudiantes del ET.'],
 ['IT 05/26 (ET)','Instrucción técnica (febrero 2026) sobre clasificación, uso y funcionamiento de las residencias militares de apoyo a la movilidad geográfica del ET. Deja sin eficacia la IT 17/11 y la NOP 01/22 de DIACU.'],
 ['IT 04/26 (ET)','Instrucción técnica del Mando de Personal (12/02/2026) sobre clasificación, uso y funcionamiento de las residencias militares de acción social: usuarios, prioridades, estancias y solicitudes. Deja sin eficacia la IT 10/11.'],
 ['NT 02/26 (ET)','Norma técnica de DIAPER (24/04/2026) sobre uso y funcionamiento de las residencias militares de descanso: usuarios y prioridades, solicitudes, estancias y precios (Anexo V). Deja sin eficacia la NT 09/11. Cita como normas superiores la IT 04/26 (descanso) y la IT 05/26 (apoyo a la movilidad). Anexos: solicitud de alojamiento (III), tarjeta de identidad para hijos (IV) y quejas y sugerencias (X).'],
-['Orden DEF/2096/2015, de 29 de septiembre','Condiciones para que el militar resida en un municipio distinto al de destino (BOE 244, 12/10/2015): en territorio nacional y pudiendo incorporarse en un máximo de 2 horas, entre otras. Autoriza el jefe de unidad; plazo de 15 días hábiles y, sin respuesta, se entiende concedida.'],
+['Orden DEF/2096/2015, de 29 de septiembre','Condiciones para que el militar resida en un municipio distinto al de destino (BOE 244, 12/10/2015): en territorio nacional y pudiendo incorporarse en un máximo de 2 horas, entre otras. Autoriza el jefe de unidad; plazo de 15 días hábiles y, sin respuesta, se entiende concedida.','def2096'],
 ['Normas RMD del Ejército del Aire (mar. 2024)','Desarrollan la OM 13/2009 para las RMD del Aire: usuarios, adjudicación, plazos y estancias. Anexo A: precios 2024.'],
 ['Convocatorias anuales','Cada Ejército publica la oferta estival con apéndices de plazas, categorías y régimen. Son la referencia para pedir plaza.'],
-['OM 25/2026, de 15 de junio','Regula las soluciones habitacionales «coliving» como apoyo a la movilidad (BOD 116, 17/06/2026). No son residencias: las gestiona el INVIED y empiezan como piloto en la Comunidad de Madrid. Se piden por ACCEDA; el plazo de resolución es de 3 meses y el silencio es positivo. Precio sin IVA: 415 € al mes en individual y 345 € en doble compartida, con reducción del 10 % a suboficiales y del 15 % a tropa. Si se cobra la compensación por cambio de destino, +50 %. Estancia de 24 meses, prorrogable hasta 4 años. Estancias de menos de un mes (sin IVA): en comisión con dietas, 55 € al día oficiales y suboficiales y 40 € tropa; sin dietas, 30 € y 15 €. Familiares que acompañan: 25 € por persona y día. Incompatible con vivienda militar, pabellón de cargo o ser propietario en la zona.'],
+['OM 25/2026, de 15 de junio','Regula las soluciones habitacionales «coliving» como apoyo a la movilidad (BOD 116, 17/06/2026). No son residencias: las gestiona el INVIED y empiezan como piloto en la Comunidad de Madrid. Se piden por ACCEDA; el plazo de resolución es de 3 meses y el silencio es positivo. Precio sin IVA: 415 € al mes en individual y 345 € en doble compartida, con reducción del 10 % a suboficiales y del 15 % a tropa. Si se cobra la compensación por cambio de destino, +50 %. Estancia de 24 meses, prorrogable hasta 4 años. Estancias de menos de un mes (sin IVA): en comisión con dietas, 55 € al día oficiales y suboficiales y 40 € tropa; sin dietas, 30 € y 15 €. Familiares que acompañan: 25 € por persona y día. Incompatible con vivienda militar, pabellón de cargo o ser propietario en la zona.','om25'],
 ['Instrucción 26/2024, de 29 de agosto (JEMA)','Modifica el anexo I de la Instrucción 21/2016 del Ejército del Aire: clasificación por categorías, finalidad y usuarios de sus alojamientos y residencias logísticas (ALM y RLM). Deroga la Instrucción 13/2022. Incluye las residencias de descanso cuando funcionan como logísticas. Entra en vigor a los 20 días de su publicación en el BOD.'],
-['Ley 26/1999, de 9 de julio','Medidas de apoyo a la movilidad geográfica de los miembros de las Fuerzas Armadas (BOE 164, 10/07/1999). Regula las viviendas militares (viviendas, no residencias). Derogó el Real Decreto 1751/1990, que había creado el Instituto para la Vivienda de las Fuerzas Armadas (INVIFAS).'],
-['Orden INT/126/2021 (BOE 15/02/2021)','Guardia Civil: clasificación, usuarios y precios de sus residencias (deroga la Orden INT/3144/2005; en vigor desde el 7/03/2021). Tres tipos: de Unidad (clases A y B; si el uso no es de servicio, el precio sube), de Descanso (clases A, B y C; costa o interior; temporada alta, media y baja, y fechas señaladas de Semana Santa y Navidad) y de Estudiantes (clases A, B y C; hijos con estudios superiores fuera de su localidad). Precios base de 2021, sin IVA, que la Dirección General puede actualizar cada año: descanso de 18 a 31 € al día por alojamiento para 4 o 5 personas (+5 € por persona en estancias de menos de 5 noches); estudiantes de 52 a 78 € al mes; unidad de 8 a 20 € al día por habitación. Reducción por familia numerosa: 10 % (general) y 20 % (especial). Solo el titular puede reservar.']
+['Ley 26/1999, de 9 de julio','Medidas de apoyo a la movilidad geográfica de los miembros de las Fuerzas Armadas (BOE 164, 10/07/1999). Regula las viviendas militares (viviendas, no residencias). Derogó el Real Decreto 1751/1990, que había creado el Instituto para la Vivienda de las Fuerzas Armadas (INVIFAS).','l26'],
+['Orden INT/126/2021 (BOE 15/02/2021)','Guardia Civil: clasificación, usuarios y precios de sus residencias (deroga la Orden INT/3144/2005; en vigor desde el 7/03/2021). Tres tipos: de Unidad (clases A y B; si el uso no es de servicio, el precio sube), de Descanso (clases A, B y C; costa o interior; temporada alta, media y baja, y fechas señaladas de Semana Santa y Navidad) y de Estudiantes (clases A, B y C; hijos con estudios superiores fuera de su localidad). Precios base de 2021, sin IVA, que la Dirección General puede actualizar cada año: descanso de 18 a 31 € al día por alojamiento para 4 o 5 personas (+5 € por persona en estancias de menos de 5 noches); estudiantes de 52 a 78 € al mes; unidad de 8 a 20 € al día por habitación. Reducción por familia numerosa: 10 % (general) y 20 % (especial). Solo el titular puede reservar.','int126']
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let fe='ET',ft='',fd='';
@@ -722,9 +1173,16 @@ const pmin=r=>{const c=(r.c||'').split('/').filter(x=>PD[x]);return c.length&&r.
 const SO={n:(a,b)=>a.n.localeCompare(b.n,'es'),l:(a,b)=>a.l.localeCompare(b.l,'es')||a.n.localeCompare(b.n,'es'),p:(a,b)=>pmin(a)-pmin(b)||a.n.localeCompare(b.n,'es')};
 let fo='';
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
-const tkn=s=>norm(s).split(/\s+/).filter(Boolean),todas=(t,k)=>k.every(w=>t.includes(w));
+/* Palabras que no ayudan a buscar y equivalencias («mascota» encuentra «animales» o «perros») */
+const STOP=new Set('a al como con cual cuales cuando de del donde el en es esta este hay la las lo los me mi mis o para por puedo que quien se si su sus te tengo un una unas uno unos y yo residencia residencias plaza plazas quiero saber extranjero'.split(' '));
+const ALT=[['mascota','mascotas','animal','animales','perro','perros','gato','gatos'],['pido','pedir','pide','piden','solicito','solicitar','solicitud','solicita','reservar','reserva','reservo'],['precio','precios','cuesta','cuanto','tarifa','tarifas','pagar'],['playa','playas'],['nino','ninos','hijo','hijos'],['minusvalido','discapacidad','accesible','accesibles','pmr','movilidad']].map(g=>g.map(norm));
+const sing=x=>x.length>4?x.replace(/(es|s)$/,''):x,alts=w=>{const g=ALT.find(g=>g.some(x=>x===w||sing(x)===w));return g?g.map(sing):null};
+// Las palabras escritas se buscan dentro del texto; los sinónimos, solo al principio de una palabra («gato» no encuentra «obligatoria»)
+const has=(t,w)=>{const a=alts(w);return a?a.some(x=>new RegExp('(^|[^a-z0-9])'+x).test(t)):t.includes(w)};
+const tkn=s=>{const t=norm(s).split(/[\s,.;:¿?¡!()]+/).filter(Boolean),u=t.filter(w=>!STOP.has(w));return u.length?u:t},todas=(t,k)=>k.every(w=>has(t,w));
 function fzy(L,f,q){if(!window.MiniSearch||!tkn(q).length)return[];const ix=new MiniSearch({fields:['t'],processTerm:s=>norm(s)||null});ix.addAll(L.map((x,i)=>({id:i,t:f(x)})));
-const ok=new Set(ix.search(q,{prefix:true,fuzzy:s=>s.length>=5?0.2:false,combineWith:'AND'}).map(h=>h.id));return L.filter((x,i)=>ok.has(i))}
+const ok=new Set(ix.search(tkn(q).join(' '),{prefix:true,fuzzy:s=>s.length>=5?0.2:false,combineWith:'AND'}).map(h=>h.id));return L.filter((x,i)=>ok.has(i))}
+const rtx=r=>[r.n,r.l,r.d,r.i,r.h,r.o].filter(Boolean).join(' ');
 function buscar(L,f,q){const tk=tkn(q);if(!tk.length)return L;const r=L.filter(x=>todas(norm(f(x)),tk));return r.length?r:fzy(L,f,q)}
 const EO=['ET','AR','EA'];const opn={};let fa='';const fb={AR:'',EA:''};
 const chip=(k,f,items,cur)=>`<div class="chips">${items.map(x=>`<button type="button"${x[0]===cur?' class="on"':''} data-k="${k}" data-f="${f}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
@@ -753,7 +1211,7 @@ function segs(k){const el=$('#seg-'+k);if(!el)return;const c=cn[k],s=sub[k];el.i
 function draw(k){
   const q=norm($('#q-'+k).value.trim()),s=sub[k]||'D';
   const inD=r=>k!=='AR'||tipo(r)==='D'||/RMDA/.test(r.k||'');
-  const base=buscar(R.filter(r=>r.e===k&&(k==='ET'||!fb[k]||!dest(r)||dest(r)[fb[k]])),r=>r.n+' '+r.l,q);
+  const base=buscar(R.filter(r=>r.e===k&&(k==='ET'||!fb[k]||!dest(r)||dest(r)[fb[k]])),rtx,q);
   const dd=base.filter(inD),rl=base.filter(r=>!inD(r));
   if(cn[k]){cn[k].d=dd.length;cn[k].r=rl.length}
   let it=s==='L'?rl.filter(r=>!fa||tipo(r)===fa):dd;const none=s==='L'&&k!=='AR';if(k==='ET'&&soloAb&&s!=='L')it=it.filter(r=>estHoy(r)!=='C');if(geo)it=[...it].sort((a,b)=>dkm(a.l)-dkm(b.l));
@@ -888,8 +1346,8 @@ const lcard=x=>`<div class="card"><div class="row"><p class="nm">${esc(x[3])}</p
   ${(()=>{const d=LD[x[2]+'|'+x[3]];return d?(d[0]?`<p class="obs"><b>Habitaciones:</b> ${esc(d[0])}</p>`:'')+(d[1]?`<p class="obs"><b>${d[0]?'Instalaciones':'Dirección'}:</b> ${esc(d[1])}</p>`:''):''})()}
   ${(c=>c?`<p class="obs"><b>Categoría:</b> ${c[0]} en uso principal · ${c[1]} como descanso</p>`:'')(RLCAT[x[2]+'|'+x[3]])}
   ${x[3]==='Alcázar'?'<p class="obs">Reserva: no más de 2 meses antes; motivos particulares, con 7 días de antelación. Impreso en Adobe Acrobat, se envía a reservasrmalcazar@mde.es (más de 6 beneficiarios: otra solicitud). Garaje: altura máxima 1,85 m.</p>':''}
-  ${x[3]==='Don Quijote'?'<details class="det"><summary>Datos que hay que enviar a Don Quijote</summary><p class="obs como">Se pide por correo electrónico a reservas_rm_donquijote@oc.mde.es, con estos datos:</p><ul class="obs como"><li>Apellidos y nombre del solicitante.</li><li>TMI/DNI, graduación y situación administrativa. La Tropa debe indicar si es militar de carrera; el personal con compromiso de «larga duración» no es beneficiario. En Guardia Civil hay que indicar si se tiene consideración de suboficial y poder justificarlo al llegar.</li><li>Nacionalidad y Ejército.</li><li>Fecha de entrada (desde las 14:00). Solo una por solicitud.</li><li>Fecha de salida (antes de las 11:00). Solo una por solicitud.</li><li>Número y tipo de habitación. Máximo 3 personas con cama supletoria, que solo vale para menores de 16 años.</li><li>Relación de personas que se alojan (apellidos y nombre; en los hijos, la edad) y su parentesco con el solicitante.</li><li>Motivo de la estancia.</li><li>Destino.</li><li>Domicilio.</li><li>Número de teléfono.</li><li>Correo electrónico.</li></ul></details>':''}
-  ${(k=>`<details class="det"><summary>Cómo pedirla</summary><p class="obs como">${COMOL[k]}</p><div class="acts"><button type="button" class="ix" data-cp="${k}">📝 Ver los pasos de ${EJ[k]}</button>${k==='ET'?APPD:''}</div></details>`)(larm(x)?'AR':/^Aire/.test(x[7]||'')?'EA':'ET')}
+  ${x[3]==='Don Quijote'?'<details class="det"><summary>Datos que hay que enviar a Don Quijote</summary><p class="obs como">Solo se pide por correo electrónico directo a reservas_rm_donquijote@oc.mde.es (no por SIGERES ni por la app de DIAPER), con estos datos:</p><ul class="obs como"><li>Apellidos y nombre del solicitante.</li><li>TMI/DNI, graduación y situación administrativa. La Tropa debe indicar si es militar de carrera; el personal con compromiso de «larga duración» no es beneficiario. En Guardia Civil hay que indicar si se tiene consideración de suboficial y poder justificarlo al llegar.</li><li>Nacionalidad y Ejército.</li><li>Fecha de entrada (desde las 14:00). Solo una por solicitud.</li><li>Fecha de salida (antes de las 11:00). Solo una por solicitud.</li><li>Número y tipo de habitación. Máximo 3 personas con cama supletoria, que solo vale para menores de 16 años.</li><li>Relación de personas que se alojan (apellidos y nombre; en los hijos, la edad) y su parentesco con el solicitante.</li><li>Motivo de la estancia.</li><li>Destino.</li><li>Domicilio.</li><li>Número de teléfono.</li><li>Correo electrónico.</li></ul></details>':''}
+  ${x[3]==='Don Quijote'?'':(k=>`<details class="det"><summary>Cómo pedirla</summary><p class="obs como">${COMOL[k]}</p><div class="acts"><button type="button" class="ix" data-cp="${k}">📝 Ver los pasos de ${EJ[k]}</button>${k==='ET'?APPD:''}</div></details>`)(larm(x)?'AR':/^Aire/.test(x[7]||'')?'EA':'ET')}
   <div class="acts">${x[3]==='Gravelinas'?fbtn('fichas/gravelinas.pdf'):''}${x[3]==='Alcázar'?fbtn('fichas/alcazar-solicitud-reserva.pdf').replace('>Ficha<','>Impreso de reserva<'):''}${(t=>(x[4]?[x[4]]:[]).concat(t||[]).map(n=>`<a class="btn" href="tel:${n}">${t?'Llamar '+n:'Llamar'}</a>`).join(''))(RLT2[x[2]+'|'+x[3]])}${x[5]?`<a class="btn" href="mailto:${esc(x[5])}">${LM2[x[2]+'|'+x[3]]?'Correo 1':'Correo'}</a>`:''}${LM2[x[2]+'|'+x[3]]?`<a class="btn" href="mailto:${esc(LM2[x[2]+'|'+x[3]])}">Correo 2</a>`:''}<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Residencia Logística Militar '+(x[3]===x[2]?'':x[3]+' ')+x[2])}">Mapa</a></div>${kmt(x[2])}<div class="acts">${favb('L|'+x[2]+'|'+x[3])}${shb('L|'+x[2]+'|'+x[3])}</div></div>`;
 function ldraw(k){
   if(!lst[k])return;
@@ -1014,7 +1472,7 @@ function xdraw(){
 }
 $('#xq').addEventListener('input',xdraw);xdraw();
 
-const nc=n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p></div>`;
+const nc=n=>`<div class="card"><span class="title">${esc(n[0])}</span><p style="margin:0">${esc(n[1])}</p>${n[2]?`<button type="button" class="lnk" data-ley="${n[2]}" style="min-height:44px">📖 Leer el texto completo</button>`:''}</div>`;
 const NA={ET:[0,1,3,4,5,6,7,9],AR:[0,1,9],EA:[0,1,8,11,9]};
 EO.forEach(k=>$('#nor-'+k).innerHTML=NA[k].map(i=>nc(N[i])).join(''));
 $('#nor').innerHTML=N.map(n=>nc(n)).join('')+'<div class="card aviso"><div class="note" style="margin-top:0">Resumen informativo. Consulta el texto oficial (BOE / BOD) antes de reclamar o decidir.</div></div>';
@@ -1043,7 +1501,7 @@ async function chk(){if(Date.now()-chkT<60000)return;chkT=Date.now();try{const m
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 ['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);
 
-const OFF=[["Tierra", ["fichas/fuerte-santiago.pdf", "fichas/archena.pdf", "fichas/la-cortadura.pdf", "fichas/la-plana.pdf", "fichas/la-plana-castalia.pdf", "fichas/el-baluarte.pdf", "fichas/coronel-gallegos.pdf", "fichas/primo-de-rivera.pdf", "fichas/heroes-filipinas-el-soto.pdf", "fichas/heroes-filipinas-san-antonio.pdf", "fichas/santa-barbara.pdf", "fichas/mahon.pdf", "fichas/mahon-san-felipe.pdf", "fichas/castanon-de-mena-a.pdf", "fichas/castanon-de-mena-reyes-catolicos.pdf", "fichas/castanon-de-mena-lujan.pdf", "fichas/es-forti.pdf", "fichas/navacerrada.pdf", "fichas/rey-juan-carlos-i.pdf", "fichas/virgen-del-puerto.pdf", "fichas/paso-alto.pdf", "fichas/san-hermenegildo.pdf", "fichas/gravelinas.pdf", "fichas/tierra-anexo-iii-solicitud.pdf", "fichas/tierra-anexo-x-quejas.pdf", "fichas/tierra-anexo-iv-tarjeta-hijos.pdf", "fichas/alcazar-solicitud-reserva.pdf", "fichas/tierra-anexo-iii-rlm.pdf"], 54], ["Armada", ["fichas/ar-navio.pdf", "fichas/ar-galeon.pdf", "fichas/ar-la-cortina.pdf", "fichas/ar-galatea.pdf", "fichas/ar-el-monton.pdf", "fichas/ar-javier-quiroga.pdf", "fichas/ar-c-garcia-romeral.pdf", "fichas/ar-evaristo-diaz.pdf", "fichas/ar-dorna.pdf", "fichas/ar-san-carlos.pdf", "fichas/ar-la-muralla.pdf", "fichas/ar-corbeta.pdf", "fichas/ar-bajel.pdf", "fichas/ar-balandra.pdf", "fichas/ar-vapor.pdf", "fichas/ar-tramontana.pdf", "fichas/ar-almirante-miranda.pdf", "fichas/ar-llaud.pdf", "fichas/ar-cristobal-colon.pdf", "fichas/ar-icue.pdf", "fichas/ar-el-castillito.pdf", "fichas/armada-solicitud-rl-rmda.pdf"], 9], ["Aire", ["fichas/ea-armilla.pdf", "fichas/ea-el-prat.pdf", "fichas/ea-los-cogorros.pdf", "fichas/ea-navacerrada.pdf", "fichas/ea-malaga.pdf", "fichas/ea-los-alcazares.pdf", "fichas/ea-riu-clar.pdf", "fichas/ea-pollensa.pdf", "fichas/aire-solicitud-rmd-fas.pdf", "fichas/aire-solicitud-rmd-guardia-civil.pdf", "fichas/aire-solicitud-rmd-viudas-huerfanos.pdf", "fichas/aire-solicitud-cogorros-navacerrada.pdf"], 10], ["Extranjero", ["fichas/ext-portugal.pdf", "fichas/ext-republica-checa.pdf", "fichas/ext-rumania.pdf", "fichas/ext-polonia.pdf", "fichas/ext-francia.pdf", "fichas/ext-italia.pdf", "fichas/ext-grecia.pdf", "fichas/ext-hungria.pdf", "fichas/ext-alemania.pdf", "fichas/ext-belgica.pdf", "fichas/ext-bulgaria.pdf", "fichas/formulario-solicitud-clims.pdf"], 28], ["ISFAS y Guardia Civil", ["fichas/isfas-convocatoria-jorge-juan.pdf", "fichas/isfas-convocatoria-gutierrez-mellado.pdf", "fichas/isfas-solicitud-jorge-juan.pdf", "fichas/isfas-solicitud-gutierrez-mellado.pdf", "fichas/isfas-precios-2027.pdf", "fichas/gc-resolucion-2026-27.pdf", "fichas/gc-anexo-iii-no-veraniega.pdf", "fichas/gc-anexo-iv-fechas-senaladas.pdf", "fichas/gc-anexo-v-renuncia.pdf", "fichas/gc-anexo-vi-consentimiento.pdf", "fichas/gc-anexo-vii-directorio.pdf"], 2]];
+const OFF=[["Tierra", ["fichas/fuerte-santiago.pdf", "fichas/archena.pdf", "fichas/la-cortadura.pdf", "fichas/la-plana.pdf", "fichas/la-plana-castalia.pdf", "fichas/el-baluarte.pdf", "fichas/coronel-gallegos.pdf", "fichas/primo-de-rivera.pdf", "fichas/heroes-filipinas-el-soto.pdf", "fichas/heroes-filipinas-san-antonio.pdf", "fichas/santa-barbara.pdf", "fichas/mahon.pdf", "fichas/mahon-san-felipe.pdf", "fichas/castanon-de-mena-a.pdf", "fichas/castanon-de-mena-reyes-catolicos.pdf", "fichas/castanon-de-mena-lujan.pdf", "fichas/es-forti.pdf", "fichas/navacerrada.pdf", "fichas/rey-juan-carlos-i.pdf", "fichas/virgen-del-puerto.pdf", "fichas/paso-alto.pdf", "fichas/san-hermenegildo.pdf", "fichas/gravelinas.pdf", "fichas/tierra-anexo-iii-solicitud.pdf", "fichas/tierra-anexo-x-quejas.pdf", "fichas/tierra-anexo-iv-tarjeta-hijos.pdf", "fichas/alcazar-solicitud-reserva.pdf", "fichas/tierra-anexo-iii-rlm.pdf"], 35], ["Armada", ["fichas/ar-navio.pdf", "fichas/ar-galeon.pdf", "fichas/ar-la-cortina.pdf", "fichas/ar-galatea.pdf", "fichas/ar-el-monton.pdf", "fichas/ar-javier-quiroga.pdf", "fichas/ar-c-garcia-romeral.pdf", "fichas/ar-evaristo-diaz.pdf", "fichas/ar-dorna.pdf", "fichas/ar-san-carlos.pdf", "fichas/ar-la-muralla.pdf", "fichas/ar-corbeta.pdf", "fichas/ar-bajel.pdf", "fichas/ar-balandra.pdf", "fichas/ar-vapor.pdf", "fichas/ar-tramontana.pdf", "fichas/ar-almirante-miranda.pdf", "fichas/ar-llaud.pdf", "fichas/ar-cristobal-colon.pdf", "fichas/ar-icue.pdf", "fichas/ar-el-castillito.pdf", "fichas/armada-solicitud-rl-rmda.pdf"], 9], ["Aire", ["fichas/ea-armilla.pdf", "fichas/ea-el-prat.pdf", "fichas/ea-los-cogorros.pdf", "fichas/ea-navacerrada.pdf", "fichas/ea-malaga.pdf", "fichas/ea-los-alcazares.pdf", "fichas/ea-riu-clar.pdf", "fichas/ea-pollensa.pdf", "fichas/aire-solicitud-rmd-fas.pdf", "fichas/aire-solicitud-rmd-guardia-civil.pdf", "fichas/aire-solicitud-rmd-viudas-huerfanos.pdf", "fichas/aire-solicitud-cogorros-navacerrada.pdf"], 10], ["Extranjero", ["fichas/ext-portugal.pdf", "fichas/ext-republica-checa.pdf", "fichas/ext-rumania.pdf", "fichas/ext-polonia.pdf", "fichas/ext-francia.pdf", "fichas/ext-italia.pdf", "fichas/ext-grecia.pdf", "fichas/ext-hungria.pdf", "fichas/ext-alemania.pdf", "fichas/ext-belgica.pdf", "fichas/ext-bulgaria.pdf", "fichas/formulario-solicitud-clims.pdf"], 26], ["ISFAS y Guardia Civil", ["fichas/isfas-convocatoria-jorge-juan.pdf", "fichas/isfas-convocatoria-gutierrez-mellado.pdf", "fichas/isfas-solicitud-jorge-juan.pdf", "fichas/isfas-solicitud-gutierrez-mellado.pdf", "fichas/isfas-precios-2027.pdf", "fichas/gc-resolucion-2026-27.pdf", "fichas/gc-anexo-iii-no-veraniega.pdf", "fichas/gc-anexo-iv-fechas-senaladas.pdf", "fichas/gc-anexo-v-renuncia.pdf", "fichas/gc-anexo-vi-consentimiento.pdf", "fichas/gc-anexo-vii-directorio.pdf"], 2]];
 let OFD={};try{OFD=JSON.parse(localStorage.getItem('resoff')||'{}')}catch(e){}
 function offr(){const t=OFF.reduce((a,g)=>a+g[2],0);$('#offw').innerHTML='<p style="margin-top:0">Descarga las fichas PDF para verlas sin cobertura. Mejor con wifi.</p><div class="acts">'+OFF.map((g,i)=>`<button type="button" class="sb" data-off="${i}">${OFD[g[0]]?'✔ ':''}${g[0]} · ${g[2]||1} MB</button>`).join('')+`<button type="button" class="sb" data-off="all">Todo · ${t} MB</button></div><p class="note" id="offm"></p>`}
 async function offdl(ix){if(!('caches' in window))return;const gs=ix==='all'?OFF:[OFF[+ix]],mb=gs.reduce((a,g)=>a+g[2],0);
@@ -1089,22 +1547,23 @@ let GR=[];
 function gsearch(){const q=norm($('#gq').value.trim()),tk=tkn(q);GR=[];
   if(q.length>=2){
     const pasada=fz=>{const M=(L,f)=>fz?fzy(L,f,q):L.filter(x=>todas(norm(f(x)),tk));
-    M(R,r=>r.n+' '+r.l).forEach(r=>GR.push([r.n,r.l+' · '+EJ[r.e]+' · descanso'+(r.k?' / '+r.k:''),()=>verR(r)]));
+    M(R,rtx).forEach(r=>GR.push([r.n,r.l+' · '+EJ[r.e]+' · descanso'+(r.k?' / '+r.k:''),()=>verR(r)]));
     M(L,x=>x[3]+' '+x[2]+' '+x[0]).forEach(x=>GR.push([x[3],x[2]+' · '+EJ[lej(x)]+' · logística',()=>verL(x)]));
     M(X,x=>x.slice(0,3).join(' ')).forEach(x=>GR.push([x[1],x[2]+' · '+x[0]+' · extranjero',()=>{go('EXT');$('#xq').value=x[1];xdraw()}]));
     M([...$$('#p-GC tr')].filter(tr=>{const td=tr.querySelector('td');return td&&tr.closest('.card')&&/^(Costa|Interior)$/.test((tr.closest('.card').querySelector('.title')||{}).textContent||'')}),tr=>tr.querySelector('td').textContent).forEach(tr=>{const td=tr.querySelector('td');GR.push([td.textContent,'Guardia Civil · descanso',()=>verEl('GC',tr)])});
     M([...$$('#p-IS .card')].filter(c=>c.querySelector('.nm')),c=>c.textContent).forEach(c=>GR.push([c.querySelector('.nm').textContent,'ISFAS',()=>verEl('IS',c)]));
     tsearch(q,fz)};
-    pasada(false);if(!GR.length)pasada(true)}
-  $('#gres').innerHTML=q.length<2?'':GR.length?`<p class="note">${GR.length} resultado${GR.length===1?'':'s'}${GR.length>40?' (se muestran 40)':''}</p>`+GR.slice(0,40).map((g,i)=>`<button type="button" class="gr" data-g="${i}">${esc(g[0])}<small>${esc(g[1])}</small></button>`).join(''):'<p class="note">Sin resultados.</p>'}
+    pasada(false);if(!GR.length)pasada(true);
+    GR=[...GR.filter(g=>g[1]==='Preguntas frecuentes'),...GR.filter(g=>g[1]!=='Preguntas frecuentes')]}  // las preguntas frecuentes, primero
+  $('#gres').innerHTML=q.length<2?'':GR.length?`<p class="note">${GR.length} resultado${GR.length===1?'':'s'}${GR.length>40?' (se muestran 40)':''}</p>`+GR.slice(0,40).map((g,i)=>`<button type="button" class="gr" data-g="${i}">${esc(g[0])}<small>${esc(g[1])}</small></button>`).join(''):'<p class="note">Sin resultados.</p>';if(q.length>2)$('#gres').insertAdjacentHTML('beforeend','<button type="button" class="gr" id="gley">📖 Buscar en el texto de las normas<small>Artículo por artículo</small></button>')}
 /* búsqueda en los textos explicativos */
 const PGN={MAS:'Ayuda',ET:'Tierra',AR:'Armada',EA:'Aire',GC:'Guardia Civil',IS:'ISFAS',EXT:'Extranjero'};
-function tsearch(q,fz){const ws=q.split(/\s+/).filter(w=>w.length>=2).map(w=>w.length>4?w.replace(/(es|s)$/,''):w);if(!ws.length)return;const vis=new Set(),C=[];
+function tsearch(q,fz){const ws=tkn(q).filter(w=>w.length>=2).map(w=>w.length>4?w.replace(/(es|s)$/,''):w);if(!ws.length)return;const vis=new Set(),C=[];
   Object.keys(PGN).forEach(t=>$$('#p-'+t+' li,#p-'+t+' p,#p-'+t+' div.note,#p-'+t+' summary').forEach(el=>{
     if(el.closest('#gres,#favl,#calv,#calc,#offw,[id^="list-"],[id^="llist-"],#xlist,table')||(t==='IS'&&el.closest('.card')&&el.closest('.card').querySelector('.nm')))return;
     if(el.matches('div.note')&&el.querySelector('li,p'))return;
     const tx=el.textContent.replace(/\s+/g,' ').trim();C.push({t,el,tx,n:norm(tx)})}));
-  (fz?fzy(C,c=>c.tx,q):C.filter(c=>ws.every(w=>c.n.includes(w)))).forEach(({t,el,tx,n})=>{
+  (fz?fzy(C,c=>c.tx,q):C.filter(c=>todas(c.n,ws))).forEach(({t,el,tx,n})=>{
     const fq=el.closest('#faq details.det');if(fq){el=fq.querySelector(':scope>summary');if(vis.has(el))return;vis.add(el);GR.push([el.textContent,'Preguntas frecuentes',()=>verEl(t,el)]);return}
     const k=t+'|'+tx.slice(0,80);if(vis.has(k))return;vis.add(k);
     const d=el.closest('details'),sm=d?d.querySelector(':scope>summary'):null,cd=el.closest('.card'),ti=cd&&cd.querySelector('.title'),b=el.querySelector('b');
@@ -1116,13 +1575,14 @@ $('#gq').addEventListener('input',gsearch);
 const IDX=[['Lo primero',[['MAS','📝 Cómo se piden las residencias','📝 Pasos de cada Ejército']]],
  ['Dudas frecuentes',[['MAS','¿Cuánto tardan en contestar?','⏱️ Cuánto tardan'],['MAS','¿Con cuánta antelación puedo pedir plaza?','📆 Antelación'],['MAS','¿Cómo renuncio y qué pasa si lo hago tarde?','↩️ Renuncias'],['MAS','¿Cuántos días puedo quedarme?','🛏️ Días de estancia'],['MAS','¿Quién puede venir conmigo?','👨‍👩‍👧 Acompañantes'],['MAS','¿Puedo llevar a mi perro?','🐕 Animales'],['MAS','¿Puedo ir a residencias de otro Ejército?','🔀 Otro Ejército'],['MAS','No me contestan o quiero quejarme: ¿qué hago?','📣 Quejas']]],
  ['Cómo pedir plaza',[['ET','Cómo solicitar plaza','Tierra'],['ET','Cómo funcionan las residencias logísticas (RLM)','Tierra logísticas'],['AR','Cómo solicitar plaza','Armada'],['EA','Cómo solicitar plaza','Aire'],['GC','Plazos y adjudicación','G. Civil'],['IS','Cómo solicitar, pagar y anular','ISFAS'],['EXT','Cómo funciona y cómo solicitar','Extranjero']]],
- ['Quién puede ir',[['MAS','Quién puede usarlas','General'],['ET','Prioridades en residencias de descanso (IT 04/26)','Prioridades Tierra'],['ET','Tarjeta de identidad para hijos (18 a 25 años)','Hijos sin el titular'],['GC','Beneficiarios y condiciones','G. Civil'],['IS','Quién puede usarlas y prioridad','ISFAS']]],
+ ['Quién puede ir',[['MAS','Quién puede usarlas','General'],['GC','Quién puede usarlas (Orden INT/126/2021)','Titulares G. Civil'],['ET','Prioridades en residencias de descanso (IT 04/26)','Prioridades Tierra'],['ET','Tarjeta de identidad para hijos (18 a 25 años)','Hijos sin el titular'],['GC','Beneficiarios y condiciones','G. Civil'],['IS','Quién puede usarlas y prioridad','ISFAS']]],
+ ['Normas al detalle',[['ET','Residencias de descanso de Tierra: normas al detalle','Tierra: descanso'],['ET','Residencias logísticas de Tierra: normas al detalle','Tierra: logísticas'],['ET','Residencias de estudiantes de Tierra: normas al detalle','Tierra: estudiantes'],['EA','Residencias de descanso del Aire: normas al detalle','Aire: descanso'],['EA','Residencias logísticas del Aire: normas al detalle','Aire: logísticas']]],
  ['Herramientas',[['MAS','📅 Próximas fechas y convocatorias','📅 Fechas'],['MAS','🧮 Calculadora de precio','🧮 Calculadora'],['MAS','📥 Guardar fichas sin conexión','📥 Sin conexión'],['MAS','Enlaces y régimen de alimentación','🔗 Enlaces y comidas']]],
- ['Normativa',[['MAS','Normativa general','General'],['ET','Normativa de Ejército de Tierra','Tierra'],['AR','Normativa de Armada','Armada'],['EA','Normativa de Ejército del Aire y del Espacio','Aire']]]];
-$('#idxl').innerHTML=IDX.map(([g,it])=>'<h4>'+g+'</h4>'+it.map(([t,s,l])=>`<button type="button" class="ix" data-ir="${t}" data-s="${esc(s)}">${l}</button>`).join('')).join('');
+ ['Normativa',[['MAS','Normas comunes de Tierra, Armada y Aire (OM 13/2009)','📌 Normas comunes'],['MAS','«Coliving» del INVIED en Madrid (OM 25/2026)','🏢 Coliving'],['MAS','Vivir en otro municipio, distinto al de tu destino','🏠 Vivir en otro municipio'],['MAS','Normativa general','General'],['ET','Normativa de Ejército de Tierra','Tierra'],['AR','Normativa de Armada','Armada'],['EA','Normativa de Ejército del Aire y del Espacio','Aire']]]];
+$('#idxl').innerHTML=IDX.map(([g,it])=>'<h4>'+g+'</h4>'+it.map(([t,s,l])=>`<button type="button" class="ix" data-ir="${t}" data-s="${esc(s)}">${l}</button>`).join('')).join('')+'<button type="button" class="ix" data-ley="">📖 Texto de las normas</button>';
 $('#idxl').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;const sm=$$('#p-'+b.dataset.ir+' summary').find(x=>x.textContent===b.dataset.s);if(sm)verEl(b.dataset.ir,sm.parentElement)});
 $('#faq').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;const sm=$$('#p-'+b.dataset.ir+' summary').find(x=>x.textContent===b.dataset.s);if(sm)verEl(b.dataset.ir,sm.parentElement)});
-$('#gres').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)GR[+b.dataset.g][2]()});
+$('#gres').addEventListener('click',e=>{if(e.target.closest('#gley')){window.verNorma('',$('#gq').value.trim());return}const b=e.target.closest('[data-g]');if(b)GR[+b.dataset.g][2]()});
 
 /* ---------- cómo se piden las residencias (apartado de Ayuda y «Cómo pedirla» de cada ficha) ---------- */
 const CPX={
@@ -1234,7 +1694,7 @@ async function mapr(){if(MAP)return;try{await ldf('link',{rel:'stylesheet',href:
   X.forEach(x=>{const c=XC[x[1]];if(!c)return;const q=encodeURIComponent((x[3]&&!/°/.test(x[3])?x[3]:x[1])+' '+x[2]+' '+x[0]);const m=mk(c,'#a855f7',7,`<b>${esc(x[1])}</b><br>${esc(x[2])} · ${esc(x[0])}${x[3]?'<br>'+esc(x[3]):''}<br><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Abrir en Google Maps</a><br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>{go('EXT');$('#xq').value=x[1];xdraw()});m._e='EXT';MA.push(m)});
   MLR.addTo(MAP);MLL=CG();L.forEach(x=>{const p=pos(x[2]);if(p){const m=mk(p,MCOL.L,5,`<b>${esc(x[3])}</b><br>${esc(x[2])} · logística (${EJ[lej(x)]})${cll(x[2])}<br><button type="button" class="sb" style="margin-top:6px;min-height:36px">Ver ficha</button>`,()=>verL(x));m._e=lej(x);ML.push(m)}});
   if($('#mapl').checked)MLL.addTo(MAP);
-  const lg=L_.control({position:'bottomleft'});lg.onAdd=()=>{const d=MLG=document.createElement('div');d.style.cssText='background:rgba(31,41,55,.85);color:#f9fafb;padding:3px 7px;border-radius:7px;font-size:11px;line-height:1.5;display:flex;flex-wrap:wrap;gap:2px 8px;max-width:70vw';return d};lg.addTo(MAP);
+  const lg=L_.control({position:'bottomleft'});lg.onAdd=()=>{const d=MLG=document.createElement('div');d.style.cssText='background:rgba(31,41,55,.85);color:#f9fafb;padding:3px 7px;border-radius:7px;font-size:12px;line-height:1.5;display:flex;flex-wrap:wrap;gap:2px 8px;max-width:70vw';return d};lg.addTo(MAP);
   mfil();}
 async function showMap(){await mapr();if(MAP)setTimeout(()=>MAP.invalidateSize(),60)}
 /* el mapa se prepara cuando la página está tranquila, para no competir con el primer pintado */
@@ -1249,7 +1709,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 <script>
 (function(){
   var st = document.createElement('style');
-  st.textContent = '#ia-btn{display:block;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#7c3aed,#f97316);color:#fff;border:0;border-radius:0;padding:11px 12px;text-align:center;font:700 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}'
+  st.textContent = '#ia-btn{display:block;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#7c3aed,#f97316);color:#fff;border:0;border-radius:0;padding:13px 12px;text-align:center;font:700 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}'
   + '#ia-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}'
   + '#ia-ov.on{display:flex}'
   + '#ia-box{background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto;padding:18px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif}'
@@ -1273,7 +1733,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp = e; go.style.display = 'block'; });
   go.onclick = function(){ if (dp) { dp.prompt(); dp = null; go.style.display = 'none'; o.classList.remove('on'); } };
   b.onclick = function(){ o.classList.add('on'); };
-  if (!(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone)) setTimeout(function(){ o.classList.add('on'); }, 600);
+  /* La ventana ya no se abre sola: el aviso legal y las novedades van primero; la franja de arriba abre «Cómo instalar» al tocarla. */
   o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
   o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
 })();
@@ -1431,7 +1891,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
   var D={v:'',i:''},B='https://kasas1978.goatcounter.com/counter/';
   try{D.v=localStorage.getItem('gcVisitas')||'';D.i=localStorage.getItem('gcInst')||''}catch(e){}
   function pinta(){var t=[];if(D.v)t.push('👁 '+D.v+' visitas');if(D.i)t.push('📲 '+D.i+' instalaciones');p.textContent=t.join(' · ');p.hidden=!t.length}
-  function pide(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){return r.json()}).then(function(j){
+  function pide(ruta,k,clave){fetch(B+ruta+'.json?start=2020-01-01&end='+new Date(Date.now()+864e5).toISOString().slice(0,10)).then(function(r){return r.json()}).then(function(j){
     if(!j||!j.count)return;D[k]=j.count;try{localStorage.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})}
   pinta();pide('%2Fresidencias','v','gcVisitas');pide('instalacion-residencias','i','gcInst');
 })();
